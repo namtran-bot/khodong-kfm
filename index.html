@@ -224,13 +224,14 @@
               <span class="text-xs text-slate-400 font-medium">KỲ BÁO CÁO:</span>
               <span class="text-sm font-bold text-cyan-300 uppercase" id="currentPeriodLabel">TẤT CẢ THỜI GIAN</span>
             </div>
-            <p class="text-xs text-slate-400 mt-0.5">Dữ liệu được lọc & kết chuyển hằng tháng theo <b>Ngày Soạn Hàng</b> (áp dụng cho KPIs, biểu đồ và bảng tra cứu)</p>
+            <p id="bannerDateBasisDesc" class="text-xs text-slate-400 mt-0.5">Đang lọc & xuất báo cáo theo <span class="text-amber-300 font-bold">Ngày Soạn Hàng</span> (áp dụng cho KPIs, biểu đồ, bảng và file Excel)</p>
           </div>
         </div>
 
         <!-- Quick Switcher & Export -->
         <div class="flex items-center gap-2 text-xs flex-wrap">
-          <button onclick="selectMonthFast('11/2026')" class="px-2.5 py-1 rounded-lg bg-cyan-600/30 hover:bg-cyan-600 text-cyan-200 border border-cyan-500/40 font-semibold transition">Tháng 11/2026</button>
+          <button onclick="selectMonthFast('12/2026')" class="px-2.5 py-1 rounded-lg bg-cyan-600/30 hover:bg-cyan-600 text-cyan-200 border border-cyan-500/40 font-semibold transition">Tháng 12/2026</button>
+          <button onclick="selectMonthFast('11/2026')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-medium transition">Tháng 11/2026</button>
           <button onclick="selectMonthFast('10/2026')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-medium transition">Tháng 10/2026</button>
           <button onclick="selectMonthFast('09/2026')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-medium transition">Tháng 09/2026</button>
           <button onclick="selectMonthFast('08/2026')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-medium transition">Tháng 08/2026</button>
@@ -351,7 +352,7 @@
             <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
             Rê chuột vào cột hoặc bấm vào thẻ để xem chi tiết phiếu xuất và hàng hóa.
           </span>
-          <span id="chartItemsCount" class="font-mono text-cyan-300 font-semibold">0 Ngày đi hàng</span>
+          <span id="chartItemsCount" class="font-mono text-amber-300 font-semibold">0 Ngày soạn hàng</span>
         </div>
       </div>
 
@@ -359,15 +360,29 @@
       <div class="bg-slate-800/90 border border-slate-700 rounded-xl p-4 shadow-sm no-print space-y-3.5">
         
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/60 pb-3">
-          <div class="flex items-center gap-2 text-xs font-semibold text-slate-300">
-            <span>⚙️ CHẾ ĐỘ LỌC THỜI GIAN:</span>
-            <div class="bg-slate-900 p-0.5 rounded-lg border border-slate-700 flex text-xs">
-              <button id="btnModeMonth" onclick="switchFilterMode('month')" class="px-3 py-1 rounded-md bg-cyan-600 text-white font-bold transition">
-                🗓️ Lọc Theo Tháng
-              </button>
-              <button id="btnModeRange" onclick="switchFilterMode('range')" class="px-3 py-1 rounded-md text-slate-400 hover:text-white transition">
-                📅 Chọn Khoảng Ngày (Từ - Đến)
-              </button>
+          <div class="flex flex-wrap items-center gap-4">
+            <div class="flex items-center gap-2 text-xs font-semibold text-slate-300">
+              <span>📌 LỌC & BÁO CÁO THEO:</span>
+              <div class="bg-slate-900 p-0.5 rounded-lg border border-amber-500/40 flex text-xs">
+                <button id="btnDateFieldPick" onclick="switchFilterDateField('pick')" class="px-3 py-1 rounded-md bg-amber-500 text-slate-950 font-bold transition shadow-sm">
+                  📋 Ngày Soạn Hàng
+                </button>
+                <button id="btnDateFieldShip" onclick="switchFilterDateField('ship')" class="px-3 py-1 rounded-md text-slate-400 hover:text-white transition">
+                  🚚 Ngày Đi Hàng
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 text-xs font-semibold text-slate-300">
+              <span>⚙️ CHẾ ĐỘ LỌC:</span>
+              <div class="bg-slate-900 p-0.5 rounded-lg border border-slate-700 flex text-xs">
+                <button id="btnModeMonth" onclick="switchFilterMode('month')" class="px-3 py-1 rounded-md bg-cyan-600 text-white font-bold transition">
+                  🗓️ Lọc Theo Tháng
+                </button>
+                <button id="btnModeRange" onclick="switchFilterMode('range')" class="px-3 py-1 rounded-md text-slate-400 hover:text-white transition">
+                  📅 Chọn Khoảng Ngày (Từ - Đến)
+                </button>
+              </div>
             </div>
           </div>
 
@@ -379,11 +394,11 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
           
           <div id="filterMonthContainer" class="lg:col-span-3">
-            <label class="block text-[11px] font-semibold text-slate-400 mb-1">CHỌN THÁNG:</label>
+            <label id="filterMonthLabel" class="block text-[11px] font-semibold text-amber-300 mb-1">CHỌN THÁNG (NGÀY SOẠN):</label>
             <select 
               id="filterMonth" 
               onchange="handleFilterChange()"
-              class="w-full py-2 px-3 bg-slate-900 border border-cyan-500/60 rounded-lg text-xs font-bold text-cyan-300 focus:outline-none focus:ring-1 focus:ring-cyan-500 transition"
+              class="w-full py-2 px-3 bg-slate-900 border border-amber-500/60 rounded-lg text-xs font-bold text-amber-300 focus:outline-none focus:ring-1 focus:ring-amber-500 transition"
             >
               <option value="ALL">🗓️ Toàn bộ các tháng</option>
             </select>
@@ -392,21 +407,21 @@
           <div id="filterRangeContainer" class="lg:col-span-4 hidden">
             <div class="grid grid-cols-2 gap-2">
               <div>
-                <label class="block text-[11px] font-semibold text-slate-400 mb-1">TỪ NGÀY:</label>
+                <label id="filterStartDateLabel" class="block text-[11px] font-semibold text-amber-300 mb-1">TỪ NGÀY SOẠN:</label>
                 <input 
                   type="date" 
                   id="filterStartDate" 
                   onchange="handleFilterChange()"
-                  class="w-full py-2 px-2.5 bg-slate-900 border border-cyan-500/60 rounded-lg text-xs font-bold text-cyan-300 focus:outline-none focus:ring-1 focus:ring-cyan-500 transition"
+                  class="w-full py-2 px-2.5 bg-slate-900 border border-amber-500/60 rounded-lg text-xs font-bold text-amber-300 focus:outline-none focus:ring-1 focus:ring-amber-500 transition"
                 />
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-slate-400 mb-1">ĐẾN NGÀY:</label>
+                <label id="filterEndDateLabel" class="block text-[11px] font-semibold text-amber-300 mb-1">ĐẾN NGÀY SOẠN:</label>
                 <input 
                   type="date" 
                   id="filterEndDate" 
                   onchange="handleFilterChange()"
-                  class="w-full py-2 px-2.5 bg-slate-900 border border-cyan-500/60 rounded-lg text-xs font-bold text-cyan-300 focus:outline-none focus:ring-1 focus:ring-cyan-500 transition"
+                  class="w-full py-2 px-2.5 bg-slate-900 border border-amber-500/60 rounded-lg text-xs font-bold text-amber-300 focus:outline-none focus:ring-1 focus:ring-amber-500 transition"
                 />
               </div>
             </div>
@@ -508,8 +523,8 @@
                 <th onclick="sortTable('wave')" class="py-3 px-3 cursor-pointer hover:text-white">Tên Wave ↕</th>
                 <th onclick="sortTable('pt')" class="py-3 px-3 cursor-pointer hover:text-white">Số PT ↕</th>
                 <th onclick="sortTable('type')" class="py-3 px-3 cursor-pointer hover:text-white">Loại Đơn ↕</th>
-                <th onclick="sortTable('pickDate')" class="py-3 px-3 cursor-pointer hover:text-amber-300 text-amber-300 font-bold" title="Ngày Soạn Hàng (Tiêu chuẩn chốt số báo cáo hằng tháng)">Ngày Soạn Hàng ↕</th>
-                <th onclick="sortTable('shipDate')" class="py-3 px-3 cursor-pointer hover:text-white">Ngày Đi Hàng ↕</th>
+                <th id="thPickDate" onclick="sortTable('pickDate')" class="py-3 px-3 cursor-pointer hover:text-amber-300 text-amber-300 font-bold" title="Đang dùng Ngày Soạn Hàng để lọc & xuất báo cáo">Ngày Soạn Hàng ★ ↕</th>
+                <th id="thShipDate" onclick="sortTable('shipDate')" class="py-3 px-3 cursor-pointer hover:text-white">Ngày Đi Hàng ↕</th>
                 <th onclick="sortTable('status')" class="py-3 px-3 cursor-pointer hover:text-white">Trạng Thái ↕</th>
                 <th onclick="sortTable('shortSku')" class="py-3 px-3 cursor-pointer hover:text-white">Short SKU ↕</th>
                 <th onclick="sortTable('skuPerOrder')" class="py-3 px-3 text-right cursor-pointer hover:text-cyan-300" title="Số lượng SKU trên 1 đơn hàng">SKU / Đơn ↕</th>
@@ -1782,6 +1797,7 @@ function doPost(e) {
     let availableMonths = [];
     let visualMode = 'volume'; // 'volume' | 'rate' | 'cards'
     let filterTimeMode = 'month'; // 'month' | 'range'
+    let filterDateField = 'pick'; // 'pick' (Ngày Soạn Hàng) | 'ship' (Ngày Đi Hàng)
     let currentSelectedWaveObj = null;
 
     const INITIAL_CSV_DATA = `
@@ -1935,7 +1951,17 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
 147,KFM_FROZEN_281126,PT2224576,Booking hàng ĐÔGN đi hàng ngày 28.11,27/11/2026,28/11/2026,HOÀN THÀNH ,0 SKU,14029,14029,14029,0,122,"100,0%"
 148,KFM_FROZEN_CNSO_281126,PT2225749,booking hàng ĐÔNG NSO đợt châm A280 A281 đi hàng ngày 28.11,27/11/2026,28/11/2026,HOÀN THÀNH ,0 SKU,224,224,224,0,18,"100,0%"
 149,KFM_FROZEN_CNSO_291126,PT2231096,Booking hàng ĐÔNG NSO đợt châm NSO A276 A283 A284 đi hàng ngày 29.11,28/11/2026,29/11/2026,HOÀN THÀNH ,0 SKU,648,648,648,0,35,"100,0%"
-150,KFM_FROZEN_011226,PT2240624,Booking hàng ĐÔNG đi hàng ngày 01.12,30/11/2026,01/12/2026,CHƯA PICK ,0 SKU,18158,18158,,18158,128,"0,0%"
+150,KFM_FROZEN_011226,PT2240624,Booking hàng ĐÔNG đi hàng ngày 01.12,30/11/2026,01/12/2026,HOÀN THÀNH ,0 SKU,18158,18158,18158,0,128,"100,0%"
+151,KFM_FROZEN_021226,PT2245974,boooking hàng ĐÔNG đi hàng ngày 02.12,01/12/2026,02/12/2026,HOÀN THÀNH ,0 SKU,15170,15170,15170,0,127,"100,0%"
+152,KFM_FROZEN_BS_021226,PT2246331,boooking hàng ĐÔNG đi hàng ngày 02.12,01/12/2026,02/12/2026,HOÀN THÀNH ,0 SKU,30,30,30,0,1,"100,0%"
+153,KFM_FROZEN_NSO_041226,PT2245913,booking hàng ĐÔNG NSO đợt 1 A268 đi hàng ngày 04.12,01/12/2026,02/12/2026,HOÀN THÀNH ,0 SKU,661,661,661,0,61,"100,0%"
+154,KFM_FROZEN_031226,PT2251679,Booking hàng ĐÔNG đi hàng ngày 03.12,02/12/2026,03/12/2026,HOÀN THÀNH ,0 SKU,12344,12344,12344,0,125,"100,0%"
+155,KFM_FROZEN_NSO_0412,PT2256635,Booking hàng ĐÔNG NSO đợt 2 và ĐÔNG đi hàng ngày 04.12,03/12/2026,04/12/2026,HOÀN THÀNH ,0 SKU,11492,11492,11492,0,122,"100,0%"
+156,KFM_FROZEN_LB_051226,PT2257738,Booking hàng đông giao DC long biên xuất ngày 05/12,03/12/2026,05/12/2026,HOÀN THÀNH ,0 SKU,771,771,771,0,23,"100,0%"
+157,KFM_FROZEN_051226,PT2262107,Booking hàng ĐÔNg đi hàng ngày 05.12,04/12/2026,05/12/2026,HOÀN THÀNH ,0 SKU,18636,18636,18634,2,127,"100,0%"
+158,KFM_FROZEN_CNSO_A268_061226,PT2268344,booking hàng ĐÔNG NSO đợt châm A268 đi hàng ngày 06.12,05/12/2026,06/12/2026,HOÀN THÀNH ,0 SKU,146,146,146,0,26,"100,0%"
+159,KFM_FROZEN_081226,PT2277397,Booking hàng ĐÔNG đi hàng ngày 08.12,07/12/2026,08/12/2026,HOÀN THÀNH ,0 SKU,21309,21309,21309,0,130,"100,0%"
+160,KFM_FROZEN_NSO_101226,PT2277371,Booking hàng ĐÔNG NSO đợt 1 đi hàng ngày 10.12,07/12/2026,10/12/2026,HOÀN THÀNH ,0 SKU,2387,2387,2387,0,84,"100,0%"
 `;
 
     // ---------- TAB NAVIGATION SWITCHER ----------
@@ -2065,18 +2091,22 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
         if (!pickDateStr) pickDateStr = shipDateStr;
         if (!shipDateStr) shipDateStr = pickDateStr;
 
-        // USER REQUIREMENT: "đổ báo cáo theo ngày soạn hàng để báo cáo hằng tháng"
-        // Sử dụng Ngày Soạn Hàng làm mốc thời gian chính để tính tháng báo cáo và gom nhóm
+        // Lưu đầy đủ cả 2 mốc Ngày Soạn Hàng và Ngày Đi Hàng
         const pickDateObj = parseDate(pickDateStr);
         const shipDateObj = parseDate(shipDateStr);
-        const reportDateObj = pickDateObj.getTime() > 0 ? pickDateObj : shipDateObj;
+        const formatMonthYear = (dObj) => {
+          if (!dObj || dObj.getTime() <= 0) return '';
+          return `${String(dObj.getMonth() + 1).padStart(2, '0')}/${dObj.getFullYear()}`;
+        };
+        const pickMonthYear = formatMonthYear(pickDateObj);
+        const shipMonthYear = formatMonthYear(shipDateObj);
 
-        let monthYear = '';
-        if (reportDateObj.getTime() > 0) {
-          const m = String(reportDateObj.getMonth() + 1).padStart(2, '0');
-          const y = reportDateObj.getFullYear();
-          monthYear = `${m}/${y}`;
-        }
+        const useShip = (typeof filterDateField !== 'undefined' && filterDateField === 'ship');
+        const activeDateStr = useShip ? (shipDateStr || pickDateStr) : (pickDateStr || shipDateStr);
+        const activeDateObj = useShip
+          ? (shipDateObj.getTime() > 0 ? shipDateObj : pickDateObj)
+          : (pickDateObj.getTime() > 0 ? pickDateObj : shipDateObj);
+        const monthYear = formatMonthYear(activeDateObj);
 
         const rawStatus = (row['TRẠNG THÁI'] || 'HOÀN THÀNH').trim();
 
@@ -2106,10 +2136,12 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
           type: row['LOẠI ĐƠN'] || '',
           pickDate: pickDateStr,
           pickDateObj: pickDateObj,
+          pickMonthYear: pickMonthYear,
           shipDate: shipDateStr,
           shipDateObj: shipDateObj,
-          date: pickDateStr, // Ngày Soạn Hàng làm mốc chính
-          dateObj: reportDateObj,
+          shipMonthYear: shipMonthYear,
+          date: activeDateStr,
+          dateObj: activeDateObj,
           monthYear: monthYear,
           status: rawStatus,
           shortText: shortStr,
@@ -2246,6 +2278,69 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
     }
 
     // ---------- FILTER LOGIC ----------
+    function syncOrdersDateField() {
+      const useShip = filterDateField === 'ship';
+      rawOrders.forEach(o => {
+        if (useShip) {
+          o.date = o.shipDate || o.pickDate;
+          o.dateObj = (o.shipDateObj && o.shipDateObj.getTime() > 0) ? o.shipDateObj : o.pickDateObj;
+          o.monthYear = o.shipMonthYear || o.pickMonthYear;
+        } else {
+          o.date = o.pickDate || o.shipDate;
+          o.dateObj = (o.pickDateObj && o.pickDateObj.getTime() > 0) ? o.pickDateObj : o.shipDateObj;
+          o.monthYear = o.pickMonthYear || o.shipMonthYear;
+        }
+      });
+    }
+
+    function switchFilterDateField(field) {
+      filterDateField = field === 'ship' ? 'ship' : 'pick';
+      syncOrdersDateField();
+
+      const btnPick = document.getElementById('btnDateFieldPick');
+      const btnShip = document.getElementById('btnDateFieldShip');
+      const monthLabel = document.getElementById('filterMonthLabel');
+      const startLabel = document.getElementById('filterStartDateLabel');
+      const endLabel = document.getElementById('filterEndDateLabel');
+      const filterMonthEl = document.getElementById('filterMonth');
+      const filterStartEl = document.getElementById('filterStartDate');
+      const filterEndEl = document.getElementById('filterEndDate');
+      const thPick = document.getElementById('thPickDate');
+      const thShip = document.getElementById('thShipDate');
+      const bannerDesc = document.getElementById('bannerDateBasisDesc');
+
+      if (filterDateField === 'pick') {
+        if (btnPick) btnPick.className = 'px-3 py-1 rounded-md bg-amber-500 text-slate-950 font-bold transition shadow-sm';
+        if (btnShip) btnShip.className = 'px-3 py-1 rounded-md text-slate-400 hover:text-white transition';
+        if (monthLabel) { monthLabel.innerText = 'CHỌN THÁNG (NGÀY SOẠN):'; monthLabel.className = 'block text-[11px] font-semibold text-amber-300 mb-1'; }
+        if (startLabel) { startLabel.innerText = 'TỪ NGÀY SOẠN:'; startLabel.className = 'block text-[11px] font-semibold text-amber-300 mb-1'; }
+        if (endLabel) { endLabel.innerText = 'ĐẾN NGÀY SOẠN:'; endLabel.className = 'block text-[11px] font-semibold text-amber-300 mb-1'; }
+        if (filterMonthEl) filterMonthEl.className = 'w-full py-2 px-3 bg-slate-900 border border-amber-500/60 rounded-lg text-xs font-bold text-amber-300 focus:outline-none focus:ring-1 focus:ring-amber-500 transition';
+        if (filterStartEl) filterStartEl.className = 'w-full py-2 px-2.5 bg-slate-900 border border-amber-500/60 rounded-lg text-xs font-bold text-amber-300 focus:outline-none focus:ring-1 focus:ring-amber-500 transition';
+        if (filterEndEl) filterEndEl.className = 'w-full py-2 px-2.5 bg-slate-900 border border-amber-500/60 rounded-lg text-xs font-bold text-amber-300 focus:outline-none focus:ring-1 focus:ring-amber-500 transition';
+        if (thPick) { thPick.innerText = 'Ngày Soạn Hàng ★ ↕'; thPick.className = 'py-3 px-3 cursor-pointer hover:text-amber-300 text-amber-300 font-bold'; }
+        if (thShip) { thShip.innerText = 'Ngày Đi Hàng ↕'; thShip.className = 'py-3 px-3 cursor-pointer hover:text-white'; }
+        if (bannerDesc) bannerDesc.innerHTML = 'Đang lọc & xuất báo cáo theo <span class="text-amber-300 font-bold">Ngày Soạn Hàng</span> (áp dụng cho KPIs, biểu đồ, bảng và file Excel)';
+      } else {
+        if (btnShip) btnShip.className = 'px-3 py-1 rounded-md bg-cyan-600 text-white font-bold transition shadow-sm';
+        if (btnPick) btnPick.className = 'px-3 py-1 rounded-md text-slate-400 hover:text-white transition';
+        if (monthLabel) { monthLabel.innerText = 'CHỌN THÁNG (NGÀY ĐI HÀNG):'; monthLabel.className = 'block text-[11px] font-semibold text-cyan-300 mb-1'; }
+        if (startLabel) { startLabel.innerText = 'TỪ NGÀY ĐI:'; startLabel.className = 'block text-[11px] font-semibold text-cyan-300 mb-1'; }
+        if (endLabel) { endLabel.innerText = 'ĐẾN NGÀY ĐI:'; endLabel.className = 'block text-[11px] font-semibold text-cyan-300 mb-1'; }
+        if (filterMonthEl) filterMonthEl.className = 'w-full py-2 px-3 bg-slate-900 border border-cyan-500/60 rounded-lg text-xs font-bold text-cyan-300 focus:outline-none focus:ring-1 focus:ring-cyan-500 transition';
+        if (filterStartEl) filterStartEl.className = 'w-full py-2 px-2.5 bg-slate-900 border border-cyan-500/60 rounded-lg text-xs font-bold text-cyan-300 focus:outline-none focus:ring-1 focus:ring-cyan-500 transition';
+        if (filterEndEl) filterEndEl.className = 'w-full py-2 px-2.5 bg-slate-900 border border-cyan-500/60 rounded-lg text-xs font-bold text-cyan-300 focus:outline-none focus:ring-1 focus:ring-cyan-500 transition';
+        if (thShip) { thShip.innerText = 'Ngày Đi Hàng ★ ↕'; thShip.className = 'py-3 px-3 cursor-pointer hover:text-cyan-300 text-cyan-300 font-bold'; }
+        if (thPick) { thPick.innerText = 'Ngày Soạn Hàng ↕'; thPick.className = 'py-3 px-3 cursor-pointer hover:text-amber-300 text-slate-300'; }
+        if (bannerDesc) bannerDesc.innerHTML = 'Đang lọc & xuất báo cáo theo <span class="text-cyan-300 font-bold">Ngày Đi Hàng</span> (áp dụng cho KPIs, biểu đồ, bảng và file Excel)';
+      }
+
+      populateMonthOptions();
+      populateT1WaveSelector();
+      applyFilters();
+      if (typeof InOutModule !== 'undefined' && typeof InOutModule.render === 'function') InOutModule.render();
+    }
+
     function switchFilterMode(mode) {
       filterTimeMode = mode;
       const btnMonth = document.getElementById('btnModeMonth');
@@ -2388,9 +2483,11 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
         return true;
       });
 
-      document.getElementById('currentPeriodLabel').innerText = labelText;
-      document.getElementById('tablePeriodSubtitle').innerText = `(${labelText})`;
-      document.getElementById('printReportSubtitle').innerText = `Kỳ báo cáo: ${labelText} | Ngày xuất: ${new Date().toLocaleDateString('vi-VN')} ${new Date().toLocaleTimeString('vi-VN')}`;
+      const dateBasisLabel = filterDateField === 'ship' ? 'THEO NGÀY ĐI HÀNG' : 'THEO NGÀY SOẠN HÀNG';
+      const fullPeriodLabel = `${labelText} (${dateBasisLabel})`;
+      document.getElementById('currentPeriodLabel').innerText = fullPeriodLabel;
+      document.getElementById('tablePeriodSubtitle').innerText = `(${fullPeriodLabel})`;
+      document.getElementById('printReportSubtitle').innerText = `Kỳ báo cáo: ${fullPeriodLabel} | Ngày xuất: ${new Date().toLocaleDateString('vi-VN')} ${new Date().toLocaleTimeString('vi-VN')}`;
 
       sortData();
       renderDashboard();
@@ -2539,7 +2636,10 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
         daysList = daysList.slice(-count);
       }
 
-      document.getElementById('chartItemsCount').innerText = `${daysList.length} Ngày đi hàng`;
+      const dateUnitText = filterDateField === 'ship' ? 'Ngày đi hàng' : 'Ngày soạn hàng';
+      const countEl = document.getElementById('chartItemsCount');
+      countEl.innerText = `${daysList.length} ${dateUnitText}`;
+      countEl.className = filterDateField === 'ship' ? 'font-mono text-cyan-300 font-semibold' : 'font-mono text-amber-300 font-semibold';
 
       const legend = document.getElementById('chartLegend');
       if (visualMode === 'volume') {
@@ -2631,7 +2731,8 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
         rectDemand.setAttribute('class', 'hover:opacity-80 cursor-pointer transition');
         
         const titleD = document.createElementNS('http://www.w3.org/2000/svg', 'title');
-        titleD.textContent = `Ngày: ${d.date}\nYêu Cầu: ${d.demand.toLocaleString()} sp\n(${d.waves.length} Wave)`;
+        const tipDatePrefix = filterDateField === 'ship' ? 'Ngày đi hàng' : 'Ngày soạn hàng';
+        titleD.textContent = `${tipDatePrefix}: ${d.date}\nYêu Cầu: ${d.demand.toLocaleString()} sp\n(${d.waves.length} Wave)`;
         rectDemand.appendChild(titleD);
         rectDemand.onclick = () => openModal(d.waves[0]);
         svg.appendChild(rectDemand);
@@ -2653,7 +2754,7 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
         rectPick.setAttribute('class', 'hover:opacity-80 cursor-pointer transition');
 
         const titleP = document.createElementNS('http://www.w3.org/2000/svg', 'title');
-        titleP.textContent = `Ngày: ${d.date}\nThực Tế Pick: ${d.picked.toLocaleString()} sp\nTỷ lệ: ${rate.toFixed(1)}%\nHụt: ${Math.abs(d.dropped).toLocaleString()} sp`;
+        titleP.textContent = `${tipDatePrefix}: ${d.date}\nThực Tế Pick: ${d.picked.toLocaleString()} sp\nTỷ lệ: ${rate.toFixed(1)}%\nHụt: ${Math.abs(d.dropped).toLocaleString()} sp`;
         rectPick.appendChild(titleP);
         rectPick.onclick = () => openModal(d.waves[0]);
         svg.appendChild(rectPick);
@@ -2918,8 +3019,8 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
           <td class="py-3 px-3 font-medium text-white">${o.wave}</td>
           <td class="py-3 px-3 font-mono text-cyan-300">${o.pt}</td>
           <td class="py-3 px-3 max-w-[190px] truncate text-slate-300" title="${o.type}">${o.type}</td>
-          <td class="py-3 px-3 font-semibold text-amber-300">${o.pickDate || o.date}</td>
-          <td class="py-3 px-3 text-slate-300 font-medium">${o.shipDate || o.date}</td>
+          <td class="py-3 px-3 ${filterDateField === 'pick' ? 'font-bold text-amber-300 bg-amber-950/20' : 'text-slate-300 font-medium'}">${o.pickDate || o.date}</td>
+          <td class="py-3 px-3 ${filterDateField === 'ship' ? 'font-bold text-cyan-300 bg-cyan-950/20' : 'text-slate-300 font-medium'}">${o.shipDate || o.date}</td>
           <td class="py-3 px-3">
             <span class="px-2 py-0.5 rounded-full text-[10px] border ${statusBadgeClass}">
               ${o.status}
@@ -3603,11 +3704,14 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
 
       const wb = XLSX.utils.book_new();
 
+      const isShipMode = filterDateField === 'ship';
+      const basisTitle = isShipMode ? 'LỌC THEO NGÀY ĐI HÀNG' : 'LỌC THEO NGÀY SOẠN HÀNG';
+
       // Sheet 1: Tổng Quan
       const summaryAoa = [
         ['TẬP ĐOÀN SEEDCOM • HỆ THỐNG KHO VẬN KINGFOODMART (KFM_FROZEN)'],
-        ['BÁO CÁO TỔNG HỢP VẬN HÀNH KHO ĐÔNG'],
-        ['Kỳ báo cáo:', periodLabel],
+        [`BÁO CÁO TỔNG HỢP VẬN HÀNH KHO ĐÔNG (${basisTitle})`],
+        [isShipMode ? 'Kỳ báo cáo (Ngày Đi Hàng):' : 'Kỳ báo cáo (Ngày Soạn Hàng):', periodLabel],
         ['Ngày giờ xuất:', `${new Date().toLocaleDateString('vi-VN')} ${new Date().toLocaleTimeString('vi-VN')}`],
         ['Bộ phận vận hành:', 'Seedcom Supply Chain - WMS Kho Đông KFM Logistics'],
         [],
@@ -3720,7 +3824,7 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
 
       // Sheet 3: Chi Tiết SKU Booking Vượt Tồn
       const overStockHeader = [
-        'Tên Wave', 'Số PT', 'Ngày Đi Hàng', 'Barcode', 
+        'Tên Wave', 'Số PT', 'Ngày Soạn Hàng', 'Ngày Đi Hàng', 'Barcode', 
         'Tên Sản Phẩm', 'Số Lượng Y/C Ban Đầu', 'SL Allocate', 
         'Chênh Lệch (Hụt)', 'Tồn Kho', 'Kg Chênh Lệch'
       ];
@@ -3732,7 +3836,8 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
             overStockAoa.push([
               o.wave,
               o.pt,
-              o.date,
+              o.pickDate || o.date,
+              o.shipDate || o.date,
               it.barcode,
               it.product,
               it.requested,
@@ -3750,7 +3855,9 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
         XLSX.utils.book_append_sheet(wb, wsOverStock, 'SKU Vượt Tồn Kho');
       }
 
-      const cleanFileName = `Bao_Cao_Kho_Dong_${periodLabel.replace(/[^A-Za-z0-9_]/g, '_')}.xlsx`;
+      const dateTag = isShipMode ? 'NgayDi' : 'NgaySoan';
+      const cleanPeriodSlug = periodLabel.replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '');
+      const cleanFileName = `Bao_Cao_Kho_Dong_${dateTag}_${cleanPeriodSlug}.xlsx`;
       const wbout = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
       const blob = new Blob([wbout], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
       
