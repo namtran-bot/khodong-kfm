@@ -75,6 +75,26 @@
     .print-only {
       display: none;
     }
+    @keyframes festiveGlow {
+      0%, 100% { opacity: 0.7; filter: brightness(1); }
+      50% { opacity: 1; filter: brightness(1.35); }
+    }
+    .festive-garland-xmas {
+      background: repeating-linear-gradient(90deg, #ef4444 0 18px, #22c55e 18px 36px, #eab308 36px 54px, #38bdf8 54px 72px);
+      animation: festiveGlow 1.8s ease-in-out infinite;
+    }
+    .festive-garland-tet {
+      background: repeating-linear-gradient(90deg, #dc2626 0 28px, #facc15 28px 56px, #f97316 56px 84px);
+      animation: festiveGlow 2.2s ease-in-out infinite;
+    }
+    .festive-garland-newyear {
+      background: repeating-linear-gradient(90deg, #f59e0b 0 22px, #ec4899 22px 44px, #38bdf8 44px 66px, #a855f7 66px 88px);
+      animation: festiveGlow 1.5s ease-in-out infinite;
+    }
+    .festive-garland-midautumn {
+      background: repeating-linear-gradient(90deg, #f59e0b 0 26px, #fde047 26px 52px, #fb923c 52px 78px);
+      animation: festiveGlow 2.4s ease-in-out infinite;
+    }
   </style>
 </head>
 <body class="bg-slate-900 text-slate-100 min-h-screen">
@@ -106,8 +126,12 @@
     </div>
   </div>
 
+  <!-- Festive Particle Overlay Canvas (Non-blocking pointer-events:none) -->
+  <canvas id="festiveCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-40 hidden no-print"></canvas>
+
   <!-- Top Navigation Bar -->
-  <header class="border-b border-slate-800/90 bg-slate-900/95 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+  <header id="mainHeader" class="border-b border-slate-800/90 bg-slate-900/95 backdrop-blur-md sticky top-0 z-50 shadow-sm transition-colors duration-300">
+    <div id="festiveTopGarland" class="hidden h-1 w-full no-print"></div>
     <div class="max-w-[1520px] mx-auto px-3 sm:px-5 lg:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
       
       <!-- Brand & Title (Official Seedcom Logistics Logo + KFM Frozen) -->
@@ -174,7 +198,7 @@
       </nav>
 
       <!-- Global Actions -->
-      <div class="flex items-center gap-2 text-xs">
+      <div class="flex items-center gap-1.5 sm:gap-2 text-xs ml-auto">
         <button onclick="openCloudModal()" class="px-3 py-1.5 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-bold rounded-lg border border-cyan-400/50 flex items-center gap-1.5 shadow-lg shadow-cyan-500/20 transition cursor-pointer" title="Đồng bộ dữ liệu đối chiếu lên Cloud cho tất cả mọi người cùng xem">
           <span class="animate-pulse">☁️</span>
           <span class="hidden sm:inline">Đồng Bộ Cloud</span>
@@ -199,6 +223,50 @@
           </svg>
           <span class="hidden md:inline">Làm mới</span>
         </button>
+
+        <!-- Festive Theme & Holiday Effects Switcher (Top-Right Corner) -->
+        <div id="festiveThemeWrapper" class="relative no-print">
+          <button
+            id="festiveThemeBtn"
+            onclick="toggleFestiveMenu(event)"
+            class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold rounded-lg border border-slate-700 flex items-center gap-1.5 transition cursor-pointer shadow-sm"
+            title="Chọn hiệu ứng Ngày Lễ / Sự Kiện cho Dashboard"
+          >
+            <span id="festiveBtnIcon" class="text-sm leading-none">✨</span>
+            <span id="festiveBtnLabel" class="hidden xl:inline text-[11px]">Lễ Hội</span>
+            <span class="text-[9px] text-slate-400">▾</span>
+          </button>
+
+          <div
+            id="festiveThemeMenu"
+            class="hidden absolute right-0 mt-2 w-60 bg-slate-900/98 backdrop-blur-xl border border-slate-700 rounded-xl shadow-2xl p-1.5 z-50 text-xs space-y-1"
+          >
+            <div class="px-2.5 py-1.5 border-b border-slate-800 text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center justify-between">
+              <span>🎉 Hiệu Ứng Sự Kiện</span>
+              <span class="text-[9px] font-normal text-slate-500">Góc phải</span>
+            </div>
+            <button onclick="setFestiveTheme('default')" data-festive-opt="default" class="festive-opt w-full text-left px-2.5 py-2 rounded-lg hover:bg-slate-800 text-slate-200 flex items-center justify-between transition">
+              <span>🖥️ Mặc định (Tắt hiệu ứng)</span>
+              <span class="festive-check text-cyan-400 font-bold hidden">✓</span>
+            </button>
+            <button onclick="setFestiveTheme('xmas')" data-festive-opt="xmas" class="festive-opt w-full text-left px-2.5 py-2 rounded-lg hover:bg-emerald-950/60 text-emerald-200 flex items-center justify-between transition">
+              <span>🎄 Giáng Sinh (Tuyết rơi)</span>
+              <span class="festive-check text-emerald-400 font-bold hidden">✓</span>
+            </button>
+            <button onclick="setFestiveTheme('tet')" data-festive-opt="tet" class="festive-opt w-full text-left px-2.5 py-2 rounded-lg hover:bg-rose-950/60 text-amber-200 flex items-center justify-between transition">
+              <span>🧧 Tết Nguyên Đán (Mai · Đào)</span>
+              <span class="festive-check text-amber-400 font-bold hidden">✓</span>
+            </button>
+            <button onclick="setFestiveTheme('newyear')" data-festive-opt="newyear" class="festive-opt w-full text-left px-2.5 py-2 rounded-lg hover:bg-purple-950/60 text-fuchsia-200 flex items-center justify-between transition">
+              <span>🎆 Sự Kiện / Pháo Hoa</span>
+              <span class="festive-check text-fuchsia-400 font-bold hidden">✓</span>
+            </button>
+            <button onclick="setFestiveTheme('midautumn')" data-festive-opt="midautumn" class="festive-opt w-full text-left px-2.5 py-2 rounded-lg hover:bg-amber-950/60 text-yellow-200 flex items-center justify-between transition">
+              <span>🏮 Trung Thu (Đèn Lồng)</span>
+              <span class="festive-check text-yellow-400 font-bold hidden">✓</span>
+            </button>
+          </div>
+        </div>
       </div>
 
     </div>
@@ -213,7 +281,7 @@
     <div id="tab-dashboard" class="main-tab-content space-y-4">
 
       <!-- Active Period Highlight Banner -->
-      <div class="bg-gradient-to-r from-slate-800/95 via-slate-900/95 to-cyan-950/50 border border-cyan-500/30 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-lg">
+      <div id="periodHighlightBanner" class="bg-gradient-to-r from-slate-800/95 via-slate-900/95 to-cyan-950/50 border border-cyan-500/30 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-lg transition-all duration-300">
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center font-bold text-base border border-cyan-500/30 shrink-0">
             📅
@@ -222,6 +290,7 @@
             <div class="flex items-center gap-2 flex-wrap">
               <span class="text-[11px] text-slate-400 font-semibold uppercase tracking-wide">Kỳ báo cáo:</span>
               <span class="text-xs sm:text-sm font-bold text-cyan-300 uppercase" id="currentPeriodLabel">TẤT CẢ THỜI GIAN</span>
+              <span id="festiveGreetingPill" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold border"></span>
             </div>
             <p id="bannerDateBasisDesc" class="text-[11px] text-slate-400 mt-0.5">Đang lọc & xuất báo cáo theo <span class="text-amber-300 font-bold">Ngày Soạn Hàng</span> (áp dụng cho KPIs, biểu đồ, bảng và file Excel)</p>
           </div>
@@ -8020,8 +8089,357 @@ PR1002705371,PO1002705371,Phiếu tạm,FZA50101,FZA50101 _ Sóng Thần _ Lưu 
       if (m) m.classList.add('hidden');
     }
 
+    // ---------- FESTIVE HOLIDAY EFFECTS ENGINE ----------
+    const FESTIVE_STORAGE_KEY = 'kfm_festive_theme_v1';
+    const FESTIVE_CONFIGS = {
+      default: {
+        icon: '✨',
+        btnText: 'Lễ Hội',
+        btnCls: 'px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold rounded-lg border border-slate-700 flex items-center gap-1.5 transition cursor-pointer shadow-sm',
+        garlandCls: 'hidden',
+        bannerCls: 'bg-gradient-to-r from-slate-800/95 via-slate-900/95 to-cyan-950/50 border border-cyan-500/30 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-lg transition-all duration-300',
+        headerBorderCls: 'border-b border-slate-800/90 bg-slate-900/95 backdrop-blur-md sticky top-0 z-50 shadow-sm transition-colors duration-300',
+        greeting: '',
+        greetingCls: 'hidden'
+      },
+      xmas: {
+        icon: '🎄',
+        btnText: 'Giáng Sinh',
+        btnCls: 'px-2.5 py-1.5 bg-gradient-to-r from-emerald-700 to-rose-700 hover:from-emerald-600 hover:to-rose-600 text-white font-bold rounded-lg border border-emerald-400/60 flex items-center gap-1.5 transition cursor-pointer shadow-md shadow-emerald-900/40',
+        garlandCls: 'h-1 w-full no-print festive-garland-xmas',
+        bannerCls: 'bg-gradient-to-r from-emerald-950/80 via-slate-900/95 to-rose-950/70 border border-emerald-500/40 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-lg transition-all duration-300',
+        headerBorderCls: 'border-b border-emerald-500/40 bg-slate-900/95 backdrop-blur-md sticky top-0 z-50 shadow-sm transition-colors duration-300',
+        greeting: '🎄 Giáng Sinh An Lành • Merry Christmas!',
+        greetingCls: 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950/90 text-emerald-200 border border-emerald-400/50'
+      },
+      tet: {
+        icon: '🧧',
+        btnText: 'Tết Cổ Truyền',
+        btnCls: 'px-2.5 py-1.5 bg-gradient-to-r from-rose-700 to-amber-600 hover:from-rose-600 hover:to-amber-500 text-yellow-100 font-bold rounded-lg border border-amber-400/70 flex items-center gap-1.5 transition cursor-pointer shadow-md shadow-rose-900/40',
+        garlandCls: 'h-1 w-full no-print festive-garland-tet',
+        bannerCls: 'bg-gradient-to-r from-rose-950/85 via-slate-900/95 to-amber-950/75 border border-amber-500/50 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-lg transition-all duration-300',
+        headerBorderCls: 'border-b border-amber-500/50 bg-slate-900/95 backdrop-blur-md sticky top-0 z-50 shadow-sm transition-colors duration-300',
+        greeting: '🧧 Chúc Mừng Năm Mới • An Khang Thịnh Vượng!',
+        greetingCls: 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-950/90 text-amber-200 border border-amber-400/60'
+      },
+      newyear: {
+        icon: '🎆',
+        btnText: 'Pháo Hoa',
+        btnCls: 'px-2.5 py-1.5 bg-gradient-to-r from-purple-700 to-pink-600 hover:from-purple-600 hover:to-pink-500 text-white font-bold rounded-lg border border-fuchsia-400/60 flex items-center gap-1.5 transition cursor-pointer shadow-md shadow-purple-900/40',
+        garlandCls: 'h-1 w-full no-print festive-garland-newyear',
+        bannerCls: 'bg-gradient-to-r from-purple-950/80 via-slate-900/95 to-fuchsia-950/70 border border-fuchsia-500/40 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-lg transition-all duration-300',
+        headerBorderCls: 'border-b border-fuchsia-500/40 bg-slate-900/95 backdrop-blur-md sticky top-0 z-50 shadow-sm transition-colors duration-300',
+        greeting: '🎆 Mừng Sự Kiện • Bứt Phá Mọi Chỉ Tiêu!',
+        greetingCls: 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-950/90 text-fuchsia-200 border border-fuchsia-400/50'
+      },
+      midautumn: {
+        icon: '🏮',
+        btnText: 'Trung Thu',
+        btnCls: 'px-2.5 py-1.5 bg-gradient-to-r from-amber-700 to-orange-600 hover:from-amber-600 hover:to-orange-500 text-yellow-100 font-bold rounded-lg border border-yellow-400/60 flex items-center gap-1.5 transition cursor-pointer shadow-md shadow-amber-900/40',
+        garlandCls: 'h-1 w-full no-print festive-garland-midautumn',
+        bannerCls: 'bg-gradient-to-r from-amber-950/80 via-slate-900/95 to-orange-950/70 border border-yellow-500/45 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-lg transition-all duration-300',
+        headerBorderCls: 'border-b border-yellow-500/45 bg-slate-900/95 backdrop-blur-md sticky top-0 z-50 shadow-sm transition-colors duration-300',
+        greeting: '🏮 Vui Tết Trung Thu • Trăng Rằm Đoàn Viên!',
+        greetingCls: 'inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-950/90 text-yellow-200 border border-yellow-400/50'
+      }
+    };
+
+    let currentFestiveTheme = 'default';
+    let festiveAnimId = null;
+    let festiveParticles = [];
+    let fireworkSparks = [];
+    let lastFireworkTick = 0;
+
+    function toggleFestiveMenu(e) {
+      if (e) e.stopPropagation();
+      const menu = document.getElementById('festiveThemeMenu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    function closeFestiveMenu() {
+      const menu = document.getElementById('festiveThemeMenu');
+      if (menu) menu.classList.add('hidden');
+    }
+
+    function setFestiveTheme(theme) {
+      const validTheme = FESTIVE_CONFIGS[theme] ? theme : 'default';
+      currentFestiveTheme = validTheme;
+      try {
+        localStorage.setItem(FESTIVE_STORAGE_KEY, validTheme);
+      } catch (e) {}
+
+      const cfg = FESTIVE_CONFIGS[validTheme];
+      const btn = document.getElementById('festiveThemeBtn');
+      const iconEl = document.getElementById('festiveBtnIcon');
+      const labelEl = document.getElementById('festiveBtnLabel');
+      const garlandEl = document.getElementById('festiveTopGarland');
+      const bannerEl = document.getElementById('periodHighlightBanner');
+      const headerEl = document.getElementById('mainHeader');
+      const greetingEl = document.getElementById('festiveGreetingPill');
+
+      if (btn) btn.className = cfg.btnCls;
+      if (iconEl) iconEl.innerText = cfg.icon;
+      if (labelEl) labelEl.innerText = cfg.btnText;
+      if (garlandEl) garlandEl.className = cfg.garlandCls;
+      if (bannerEl) bannerEl.className = cfg.bannerCls;
+      if (headerEl) headerEl.className = cfg.headerBorderCls;
+      if (greetingEl) {
+        greetingEl.innerText = cfg.greeting;
+        greetingEl.className = cfg.greetingCls;
+      }
+
+      document.querySelectorAll('.festive-opt').forEach(opt => {
+        const isMatch = opt.getAttribute('data-festive-opt') === validTheme;
+        const chk = opt.querySelector('.festive-check');
+        if (chk) chk.classList.toggle('hidden', !isMatch);
+      });
+
+      closeFestiveMenu();
+      startFestiveParticles(validTheme);
+    }
+
+    function resizeFestiveCanvas() {
+      const canvas = document.getElementById('festiveCanvas');
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function createParticle(theme, w, h, randomY) {
+      if (theme === 'xmas') {
+        const glyphs = ['❄️', '❅', '•'];
+        const isDot = Math.random() < 0.55;
+        return {
+          x: Math.random() * w,
+          y: randomY ? Math.random() * h : -15,
+          vx: (Math.random() - 0.5) * 0.7,
+          vy: 0.7 + Math.random() * 1.4,
+          size: isDot ? (2.5 + Math.random() * 3.5) : (10 + Math.random() * 10),
+          alpha: 0.45 + Math.random() * 0.5,
+          sway: Math.random() * Math.PI * 2,
+          isDot,
+          glyph: glyphs[Math.floor(Math.random() * 2)]
+        };
+      }
+      if (theme === 'tet') {
+        const r = Math.random();
+        const type = r < 0.45 ? 'mai' : (r < 0.85 ? 'dao' : 'lixi');
+        return {
+          x: Math.random() * w,
+          y: randomY ? Math.random() * h : -20,
+          vx: (Math.random() - 0.5) * 0.9,
+          vy: 0.9 + Math.random() * 1.3,
+          size: type === 'lixi' ? 16 : (11 + Math.random() * 8),
+          alpha: 0.75 + Math.random() * 0.25,
+          sway: Math.random() * Math.PI * 2,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.04,
+          type
+        };
+      }
+      if (theme === 'midautumn') {
+        const r = Math.random();
+        const type = r < 0.35 ? 'lantern' : 'star';
+        return {
+          x: Math.random() * w,
+          y: randomY ? Math.random() * h : (type === 'lantern' ? h + 20 : -10),
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: type === 'lantern' ? -(0.45 + Math.random() * 0.75) : (0.3 + Math.random() * 0.5),
+          size: type === 'lantern' ? (16 + Math.random() * 8) : (2 + Math.random() * 2.5),
+          alpha: 0.55 + Math.random() * 0.4,
+          sway: Math.random() * Math.PI * 2,
+          type
+        };
+      }
+      // newyear gentle gold confetti
+      const colors = ['#facc15', '#f472b6', '#38bdf8', '#a855f7', '#34d399'];
+      return {
+        x: Math.random() * w,
+        y: randomY ? Math.random() * h : -12,
+        vx: (Math.random() - 0.5) * 1.2,
+        vy: 1.0 + Math.random() * 1.5,
+        size: 4 + Math.random() * 4,
+        alpha: 0.75,
+        sway: Math.random() * Math.PI * 2,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      };
+    }
+
+    function spawnFireworkBurst(w, h) {
+      const cx = w * (0.15 + Math.random() * 0.7);
+      const cy = h * (0.12 + Math.random() * 0.38);
+      const palette = ['#fde047', '#f43f5e', '#38bdf8', '#c084fc', '#4ade80', '#fb923c'];
+      const color = palette[Math.floor(Math.random() * palette.length)];
+      const count = 24;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+        const speed = 1.6 + Math.random() * 2.6;
+        fireworkSparks.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1.0,
+          decay: 0.016 + Math.random() * 0.014,
+          color
+        });
+      }
+    }
+
+    function startFestiveParticles(theme) {
+      if (festiveAnimId) {
+        cancelAnimationFrame(festiveAnimId);
+        festiveAnimId = null;
+      }
+      const canvas = document.getElementById('festiveCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      if (theme === 'default') {
+        canvas.classList.add('hidden');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        festiveParticles = [];
+        fireworkSparks = [];
+        return;
+      }
+
+      canvas.classList.remove('hidden');
+      resizeFestiveCanvas();
+
+      const particleCount = theme === 'newyear' ? 24 : 42;
+      festiveParticles = [];
+      fireworkSparks = [];
+      for (let i = 0; i < particleCount; i++) {
+        festiveParticles.push(createParticle(theme, canvas.width, canvas.height, true));
+      }
+      if (theme === 'newyear') {
+        spawnFireworkBurst(canvas.width, canvas.height);
+        lastFireworkTick = performance.now();
+      }
+
+      function tick(now) {
+        if (currentFestiveTheme === 'default') return;
+        festiveAnimId = requestAnimationFrame(tick);
+        if (document.hidden) return;
+
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        for (let i = 0; i < festiveParticles.length; i++) {
+          const p = festiveParticles[i];
+          p.sway += 0.025;
+          p.x += p.vx + Math.sin(p.sway) * 0.35;
+          p.y += p.vy;
+
+          if (p.vy > 0 && p.y > h + 25) {
+            festiveParticles[i] = createParticle(currentFestiveTheme, w, h, false);
+            continue;
+          } else if (p.vy < 0 && p.y < -30) {
+            festiveParticles[i] = createParticle(currentFestiveTheme, w, h, false);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          if (currentFestiveTheme === 'xmas') {
+            if (p.isDot) {
+              ctx.fillStyle = '#e0f2fe';
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              ctx.fillStyle = '#bae6fd';
+              ctx.font = `${p.size}px sans-serif`;
+              ctx.fillText(p.glyph, p.x, p.y);
+            }
+          } else if (currentFestiveTheme === 'tet') {
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot += p.vRot);
+            if (p.type === 'lixi') {
+              ctx.font = `${p.size}px sans-serif`;
+              ctx.fillText('🧧', -8, 6);
+            } else {
+              ctx.fillStyle = p.type === 'mai' ? '#facc15' : '#f472b6';
+              for (let petal = 0; petal < 5; petal++) {
+                ctx.rotate((Math.PI * 2) / 5);
+                ctx.beginPath();
+                ctx.ellipse(0, p.size * 0.35, p.size * 0.22, p.size * 0.36, 0, 0, Math.PI * 2);
+                ctx.fill();
+              }
+              ctx.fillStyle = '#fef08a';
+              ctx.beginPath();
+              ctx.arc(0, 0, p.size * 0.14, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          } else if (currentFestiveTheme === 'midautumn') {
+            if (p.type === 'lantern') {
+              ctx.font = `${p.size}px sans-serif`;
+              ctx.fillText('🏮', p.x, p.y);
+            } else {
+              ctx.fillStyle = '#fef08a';
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          } else {
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x, p.y, p.size, p.size * 0.6);
+          }
+          ctx.restore();
+        }
+
+        if (currentFestiveTheme === 'newyear') {
+          if (now - lastFireworkTick > 1500) {
+            spawnFireworkBurst(w, h);
+            lastFireworkTick = now;
+          }
+          for (let j = fireworkSparks.length - 1; j >= 0; j--) {
+            const s = fireworkSparks[j];
+            s.x += s.vx;
+            s.y += s.vy;
+            s.vy += 0.035;
+            s.life -= s.decay;
+            if (s.life <= 0) {
+              fireworkSparks.splice(j, 1);
+              continue;
+            }
+            ctx.save();
+            ctx.globalAlpha = s.life;
+            ctx.fillStyle = s.color;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, 2.3, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+      }
+
+      festiveAnimId = requestAnimationFrame(tick);
+    }
+
+    function initFestiveTheme() {
+      let saved = 'default';
+      try {
+        saved = localStorage.getItem(FESTIVE_STORAGE_KEY) || 'default';
+      } catch (e) {}
+      setFestiveTheme(saved);
+    }
+
+    window.addEventListener('resize', () => {
+      if (currentFestiveTheme !== 'default') resizeFestiveCanvas();
+    });
+
+    document.addEventListener('click', (e) => {
+      const wrapper = document.getElementById('festiveThemeWrapper');
+      if (wrapper && !wrapper.contains(e.target)) {
+        closeFestiveMenu();
+      }
+    });
+
     // ---------- GLOBAL INITIALIZATION ----------
     window.addEventListener('DOMContentLoaded', () => {
+      initFestiveTheme();
       autoSyncFromUrl();
       if (typeof InOutModule !== 'undefined') InOutModule.init();
       fetchLiveSheet();
@@ -8039,6 +8457,7 @@ PR1002705371,PO1002705371,Phiếu tạm,FZA50101,FZA50101 _ Sóng Thần _ Lưu 
       if (e.key === 'Escape') {
         closeModal();
         closeShareModal();
+        closeFestiveMenu();
       }
     });
   </script>
