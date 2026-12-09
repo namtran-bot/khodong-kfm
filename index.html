@@ -107,31 +107,30 @@
   </div>
 
   <!-- Top Navigation Bar -->
-  <header class="border-b border-slate-800 bg-slate-900/95 backdrop-blur sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+  <header class="border-b border-slate-800/90 bg-slate-900/95 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+    <div class="max-w-[1520px] mx-auto px-3 sm:px-5 lg:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
       
       <!-- Brand & Title (Official Seedcom Logistics Logo + KFM Frozen) -->
-      <div class="flex items-center space-x-3 cursor-pointer select-none" onclick="switchMainTab('tab-dashboard')">
-        <!-- Official Logo Image Container -->
-        <div class="w-11 h-11 rounded-xl bg-slate-800/90 border border-slate-700/80 flex items-center justify-center shadow-lg shadow-cyan-500/10 p-1 hover:border-cyan-500/50 transition">
-          <img src="logo_seedcom_icon.png" alt="Seedcom Logistics" class="w-9 h-9 object-contain" />
+      <div class="flex items-center space-x-2.5 cursor-pointer select-none" onclick="switchMainTab('tab-dashboard')">
+        <div class="w-9 h-9 rounded-xl bg-slate-800/90 border border-slate-700/80 flex items-center justify-center shadow-md shadow-cyan-500/10 p-1 hover:border-cyan-500/50 transition">
+          <img src="logo_seedcom_icon.png" alt="Seedcom Logistics" class="w-7 h-7 object-contain" />
         </div>
 
         <div>
-          <div class="flex items-center gap-2">
-            <h1 class="font-bold text-base text-white tracking-tight">SEEDCOM LOGISTICS</h1>
-            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">KHO ĐÔNG KFM</span>
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-bold text-sm text-white tracking-tight">SEEDCOM LOGISTICS</h1>
+            <span class="px-1.5 py-0.5 text-[9px] font-bold rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">KFM ĐÔNG</span>
           </div>
-          <p class="text-[11px] text-slate-400">Quản Trị Vận Hành Kingfoodmart (KFM_FROZEN)</p>
+          <p class="text-[10px] text-slate-400 hidden sm:block">Vận Hành Kho Đông (KFM_FROZEN)</p>
         </div>
       </div>
 
       <!-- Main Navigation Tabs -->
-      <nav class="flex items-center gap-1.5 bg-slate-950/80 p-1 rounded-xl border border-slate-800 text-xs font-semibold">
+      <nav class="flex flex-wrap items-center gap-1 bg-slate-950/80 p-1 rounded-xl border border-slate-800 text-[11px] font-semibold">
         <button 
           id="navBtnDashboard" 
           onclick="switchMainTab('tab-dashboard')"
-          class="px-3 py-1.5 rounded-lg bg-cyan-600 text-white shadow-sm flex items-center gap-1.5 transition"
+          class="px-2.5 py-1.5 rounded-lg bg-cyan-600 text-white shadow-sm flex items-center gap-1 transition"
         >
           <span>📊</span>
           <span>Dashboard Wave</span>
@@ -140,37 +139,37 @@
         <button 
           id="navBtnTool1" 
           onclick="switchMainTab('tab-tool1')"
-          class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white flex items-center gap-1.5 transition"
+          class="px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-white flex items-center gap-1 transition"
         >
           <span>📦</span>
-          <span>1. Đáp Ứng Booking & Vượt Tồn</span>
+          <span>1. Vượt Tồn</span>
         </button>
 
         <button 
           id="navBtnTool2" 
           onclick="switchMainTab('tab-tool2')"
-          class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white flex items-center gap-1.5 transition"
+          class="px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-white flex items-center gap-1 transition"
         >
           <span>🔍</span>
-          <span>2. Đối Chiếu BK - Pick - Thực Chia</span>
+          <span>2. Đối Chiếu BK</span>
         </button>
 
         <button 
           id="navBtnTool3" 
           onclick="switchMainTab('tab-tool3')"
-          class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white flex items-center gap-1.5 transition"
+          class="px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-white flex items-center gap-1 transition"
         >
           <span>📥</span>
-          <span>3. Kiểm Tra Đơn Put</span>
+          <span>3. Đơn Put</span>
         </button>
 
         <button 
           id="navBtnInOut" 
           onclick="switchMainTab('tab-inout')"
-          class="px-3 py-1.5 rounded-lg text-slate-400 hover:text-white flex items-center gap-1.5 transition"
+          class="px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-white flex items-center gap-1 transition"
         >
           <span>🎯</span>
-          <span>4. Đối Soát FC & Nhập - Xuất</span>
+          <span>4. FC & Nhập-Xuất</span>
         </button>
       </nav>
 
@@ -206,102 +205,102 @@
   </header>
 
   <!-- Main Workspace -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+  <main class="max-w-[1520px] mx-auto px-3 sm:px-5 lg:px-6 py-4">
 
     <!-- ========================================================================= -->
     <!-- TAB 1: MAIN DASHBOARD (DASHBOARD KHO ĐÔNG & GIÁM SÁT WAVE)                -->
     <!-- ========================================================================= -->
-    <div id="tab-dashboard" class="main-tab-content space-y-6">
+    <div id="tab-dashboard" class="main-tab-content space-y-4">
 
       <!-- Active Period Highlight Banner -->
-      <div class="bg-gradient-to-r from-blue-950/70 via-slate-900 to-slate-900 border border-cyan-800/40 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+      <div class="bg-gradient-to-r from-slate-800/95 via-slate-900/95 to-cyan-950/50 border border-cyan-500/30 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3 shadow-lg">
         <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-lg bg-cyan-500/20 text-cyan-300 flex items-center justify-center font-bold text-lg border border-cyan-500/30">
+          <div class="w-9 h-9 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center font-bold text-base border border-cyan-500/30 shrink-0">
             📅
           </div>
           <div>
-            <div class="flex items-center gap-2">
-              <span class="text-xs text-slate-400 font-medium">KỲ BÁO CÁO:</span>
-              <span class="text-sm font-bold text-cyan-300 uppercase" id="currentPeriodLabel">TẤT CẢ THỜI GIAN</span>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-[11px] text-slate-400 font-semibold uppercase tracking-wide">Kỳ báo cáo:</span>
+              <span class="text-xs sm:text-sm font-bold text-cyan-300 uppercase" id="currentPeriodLabel">TẤT CẢ THỜI GIAN</span>
             </div>
-            <p id="bannerDateBasisDesc" class="text-xs text-slate-400 mt-0.5">Đang lọc & xuất báo cáo theo <span class="text-amber-300 font-bold">Ngày Soạn Hàng</span> (áp dụng cho KPIs, biểu đồ, bảng và file Excel)</p>
+            <p id="bannerDateBasisDesc" class="text-[11px] text-slate-400 mt-0.5">Đang lọc & xuất báo cáo theo <span class="text-amber-300 font-bold">Ngày Soạn Hàng</span> (áp dụng cho KPIs, biểu đồ, bảng và file Excel)</p>
           </div>
         </div>
 
         <!-- Quick Switcher & Export -->
-        <div class="flex items-center gap-2 text-xs flex-wrap">
+        <div class="flex items-center gap-1.5 text-[11px] flex-wrap">
           <button onclick="selectMonthFast('12/2026')" class="px-2.5 py-1 rounded-lg bg-cyan-600/30 hover:bg-cyan-600 text-cyan-200 border border-cyan-500/40 font-semibold transition">Tháng 12/2026</button>
-          <button onclick="selectMonthFast('11/2026')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-medium transition">Tháng 11/2026</button>
-          <button onclick="selectMonthFast('10/2026')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-medium transition">Tháng 10/2026</button>
-          <button onclick="selectMonthFast('09/2026')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-medium transition">Tháng 09/2026</button>
-          <button onclick="selectMonthFast('08/2026')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-medium transition">Tháng 08/2026</button>
-          <button onclick="selectDaysFast(7)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-medium transition">7 ngày qua</button>
-          <button onclick="selectDaysFast(14)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-medium transition">14 ngày qua</button>
-          <button onclick="selectMonthFast('ALL')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-medium transition">Tất cả</button>
+          <button onclick="selectMonthFast('11/2026')" class="px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700 font-medium transition">T11/2026</button>
+          <button onclick="selectMonthFast('10/2026')" class="px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700 font-medium transition">T10/2026</button>
+          <button onclick="selectMonthFast('09/2026')" class="px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700 font-medium transition">T09/2026</button>
+          <button onclick="selectMonthFast('08/2026')" class="px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700 font-medium transition">T08/2026</button>
+          <button onclick="selectDaysFast(7)" class="px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700 font-medium transition">7 ngày</button>
+          <button onclick="selectDaysFast(14)" class="px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700 font-medium transition">14 ngày</button>
+          <button onclick="selectMonthFast('ALL')" class="px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-300 border border-slate-700 font-medium transition">Tất cả</button>
           
-          <button onclick="openShareModal()" class="ml-1 px-2.5 py-1 bg-amber-600/30 hover:bg-amber-600 text-amber-300 hover:text-white border border-amber-500/50 rounded-lg font-semibold flex items-center gap-1 transition shadow-sm" title="Tạo link chia sẻ dữ liệu đối chiếu">
-            <span>🔗 Chia Sẻ Link</span>
+          <button onclick="openShareModal()" class="ml-1 px-2.5 py-1 bg-amber-600/25 hover:bg-amber-600 text-amber-300 hover:text-white border border-amber-500/40 rounded-lg font-semibold flex items-center gap-1 transition" title="Tạo link chia sẻ dữ liệu đối chiếu">
+            <span>🔗 Chia sẻ</span>
           </button>
-          <button onclick="exportExcelReport()" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg flex items-center gap-1 transition shadow-sm">
-            <span>⬇ Xuất Excel (.xlsx)</span>
+          <button onclick="exportExcelReport()" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg flex items-center gap-1 transition shadow-md shadow-emerald-900/30">
+            <span>⬇ Xuất Excel</span>
           </button>
-          <button onclick="printMonthlyPDF()" class="px-3 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium rounded-lg border border-slate-700 transition">
+          <button onclick="printMonthlyPDF()" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 font-medium rounded-lg border border-slate-700 transition">
             <span>🖨️ In / PDF</span>
           </button>
         </div>
       </div>
 
       <!-- KPI Summary Cards -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
-        <div class="bg-slate-800/80 border border-slate-700/80 rounded-xl p-4 shadow-sm relative overflow-hidden">
-          <div class="text-xs font-medium text-slate-400">Tổng Số Wave</div>
-          <div class="text-2xl font-black text-white mt-1" id="kpiTotalWaves">0</div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="bg-slate-800/75 border border-slate-700/70 border-t-2 border-t-cyan-400 rounded-xl p-3.5 shadow-sm relative overflow-hidden hover:border-slate-600 transition">
+          <div class="text-[11px] font-semibold text-slate-400">Tổng Số Wave</div>
+          <div class="text-xl font-black text-white mt-0.5" id="kpiTotalWaves">0</div>
           <div class="text-[11px] text-cyan-400 mt-1 flex items-center gap-1 flex-wrap" id="kpiCompletedWaves">
             0 đã xuất
           </div>
-          <div class="absolute -bottom-2 -right-2 text-slate-700/30 text-5xl select-none font-bold">#</div>
+          <div class="absolute -bottom-2 -right-2 text-slate-700/25 text-4xl select-none font-bold">#</div>
         </div>
 
-        <div class="bg-slate-800/80 border border-slate-700/80 rounded-xl p-4 shadow-sm relative overflow-hidden">
-          <div class="text-xs font-medium text-slate-400">Tổng Lượng Yêu Cầu</div>
-          <div class="text-2xl font-black text-blue-400 mt-1" id="kpiTotalDemand">0</div>
+        <div class="bg-slate-800/75 border border-slate-700/70 border-t-2 border-t-blue-400 rounded-xl p-3.5 shadow-sm relative overflow-hidden hover:border-slate-600 transition">
+          <div class="text-[11px] font-semibold text-slate-400">Tổng Lượng Yêu Cầu</div>
+          <div class="text-xl font-black text-blue-400 mt-0.5" id="kpiTotalDemand">0</div>
           <div class="text-[11px] text-slate-400 mt-1">Sản phẩm đơn đặt</div>
-          <div class="absolute -bottom-2 -right-2 text-blue-900/20 text-5xl select-none font-bold">📦</div>
+          <div class="absolute -bottom-2 -right-2 text-blue-900/20 text-4xl select-none font-bold">📦</div>
         </div>
 
-        <div class="bg-slate-800/80 border border-slate-700/80 rounded-xl p-4 shadow-sm relative overflow-hidden">
-          <div class="text-xs font-medium text-slate-400">Lượng Allocate</div>
-          <div class="text-2xl font-black text-indigo-400 mt-1" id="kpiTotalAllocated">0</div>
+        <div class="bg-slate-800/75 border border-slate-700/70 border-t-2 border-t-indigo-400 rounded-xl p-3.5 shadow-sm relative overflow-hidden hover:border-slate-600 transition">
+          <div class="text-[11px] font-semibold text-slate-400">Lượng Allocate</div>
+          <div class="text-xl font-black text-indigo-400 mt-0.5" id="kpiTotalAllocated">0</div>
           <div class="text-[11px] text-slate-400 mt-1">Đã phân bổ vị trí</div>
-          <div class="absolute -bottom-2 -right-2 text-indigo-900/20 text-5xl select-none font-bold">🎯</div>
+          <div class="absolute -bottom-2 -right-2 text-indigo-900/20 text-4xl select-none font-bold">🎯</div>
         </div>
 
-        <div class="bg-slate-800/80 border border-slate-700/80 rounded-xl p-4 shadow-sm relative overflow-hidden">
-          <div class="text-xs font-medium text-slate-400">Lượng Thực Pick</div>
-          <div class="text-2xl font-black text-emerald-400 mt-1" id="kpiTotalPicked">0</div>
+        <div class="bg-slate-800/75 border border-slate-700/70 border-t-2 border-t-emerald-400 rounded-xl p-3.5 shadow-sm relative overflow-hidden hover:border-slate-600 transition">
+          <div class="text-[11px] font-semibold text-slate-400">Lượng Thực Pick</div>
+          <div class="text-xl font-black text-emerald-400 mt-0.5" id="kpiTotalPicked">0</div>
           <div class="text-[11px] text-emerald-400 mt-1" id="kpiPickRatio">0% đáp ứng</div>
-          <div class="absolute -bottom-2 -right-2 text-emerald-900/20 text-5xl select-none font-bold">✅</div>
+          <div class="absolute -bottom-2 -right-2 text-emerald-900/20 text-4xl select-none font-bold">✅</div>
         </div>
 
-        <div class="bg-slate-800/80 border border-slate-700/80 rounded-xl p-4 shadow-sm relative overflow-hidden">
-          <div class="text-xs font-medium text-slate-400">Lượng Rớt / Hụt</div>
-          <div class="text-2xl font-black text-rose-400 mt-1" id="kpiTotalShort">0</div>
+        <div class="bg-slate-800/75 border border-slate-700/70 border-t-2 border-t-rose-400 rounded-xl p-3.5 shadow-sm relative overflow-hidden hover:border-slate-600 transition">
+          <div class="text-[11px] font-semibold text-slate-400">Lượng Rớt / Hụt</div>
+          <div class="text-xl font-black text-rose-400 mt-0.5" id="kpiTotalShort">0</div>
           <div class="text-[11px] text-rose-400 mt-1 flex items-center gap-1">
             <span id="kpiWavesWithShort">0</span> Wave bị thiếu SKU
           </div>
-          <div class="absolute -bottom-2 -right-2 text-rose-900/20 text-5xl select-none font-bold">⚠️</div>
+          <div class="absolute -bottom-2 -right-2 text-rose-900/20 text-4xl select-none font-bold">⚠️</div>
         </div>
 
-        <div class="bg-slate-800/80 border border-slate-700/80 rounded-xl p-4 shadow-sm relative overflow-hidden">
-          <div class="text-xs font-medium text-slate-400">Tỷ Lệ Hoàn Thành TB</div>
-          <div class="text-2xl font-black text-amber-400 mt-1" id="kpiAvgRate">0%</div>
+        <div class="bg-slate-800/75 border border-slate-700/70 border-t-2 border-t-amber-400 rounded-xl p-3.5 shadow-sm relative overflow-hidden hover:border-slate-600 transition">
+          <div class="text-[11px] font-semibold text-slate-400">Tỷ Lệ Hoàn Thành TB</div>
+          <div class="text-xl font-black text-amber-400 mt-0.5" id="kpiAvgRate">0%</div>
           <div class="text-[11px] text-amber-300 mt-1" id="kpiPerfectRate">0% đạt 100%</div>
-          <div class="absolute -bottom-2 -right-2 text-amber-900/20 text-5xl select-none font-bold">📊</div>
+          <div class="absolute -bottom-2 -right-2 text-amber-900/20 text-4xl select-none font-bold">📊</div>
         </div>
       </div>
 
       <!-- Visual Charts Section (3 Clear View Options) -->
-      <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-5 shadow-lg space-y-4 no-print">
+      <div class="bg-slate-800/75 border border-slate-700/70 rounded-2xl p-4 shadow-lg space-y-3 no-print">
         
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/70 pb-3.5">
           <div>
@@ -339,8 +338,8 @@
 
         <div id="chartLegend" class="flex flex-wrap items-center justify-between gap-2 text-xs py-1 text-slate-300"></div>
 
-        <div id="chartSvgWrapper" class="relative w-full h-80 overflow-x-auto custom-scrollbar bg-slate-900/50 rounded-xl p-2 border border-slate-800/60">
-          <svg id="mainInteractiveSvg" class="w-full h-full min-w-[760px]" preserveAspectRatio="none"></svg>
+        <div id="chartSvgWrapper" class="relative w-full h-64 overflow-x-auto custom-scrollbar bg-slate-900/50 rounded-xl p-2 border border-slate-800/60">
+          <svg id="mainInteractiveSvg" class="w-full h-full" preserveAspectRatio="none"></svg>
         </div>
 
         <div id="dailyCardsWrapper" class="hidden">
@@ -508,42 +507,40 @@
       </div>
 
       <!-- Data Table -->
-      <div class="bg-slate-800/90 border border-slate-700 rounded-xl shadow-sm overflow-hidden">
-        <div class="p-4 border-b border-slate-700 flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-sm font-bold text-white flex items-center gap-2">
+      <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl shadow-lg overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-700/80 flex flex-wrap items-center justify-between gap-2 bg-slate-900/40">
+          <h2 class="text-sm font-bold text-white flex items-center gap-2 flex-wrap">
             <span>📋 Chi Tiết Các Đợt Sóng Xuất Kho Đông</span>
             <span class="text-xs font-normal text-cyan-300" id="tablePeriodSubtitle"></span>
           </h2>
-          <div class="text-xs text-slate-400 no-print flex items-center gap-3">
-            <span>Click vào tiêu đề cột để sắp xếp</span>
+          <div class="text-[11px] text-slate-400 no-print flex items-center gap-2">
+            <span>Bấm tiêu đề cột để sắp xếp</span>
             <span>•</span>
-            <span>Click dòng bất kỳ để xem chi tiết mã vượt tồn</span>
+            <span>Bấm từng dòng xem chi tiết</span>
           </div>
         </div>
 
-        <div class="overflow-x-auto custom-scrollbar">
-          <table class="w-full text-left text-xs whitespace-nowrap">
-            <thead class="bg-slate-900/80 text-slate-300 border-b border-slate-700 select-none">
+        <div class="overflow-x-auto max-h-[72vh] overflow-y-auto custom-scrollbar">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-slate-900/95 backdrop-blur sticky top-0 z-10 text-slate-300 border-b border-slate-700 select-none text-[11px]">
               <tr>
-                <th onclick="sortTable('stt')" class="py-3 px-3 cursor-pointer hover:text-white">STT ↕</th>
-                <th onclick="sortTable('wave')" class="py-3 px-3 cursor-pointer hover:text-white">Tên Wave ↕</th>
-                <th onclick="sortTable('pt')" class="py-3 px-3 cursor-pointer hover:text-white">Số PT ↕</th>
-                <th onclick="sortTable('type')" class="py-3 px-3 cursor-pointer hover:text-white">Loại Đơn ↕</th>
-                <th id="thPickDate" onclick="sortTable('pickDate')" class="py-3 px-3 cursor-pointer hover:text-amber-300 text-amber-300 font-bold" title="Đang dùng Ngày Soạn Hàng để lọc & xuất báo cáo">Ngày Soạn Hàng ★ ↕</th>
-                <th id="thShipDate" onclick="sortTable('shipDate')" class="py-3 px-3 cursor-pointer hover:text-white">Ngày Đi Hàng ↕</th>
-                <th onclick="sortTable('dispatchStatus')" class="py-3 px-3 text-center cursor-pointer hover:text-emerald-300 text-emerald-300" title="Tự động theo Ngày Đi Hàng (≤ hôm nay = Đã xuất hàng; > hôm nay = Chưa xuất hàng). Bấm trực tiếp từng dòng để chỉnh sửa.">Xuất Hàng (Thực Tế) ↕</th>
-                <th onclick="sortTable('status')" class="py-3 px-3 cursor-pointer hover:text-white">Trạng Thái ↕</th>
-                <th onclick="sortTable('shortSku')" class="py-3 px-3 cursor-pointer hover:text-white">Short SKU ↕</th>
-                <th onclick="sortTable('skuPerOrder')" class="py-3 px-3 text-right cursor-pointer hover:text-cyan-300" title="Số lượng SKU trên 1 đơn hàng">SKU / Đơn ↕</th>
-                <th onclick="sortTable('total')" class="py-3 px-3 text-right cursor-pointer hover:text-white">Tổng Lượng ↕</th>
-                <th onclick="sortTable('allocated')" class="py-3 px-3 text-right cursor-pointer hover:text-white">Allocate ↕</th>
-                <th onclick="sortTable('picked')" class="py-3 px-3 text-right cursor-pointer hover:text-white">Lượng Pick ↕</th>
-                <th onclick="sortTable('dropped')" class="py-3 px-3 text-right cursor-pointer hover:text-white" title="Số lượng Unit rớt đơn hàng">Unit Rớt Đơn ↕</th>
-                <th onclick="sortTable('rate')" class="py-3 px-4 text-center cursor-pointer hover:text-white">Tỷ Lệ Đáp Ứng ↕</th>
-                <th onclick="sortTable('recon')" class="py-3 px-3 text-center cursor-pointer hover:text-amber-300" title="Tình trạng Booking vượt tồn kho từ file đối chiếu">Tồn Kho & Vượt Tồn ↕</th>
+                <th onclick="sortTable('stt')" class="py-2.5 px-2.5 w-10 text-center cursor-pointer hover:text-white whitespace-nowrap"># ↕</th>
+                <th onclick="sortTable('wave')" class="py-2.5 px-2.5 cursor-pointer hover:text-white">Đợt Sóng (Wave · Số PT · Loại Đơn) ↕</th>
+                <th id="thPickDate" onclick="sortTable('pickDate')" class="py-2.5 px-2 cursor-pointer hover:text-amber-300 text-amber-300 font-bold whitespace-nowrap" title="Đang dùng Ngày Soạn Hàng để lọc & xuất báo cáo">Ngày Soạn ★ ↕</th>
+                <th id="thShipDate" onclick="sortTable('shipDate')" class="py-2.5 px-2 cursor-pointer hover:text-white whitespace-nowrap">Ngày Đi ↕</th>
+                <th onclick="sortTable('dispatchStatus')" class="py-2.5 px-2 text-center cursor-pointer hover:text-emerald-300 text-emerald-300 whitespace-nowrap" title="Tự động theo Ngày Đi Hàng (≤ hôm nay = Đã xuất hàng; > hôm nay = Chưa xuất hàng). Bấm trực tiếp từng dòng để chỉnh sửa.">Xuất Hàng ↕</th>
+                <th onclick="sortTable('shortSku')" class="py-2.5 px-2 cursor-pointer hover:text-white whitespace-nowrap" title="Trạng thái Pick, Short SKU & số SKU/Đơn">
+                  Pick & Short ↕ <span onclick="event.stopPropagation(); sortTable('skuPerOrder')" class="text-[10px] text-cyan-300 hover:underline ml-1" title="Sắp xếp theo SKU/Đơn">SKU↕</span>
+                </th>
+                <th onclick="sortTable('total')" class="py-2.5 px-2 text-right cursor-pointer hover:text-white whitespace-nowrap" title="Tổng lượng Yêu Cầu & Allocate">Y/C · Alloc ↕</th>
+                <th onclick="sortTable('picked')" class="py-2.5 px-2 text-right cursor-pointer hover:text-white whitespace-nowrap" title="Lượng Thực Pick & Unit Rớt Đơn">
+                  Pick / Rớt ↕ <span onclick="event.stopPropagation(); sortTable('dropped')" class="text-[10px] text-rose-300 hover:underline ml-1" title="Sắp xếp theo Unit Rớt">Rớt↕</span>
+                </th>
+                <th onclick="sortTable('rate')" class="py-2.5 px-2 text-center cursor-pointer hover:text-white whitespace-nowrap">Tỷ Lệ ↕</th>
+                <th onclick="sortTable('recon')" class="py-2.5 px-2.5 text-center cursor-pointer hover:text-amber-300 whitespace-nowrap" title="Tình trạng Booking vượt tồn kho từ file đối chiếu">Tồn Kho ↕</th>
               </tr>
             </thead>
-            <tbody id="ordersTableBody" class="divide-y divide-slate-700/60 text-slate-200"></tbody>
+            <tbody id="ordersTableBody" class="divide-y divide-slate-700/50 text-slate-200"></tbody>
           </table>
         </div>
 
@@ -1904,167 +1901,328 @@ function doPost(e) {
     let currentSelectedWaveObj = null;
 
     const INITIAL_CSV_DATA = `
-STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG THÁI ,SHORT,TỔNG LƯỢNG ,LƯỢNG ALLOCATE ĐƯỢC ,LƯỢNG PICK ,SỐ LƯỢNG UNIT RỚT ĐƠN HÀNG ,SỐ LƯỢNG SKU /ĐƠN HÀNG,TỶ LỆ 
-1,KFM_FROZEN_NSO_270826,PT1714502,hàng đông NSO đợt 1 đi hàng 27.08,24/08/2026,27/08/2026,HOÀN THÀNH ,6 SKU ,732,732,732,0,79,"100,0%"
-2,KFM_FROZEN_260826,PT1719215,Hàng ĐÔNG đi hàng ngày 26.08,25/08/2026,26/06/2026,HOÀN THÀNH ,11 SKU ,14864,14530,12669,1861,123,"85,2%"
-3,KFM_FROZEN_NS0_D1_270826,PT1723591,hàng đông NSO đợt 2 và đông daily đi hàng 27.08,26/06/2026,27/08/2026,HOÀN THÀNH ,20 SKU ,19316,18231,14351,3880,124,"74,3%"
-4, Wave - KFM_FROZEN_280626,PT1728736,hàng ĐÔNG đi hàng ngày 28.08,27/08/2026,28/8/2026,HOÀN THÀNH ,27 SKU ,15150,13424,12208,1216,129,"80,6%"
-5,KFM_FROZEN_290826,PT1733543,hàng ĐÔNG đi hàng 29.08,28/8/2026,29/08/2026,HOÀN THÀNH ,27 SKU ,15061,13867,12822,1045,124,"85,1%"
-6,KFM_FROZEN_CNSO_290826,PT1734211,Booking châm hàng ĐÔNG NSO A232 đi hàng ngày 29.08,28/8/2026,29/08/2026,HOÀN THÀNH ,6 SKU ,317,275,233,42,32,"73,5%"
-7, KFM_FROZEN_BSNSO_290826,PT1734396,Booking bổ sung NSO A232 hàng ĐÔNG mã short tồn đi hàng 29.08,28/8/2026,29/08/2026,HOÀN THÀNH ,0 SKU ,24,24,24,0,5,"100,0%"
-8,KFM_FROZEN_300826,PT1738035,Booking hàng ĐÔNG đi hàng ngày 30.08,29/08/2026,30/08/2026,HOÀN THÀNH ,23 SKU ,12395,11427,10974,453,124,"88,5%"
-9,KFM_FROZEN_310826,PT1741603,hàng ĐÔNG đi hàng ngày 31.08,30/08/2026,31/08/2026,HOÀN THÀNH ,24SKU ,8685,7597,6500,1097,118,"74,8%"
-10,KFM_FROZEN_BS_310826,PT1742468,bổ sung hàng Đông về hàng ngày 31.08,30/08/2026,31/08/2026,HOÀN THÀNH ,26 SKU,1694,1328,1200,128,98,"70,8%"
-11,KFM_FROZEN_BS_A232_310826,PT1742671,bổ sung thêm 1 ST mà chia thiếu của Anh Thiện,30/08/2026,31/08/2026,HOÀN THÀNH ,8 SKU,246,209,205,4,42,"83,3%"
-12,KFM_FROZEN_NSO_040926,PT1749839,hàng ĐÔNG NSO đợt 1 đi hàng ngày 04.09,01/09/2026,04/09/2026,HOÀN THÀNH ,3sku,784,760,760,0,81,"96,9%"
-13,KFM_FROZEN_020926,PT1749853,DAILY 02.09.2026,01/09/2026,02/09/2026,HOÀN THÀNH ,3 SKU,12988,12453,12453,0,125,"95,9%"
-14,KFM_FROZEN_030926,PT1754784,DAILY 03.09.2026,02/09/2026,03/09/2026,HOÀN THÀNH ,0 SKU,14048,14048,14048,0,122,"100,0%"
-15,KFM_FROZEN_040926,PT1759106,DAILY + NSO BS 04.09.26,03/09/2026,04/09/2026,HOÀN THÀNH ,0 SKU,11915,11915,11914,1,115,"100,0%"
-16,KFM_FROZEN_050926,PT1764778,booking hàng ĐÔNG đi hàng 05.09,04/09/2026,05/09/2026,HOÀN THÀNH ,0 SKU ,13778,13778,13778,0,88,"100,0%"
-17,KFM_FROZEN_060926,PT1769197,booking hàng ĐÔNG đi hàng 06.09,05/09/2026,06/09/2026,HOÀN THÀNH ,4 SKU,11252,11146,11146,0,115,"99,1%"
-18,KFM_FROZEN_CNSO_060926,PT1769763,châm NSO,05/09/2026,06/09/2026,HOÀN THÀNH ,0 SKU ,146,146,146,0,14,"100,0%"
-19,KFM_FROZEN_070926,PT1773623,booking hàng ĐÔNG đi hàng 07.09,06/09/2026,07/09/2026,HOÀN THÀNH ,7 SKU,10270,10216,10039,177,111,"97,8%"
-20,KFM_FROZEN_080926,PT1778209,booking hàng ĐÔNG đi hàng ngày 08.09,07/09/2026,08/09/2026,HOÀN THÀNH ,0 SKU ,15372,15222,15202,20,25,"98,9%"
-21,KFM_FROZEN_BS_080926,PT1779129,booking hàng ĐÔNG (mã sắp ngưng) đi hàng ngày 08.09,07/09/2026,08/09/2026,HOÀN THÀNH ,0 SKU ,5212,5212,5159,53,12,"99,0%"
-22,KFM_FROZEN_NSO_A250,PT1783212,hàng ĐÔNG NSO đợt 1 đi hàng ngày 11.09,08/09/2026,11/09/2026,HOÀN THÀNH ,0 SKU ,739,739,731,8,71,"98,9%"
-23,KFM_FROZEN_090926,PT1783893,hàng ĐÔNG đi hàng ngày 09.09,08/09/2026,09/09/2026,HOÀN THÀNH ,0 SKU ,10366,10366,10366,0,100,"100,0%"
-24,KFM_FROZEN_100926,PT1789442,hàng ĐÔNG đi hàng ngày 10.09,09/09/2026,10/09/2026,HOÀN THÀNH ,0 SKU ,11876,11876,11876,0,112,"100,0%"
-25,KFM_FROZEN_DL_NSO_110926,PT1795286,hàng đông NSO đợt 2 và đông daily đi hàng 11.09,10/09/2026,11/09/2026,HOÀN THÀNH ,0 SKU ,12747,12571,12571,0,99,"98,6%"
-26,KFM_FROZEN_120926,PT1801223,hàng ĐÔNG đi hàng ngày 12.09,11/09/2026,12/09/2026,HOÀN THÀNH ,0 SKU ,13355,13355,13257,98,111,"99,3%"
-27,KFM_FROZEN_130926,PT1807225,hàng ĐÔNG đi hàng ngày 13.09,12/09/2026,13/09/2026,HOÀN THÀNH ,2 SKU,12635,12635,12605,30,81,"99,8%"
-28,KFM_FROZEN_CA250,PT1808173,châm NSO,12/09/2026,13/09/2026,HOÀN THÀNH ,0 SKU,106,106,106,0,11,"100,0%"
-29,KFM_FROZEN_140926,PT1811728,hàng ĐÔNG đi hàng ngày 14.09,13/09/2026,14/09/2026,HOÀN THÀNH ,1 SKU,10852,10782,10782,0,81,"99,4%"
-30,KFM_FROZEN_160926,PT1823756,hàng ĐÔNG đi hàng ngày 16.09,15/09/2026,16/09/2026,HOÀN THÀNH ,0 sku,10602,10602,10602,0,99,"100,0%"
-31,KFM_FROZEN_NSO_180926,PT1823803,ĐƠN NSO,15/09/2026,18/09/2026,HOÀN THÀNH ,9 sku,2475,2285,2279,6,87,"92,1%"
-32,KFM_FROZEN_170926,PT1828684,Em gửi booking hàng đông giao ngày 17/09,16/09/2026,17/09/2026,HOÀN THÀNH ,0 sku,11700,11700,11684,16,101,"99,9%"
-33,KFM_FROZEN_BS_170926,PT1829883,BS KEM,16/09/2026,17/09/2026,HOÀN THÀNH ,0 SKU,16,16,16,0,1,"100,0%"
-34,KFM_FROZEN_BSD2_170926,PT1830637,BS CHẢ GIÒ,16/09/2026,17/09/2026,HOÀN THÀNH ,0 SKU,88,88,88,0,2,"100,0%"
-35,KFM_FROZEN_180926,PT1835454,Em gửi booking hàng đông giao ngày 18/09,17/09/2026,18/09/2026,HOÀN THÀNH ,0 SKU,9387,9387,9375,12,101,"99,9%"
-36,KFM_FROZEN_NS0_BS,PT1836248,BS NSO 18/09,17/09/2026,18/09/2026,HOÀN THÀNH ,0 SKU,56,56,56,0,4,"100,0%"
-37,KFM_FROZEN_190926,PT1841684,booking hàng đông giao ngày 19/09,18/09/2026,19/09/2026,HOÀN THÀNH ,0 SKU,8756,8756,8756,0,72,"100,0%"
-38,KFM_FROZEN_BS_190926,PT1842524,booking hàng đông giao ngày 19/09,18/09/2026,19/09/2026,HOÀN THÀNH ,0 SKU,1431,1431,1431,0,6,"100,0%"
-39,KFM_FROZEN_200926,PT1847464,booking hàng đông giao ngày 20/09,19/09/2026,20/09/2026,HOÀN THÀNH ,0 SKU,11689,11689,11689,0,84,"100,0%"
-40,KFM_FROZEN_BS_NSO_200926,PT1847911,booking NSO hàng đông giao ngày 20/09,17/09/2026,20/09/2026,HOÀN THÀNH ,0 SKU,338,338,338,0,21,"100,0%"
-41,KFM_FROZEN_210926,PT1848061,booking hàng đông giao ngày 21/09,20/09/2026,21/09/2026,HOÀN THÀNH ,0 SKU,11898,11898,11898,0,87,"100,0%"
-42,KFM_FROZEN_240926,PT1857959,booking hàng đông giao cho 2 NSO A215 A247 ngày 24/09,21/09/2026,24/09/2026,HOÀN THÀNH ,0 SKU,1492,1492,1492,0,72,"100,0%"
-43,KFM_FROZEN_220926,PT1858668,booking hàng đông giao ngày 22/09,21/09/2026,22/09/2026,HOÀN THÀNH ,0 SKU,10828,10828,10828,0,95,"100,0%"
-44,KFM_FROZEN_230926,PT1864360,Booking hàng ĐÔNG đi hàng ngày 23.09,22/09/2026,23/09/2026,HOÀN THÀNH ,0 SKU,14203,14203,14203,0,107,"100,0%"
-45,KFM_FROZEN_DL_240926,PT1870253,Booking ĐÔNG và ĐÔNG booking đợt 2 NSO đi hàng ngày 24.09,23/09/2026,24/09/2026,HOÀN THÀNH ,1 SKU ,15702,15680,15600,80,104,"99,4%"
-46,KFM_FROZEN_250926,PT1875803,Booking ĐÔNG đi hàng ngày 25.09,24/09/2026,25/09/2026,HOÀN THÀNH ,1 SKU ,11369,11285,11285,0,98,"99,3%"
-47,KFM_FROZEN_BS_250926,PT1876703,Booking ĐÔNG đi hàng ngày 25.09 - bổ sung,24/09/2026,25/09/2026,HOÀN THÀNH ,0 SKU,142,142,142,0,25,"100,0%"
-48,KFM_FROZEN_260926,PT1881689,booking hàng ĐÔNG đi hàng ngày 26.09,24/09/2026,26/09/2026,HOÀN THÀNH ,1 SKU,18842,18792,18792,0,105,"99,7%"
-49,KFM_FROZEN_BS_NSO_260926,PT1882705,booking châm hàng đông NSO đi hàng ngày 26.09,25/09/2026,26/09/2026,HOÀN THÀNH ,0 SKU ,221,221,221,0,21,"100,0%"
-50,KFM_FROZEN_290926,PT1897483,File boooking hàng ĐÔNG đi hàng ngày 29.09,28/09/2026,29/09/2026,HOÀN THÀNH ,0 SKU,19310,19310,19310,0,132,"100,0%"
-51,KFM_FROZEN_300926,PT1902740,booking hàng ĐÔNG đi hàng ngày 30.09,29/09/2026,30/09/2026,HOÀN THÀNH ,0 SKU,19208,19208,19208,0,121,"100,0%"
-52,KFM_FROZEN_NSO_021026,PT1902070,booking hàng ĐÔNG NSO đợt 1 đi hàng ngày 02.10,30/09/2026,02/10/2026,HOÀN THÀNH ,0 SKU,647,647,647,0,58,"100,0%"
-53,KFM_FROZEN_011026,PT1908222,Booking hàng ĐÔNG đi hàng ngày 01.10,30/09/2026,01/10/2026,HOÀN THÀNH ,0 SKU ,13535,13535,13535,0,121,"100,0%"
-54,KFM_FROZEN_BS_011026,PT1908795,Booking hàng ĐÔNG đi hàng ngày 01.10 bổ sung,30/09/2026,01/10/2026,HOÀN THÀNH ,0 SKU ,60,60,60,0,1,"100,0%"
-55,KFM_FROZEN_021026,PT1913493,Booking hàng ĐÔNG đi hàng ngày 02.10,01/10/2026,02/10/2026,HOÀN THÀNH ,0 SKU ,10695,10695,10694,1,119,"100,0%"
-56,KFM_FROZEN_BS_NSO_A222,PT1912638,booking hàng ĐÔNG NSO đợt 2 đi hàng ngày 02.10,01/10/2026,02/10/2026,HOÀN THÀNH ,0 SKU ,27,27,27,0,4,"100,0%"
-57,KFM_FROZEN_BS_021026,PT1914184,Booking hàng ĐÔNG đi hàng ngày 02.10 - Bổ sung,01/10/2026,02/10/2026,HOÀN THÀNH ,0 SKU ,610,610,610,0,1,"100,0%"
-58,KFM_FROZEN_031026,PT1918877,Booking hàng ĐÔNG đi hàng ngày 03.10,02/10/2026,03/10/2026,HOÀN THÀNH ,0 SKU ,14854,14854,14854,0,115,"100,0%"
-59,KFM_FROZEN_BS_031026,PT1919339,Booking hàng ĐÔNG đi hàng ngày 03.10 - bổ sung,02/10/2026,03/10/2026,HOÀN THÀNH ,1 SKU,456,456,454,2,5,"99,6%"
-60,KFM_FROZEN_061026,PT1935371,booking hàng ĐÔNG đi hàng ngày 06.10,05/10/2026,06/10/2026,HOÀN THÀNH ,0 SKU ,21321,21321,21321,0,121,"100,0%"
-61,KFM_FROZEN_NSO_081026,PT1935358,booking hàng ĐÔNG NSO đợt 1 đi hàng ngày 08.10,05/10/2026,08/10/2026,HOÀN THÀNH ,0 SKU ,1560,1560,1560,0,80,"100,0%"
-62,KFM_FROZEN_071026,PT1940757,Booking hàng ĐÔNG đi hàng ngày 07.10,06/10/2026,07/10/2026,HOÀN THÀNH ,0 SKU ,20326,20326,20326,0,124,"100,0%"
-63,KFM_FROZEN_081026,PT1946978,booking hàng ĐÔNG đi hàng ngày 08.10,07/10/2026,08/10/2026,HOÀN THÀNH ,0 SKU ,15611,15611,15611,0,122,"100,0%"
-64,KFM_FROZEN_BS_NSO_081026,PT1946389,booking hàng ĐÔNG NSO đợt 2 đi hàng ngày 08.10,07/10/2026,08/10/2026,HOÀN THÀNH ,4 SKU ,748,664,664,0,52,"88,8%"
-65,KFM_FROZEN_091026,PT1952290,booking hàng ĐÔNG đi hầng ngày 09.10,08/10/2026,09/10/2026,HOÀN THÀNH ,0 SKU,12785,12785,12785,0,117,"100,0%"
-66,KFM_FROZEN_101026,PT1958199,Booking hàng ĐÔNG đi hàng ngày 10.10,09/10/2026,10/10/2026,HOÀN THÀNH ,0 SKU ,16781,16781,16781,0,122,"100,0%"
-67,KFM_FROZEN_BS_NSO_101026,PT1959293,"Booking hàng ĐÔNG NSO A246, A258, A259 đợt bổ sung đi hàng ngày 10.10",09/10/2026,10/10/2026,HOÀN THÀNH ,0 SKU ,198,198,198,0,20,"100,0%"
-68,KFM_FROZEN_NSO_HN_141026,PT1959202,Booking NSO B001 đợt 1 đi hàng ngày 14.10,10/10/2026,14/10/2026,HOÀN THÀNH ,0 SKU ,839,839,839,0,66,"100,0%"
-69,KFM_FROZEN_BS_NSO_HN_141026,PT1959297,Booking NSO B001 đợt 1 đi hàng ngày 14.10 - Bổ sung,10/10/2026,14/10/2026,HOÀN THÀNH ,0 SKU ,56,56,56,0,5,"100,0%"
-70,KFM_FROZEN_131026,PT1974488,booking hàng ĐÔNG đi hàng ngày 13.10,12/10/2026,13/10/2026,HOÀN THÀNH ,0 SKU ,19501,19501,19501,0,120,"100,0%"
-71,KFM_FROZEN_NSO_A266,PT1974478,booking hàng ĐÔNG NSO A266 đợt 1 đi hàng ngày 15.10,12/10/2026,15/10/2026,HOÀN THÀNH ,0 SKU ,790,790,790,0,77,"100,0%"
-72,KFM_FROZEN_NSO_HN_171026,PT1974956,Booking NSO B001 đợt 2 đi hàng ngày 17.10 (Lưu kho Hà Nội),12/10/2026,14/10/2026,HOÀN THÀNH ,0 SKU,1971,1971,1971,0,70,"100,0%"
-73,KFM_FROZEN_141026,PT1979901,booking hàng ĐÔNG đi hàng ngày 14.10,13/10/2026,14/10/2026,HOÀN THÀNH ,0 SKU ,18546,18546,18538,8,121,"100,0%"
-74,KFM_FROZEN_BS_141026,PT1980870,Booking hàng ĐÔNG đi hàng ngày 14.10 - Bổ sung,13/10/2026,14/10/2026,HOÀN THÀNH ,0 SKU ,1798,1798,1798,0,1,"100,0%"
-75,KFM_FROZEN_151026,PT1985355,Booking hàng ĐÔNG đi hàng ngày 15.10,14/10/2026,15/10/2026,HOÀN THÀNH ,0 SKU ,15092,15092,15092,0,122,"100,0%"
-76,KFM_FROZEN_BS_NSO_151026,PT1985342,Booking hàng ĐÔNG NSO đợt 2 đi hàng ngày 15.10,14/10/2026,15/10/2026,HOÀN THÀNH ,0 SKU ,67,67,67,0,8,"100,0%"
-77,KFM_FROZEN_161026,PT1992163,booking hàng ĐÔNG đi hàng ngày 16.10,15/10/2026,16/10/2026,HOÀN THÀNH ,0 SKU,12078,12078,12078,0,122,"100,0%"
-78,KFM_FROZEN_HN_171026,PT1996374,booking hàng đông giao ngày 17/10 cho kho DC Long Biên,16/10/2026,17/10/2026,HOÀN THÀNH ,0 SKU ,"2,056","2,056","2,056",0,49,"100,0%"
-79,KFM_FROZEN_171026,PT1997961,booking hàng ĐÔNG đi hàng ngày 17.10,16/10/2026,17/10/2026,HOÀN THÀNH ,0 SKU,18324,18324,18321,3,122,"100,0%"
-80,KFM_FROZEN_NSO_A266_171026,PT1998604,booking hàng Đông châm hàng NSO A266 đi hàng ngày 17.10,16/10/2026,17/10/2026,HOÀN THÀNH ,0 SKU ,50,50,50,0,15,"100,0%"
-81,KFM_FROZEN_201026,PT2014042,booking hàng ĐÔNG đi hàng ngày 20.10,19/10/2026,20/10/2026,HOÀN THÀNH ,0 SKU,19443,19443,19443,0,118,"100,0%"
-82,KFM_FROZEN_NSO_221026,PT2013585,booking hàng ĐÔNG NSO đợt 1 đi hàng ngày 22.10,19/10/2026,22/10/2026,HOÀN THÀNH ,0 SKU,2005,2005,2005,0,78,"100,0%"
-83,KFM_FROZEN_211026,PT2019640,booking hàng ĐÔNG đi hàng ngày 21.10,20/10/2026,21/10/2026,HOÀN THÀNH ,0 SKU,22121,22121,22121,0,119,"100,0%"
-84,KFM_FROZEN_NSO_A262_231026,PT2019605,booking hàng ĐÔNG NSO A262 đợt 1 đi hàng ngày 23.10,20/10/0206,23/10/2026,HOÀN THÀNH ,0 SKU,615,615,615,0,56,"100,0%"
-85,KFM_FROZEN_221026,PT2025454,booking hàng ĐÔNG đi hàng ngày 22.10,21/10/2026,22/10/2026,HOÀN THÀNH ,0 SKU,16452,16452,16452,0,120,"100,0%"
-86,KFM_FROZEN_NS_NSO_221026,PT2025438,booking hàng ĐÔNG NSO A216 A254 A260 đợt 2 đi hàng ngày 22.10,21/10/2026,22/10/2026,HOÀN THÀNH ,0 SKU,170,170,170,0,10,"100,0%"
-87,KFM_FROZEN_BS_221026,PT2025958,Booking hàng ĐÔNG đi hàng ngày 22.10 (bổ sung),21/10/2026,22/10/2026,HOÀN THÀNH ,0 SKU,76,76,76,0,1,"100,0%"
-88,KFM_FROZEN_231026,PT2030891,booking hàng ĐÔNG đi hàng ngày 23.10,22/10/2026,23/10/2026,HOÀN THÀNH ,0 SKU,10692,10692,10692,0,122,"100,0%"
-89,KFM_FROZEN_BS_NSO_231026,PT2030594,booking hàng ĐÔNG NSO A262 đợt 2 đi hàng ngày 23.1012:46,22/10/2026,23/10/2026,HOÀN THÀNH ,0 SKU,48,48,48,0,6,"100,0%"
-90, KFM_FROZEN_HN_241026,PT2031558,booking hàng đông giao kho DC Long Biên xuất ngày 24.10,22/10/2026,24/10/2026,HOÀN THÀNH ,0 SKU,1353,1353,1353,0,45,"100,0%"
-91,KFM_FROZEN_BS_HN_241026,PT2035936,booking hàng đông bổ sung giao cho DC Long Biên ngày 24/10,23/10/2026,24/10/2026,HOÀN THÀNH ,0 SKU,90,90,90,0,1,"100,0%"
-92,KFM_FROZEN_241026,PT2036570,booking hàng ĐÔNG đi hàng ngày 24.10,23/10/2026,24/10/2026,HOÀN THÀNH ,0 SKU,18241,18241,18241,0,122,"100,0%"
-93,KFM_FROZEN_BS_241026,PT2037667,booking hàng ĐÔNG BS đi hàng ngày 24.10,23/10/2026,24/10/2026,HOÀN THÀNH ,0 SKU,378,378,378,0,26,"100,0%"
-94,KFM_FROZEN_BS_NSO__A262_241026,PT2043162,booking hàng ĐÔNG NSO A262 đợt bổ sung đi hàng ngày 25.10,24/10/2026,25/10/2026,HOÀN THÀNH ,0 SKU,176,176,176,0,15,"100,0%"
-95,KFM_FROZEN_A240_261026,PT2048819,booking hàng đông bổ sung hàng cho A240,26/10/2026,26/10/2026,HOÀN THÀNH ,0 SKU,246,246,246,0,44,"100,0%"
-96,KFM_FROZEN_271026,PT2053116,booking hàng ĐÔNG đi hàng ngày 27.10,26/10/2026,27/10/2026,HOÀN THÀNH ,0 SKU,17137,17137,17137,0,120,"100,0%"
-97,KFM_FROZEN_BS_271026,PT2053145,booking hàng ĐÔNG đi hàng ngày 27.10 - Bổ sung12:25,26/10/2026,27/10/2026,HOÀN THÀNH ,0 SKU,288,288,288,0,1,"100,0%"
-98,KFM_FROZEN_NSO_291026,PT2053068,booking hàng ĐÔNG NSO A265 A271 đợt 1 đi hàng ngày 29.10,26/10/2026,29/10/2026,HOÀN THÀNH ,0 SKU,1258,1258,1258,0,57,"100,0%"
-99,KFM_FROZEN_281026,PT2058722,Boooking Hàng ĐÔNG đi hàng ngày 28.10,27/10/2026,28/10/2026,HOÀN THÀNH ,0 SKU,15842,15842,15842,0,123,"100,0%"
-100,KFM_FROZEN_NSO_301026,PT2057742,Booking hàng ĐÔNG NSO A243 A269 đợt 1 đi hàng ngày 30.10,27/10/2026,30/10/2026,HOÀN THÀNH ,0 SKU,1278,1278,1278,0,58,"100,0%"
-101,KFM_FROZEN_291026,PT2065080,Booking hàng ĐÔNG đi hàng ngày 29.10,28/10/2026,29/10/2026,HOÀN THÀNH ,0 SKU,11941,11941,11941,0,122,"100,0%"
-102,KFM_FROZEN_BS_291026,PT2065364,Booking hàng ĐÔNG đi hàng ngày 29.10 ( bổ sung),28/10/2026,29/10/2026,HOÀN THÀNH ,0 SKU,1048,1048,1048,0,5,"100,0%"
-103,KFM_FROZEN_BS_NSO_2910,PT2065039,"Booking hàng ĐÔNG NSO A265, A271 đợt 2 đi hàng ngày 29.10",28/10/2026,29/10/2026,HOÀN THÀNH ,0 SKU,80,80,80,0,5,"100,0%"
-104,KFM_FROZEN_HN_311026,PT2069849,Booking giao hàng cho DC Long Biên ngày 31/10,29/10/2026,31/10/2026,HOÀN THÀNH ,0 SKU,653,653,653,0,14,"100,0%"
-105,KFM_FROZEN_301026,PT2070756,boooking hàng ĐÔNG đi hàng ngày 30.10,29/10/2026,30/10/2026,HOÀN THÀNH ,0 SKU,9328,9328,9328,0,122,"100,0%"
-106,KFM_FROZEN_BS_NSO_301026,PT2070701,booking hàng ĐÔNG NSO A143 A269 đợt 2 đi hàng ngày 30.10,29/10/2026,30/10/2026,HOÀN THÀNH ,0 SKU,72,72,72,0,6,"100,0%"
-107,KFM_FROZEN_BS_301026,PT2071507,booking hàng ĐÔNG đi hàng ngày 30.10,29/10/2026,30/10/2026,HOÀN THÀNH ,0 SKU,312,312,312,0,1,"100,0%"
-108,KFM_FROZEN_311026,PT2077128,booking hàng ĐÔNG đi hàng ngày 31.10,30/10/2026,31/10/2026,HOÀN THÀNH ,0 SKU,8390,8390,8390,0,123,"100,0%"
-109,KFM_FROZEN_BS_311026,PT2078185,Booking hàng ĐÔNG NSO A265 A271 đợt châm hàng đi hàng ngày 31.10,30/10/2026,31/10/2026,HOÀN THÀNH ,0 SKU,264,264,264,0,28,"100,0%"
-110,KFM_FROZEN_CHAM_NSO_011126,PT2083340,Booking hàng đông châm NSO A243 A269 đi hàng ngày 01.11,31/10/2026,01/11/2026,HOÀN THÀNH ,0 SKU,292,292,292,0,23,"100,0%"
-111,KFM_FROZEN_031126,PT2092433,Booking hàng ĐÔNG đi hàng ngày 03.11,02/11/2026,03/11/2026,HOÀN THÀNH ,0 SKU,16730,16730,16730,0,129,"100,0%"
-112,KFM_FROZEN_041126 ,PT2097647,booking hàng ĐÔNG đi hàng ngày 04.11,03/11/2026,04/11/2026,HOÀN THÀNH ,0 SKU,12535,12535,12535,0,128,"100,0%"
-113,KFM_FROZEN_NSO_061126,PT2096851,booking hàng ĐÔNG NSO A227 A264 đợt 1 đi hàng ngày 06.11,03/11/2026,06/11/2026,HOÀN THÀNH ,0 SKU,1350,1350,1350,0,64,"100,0%"
-114,KFM_FROZEN_051126,PT2103675,Booking hàng ĐÔNG đi hàng ngày 05.11,04/11/2026,05/11/2026,HOÀN THÀNH ,0 SKU,12701,12701,12701,0,127,"100,0%"
-115,KFM_FROZEN_061126,PT2108910,Booking hàng ĐÔNG và ĐÔNG NSO đợt 2 đi hàng ngày 06.11,05/11/2026,06/11/2026,HOÀN THÀNH ,0 SKU,13778,13778,13778,0,126,"100,0%"
-116,KFM_FROZEN_HN_071126,PT2109837,booking hàng đông giao cho DC hà nội xuất ngày 07/11,05/11/2026,07/11/2026,HOÀN THÀNH ,0 SKU,398,398,398,0,16,"100,0%"
-117,KFM_FROZEN_071126,PT2114270,booking hàng ĐÔNG đi hàng ngày 07.11,06/11/2026,07/11/2026,HOÀN THÀNH ,0 SKU,18643,18643,18643,0,130,"100,0%"
-118,KFM_FROZEN_CHAM_NSO_081126,PT2120450,booking hàng ĐÔNG đợt châm NSO A227 A264 đi hàng ngày 08.11,07/11/2026,08/11/2026,HOÀN THÀNH ,0 SKU,358,358,358,0,31,"100,0%"
-119,KFM_FROZEN_101126,PT2129407,booking hàng ĐÔNG đi hàng ngày 10.11,09/11/2026,10/11/2026,HOÀN THÀNH ,0 SKU,22628,22628,22628,0,124,"100,0%"
-120,KFM_FROZEN_NSO_A279_121126,PT2129392,Booking hàng ĐÔNG NSO đợt 1 A279 đi hàng ngày 12.11,09/11/2026,12/11/2026,HOÀN THÀNH ,0 SKU,611,611,611,0,58,"100,0%"
-121,KFM_FROZEN_111126,PT2134725,Booking hàng ĐÔNG đi hàng ngày 11.11,10/11/2026,11/11/2026,HOÀN THÀNH ,0 SKU,16653,16653,16653,0,124,"100,0%"
-122,KFM_FROZEN_NSO_A277_131126,PT2134695,booking hàng ĐÔNG đợt 1 NSO A277 đi hàng ngày 13.11,10/11/2026,13/11/2026,HOÀN THÀNH ,0 SKU,633,633,633,0,60,"100,0%"
-123,KFM_FROZEN_121126,PT2140509,Booking hàng ĐÔNG và ĐÔNG NSO đợt 2 A279 đi hàng ngày 12.11,11/11/2026,12/11/2026,HOÀN THÀNH ,0 SKU,11615,11615,11615,0,122,"100,0%"
-124,KFM_FROZEN_BS_121126,PT2140990,Booking hàng ĐÔNG đi hàng ngày 12.11 - Bổ sung,11/11/2026,12/11/2026,HOÀN THÀNH ,0 SKU,110,110,110,0,1,"100,0%"
-125,KFM_FROZEN_131126,PT2145784,Booking hàng ĐÔNG và ĐÔNG NSO đợt 2 đi hàng ngày 13.11,12/11/2026,13/11/2026,HOÀN THÀNH ,0 SKU,11790,11790,11747,43,123,"99,6%"
-126,KFM_FROZEN_141126,PT2151285,Booking hàng ĐÔNG đi hàng ngày 14.11,13/11/2026,14/11/2026,HOÀN THÀNH ,1 SKU,19608,19606,19606,0,122,"100,0%"
-127,KFM_FROZEN_CNSO_A279_141126,PT2152624,booking hàng ĐÔNG đợt châm NSO A279 đi hàng ngày 14.11,13/11/2026,14/11/2026,HOÀN THÀNH ,0 SKU,286,286,286,0,38,"100,0%"
-128,KFM_FROZEN_CNSO_A277_151126,PT2157728,booking hàng ĐÔNG NSO đợt châm A277 đi hàng ngày 15.11,14/11/2026,15/11/2026,HOÀN THÀNH ,0 SKU,188,188,188,0,27,"100,0%"
-129,KFM_FROZEN_171126,PT2166679,Booking hàng ĐÔNG đi hàng ngày 17.11,16/11/2026,17/11/2026,HOÀN THÀNH ,0 SKU,18406,18406,18406,0,128,"100,0%"
-130,KFM_FROZEN_NSO_191126,PT2166664,Booking hàng ĐÔNG NSO đợt 1 A270 đi hàng ngày 19.11,16/11/2026,19/11/2026,HOÀN THÀNH ,0 SKU,805,805,805,0,78,"100,0%"
-131,KFM_FROZEN_181126,PT2171830,Booking hàng ĐÔNG đi hàng ngày 18.11,17/11/2026,18/11/2026,HOÀN THÀNH ,0 SKU,17630,17630,17630,0,129,"100,0%"
-132,KFM_FROZEN_NSO_201126,PT2171761,booking hàng ĐÔNG NSO đợt 1 A228 A278 A206 đi hàng ngày 20.11,17/11/2026,20/11/2026,HOÀN THÀNH ,0 SKU,2095,2095,2095,0,83,"100,0%"
-133,KFM_FROZEN_191126,PT2177655,Booking hàng ĐÔNG NSO đợt 2 A270 và ĐÔNG đi hàng ngày 19.11,18/11/2026,19/11/2026,HOÀN THÀNH ,0 SKU,14189,14189,14189,0,130,"100,0%"
-134,KFM_FROZEN_201126,PT2182923,booking hàng ĐÔNG NSO đợt 2 A228 A278 A206 đợt 2 và ĐÔNG đi hàng ngày 20.11,19/11/2026,20/11/2026,HOÀN THÀNH ,0 SKU,12924,12924,12924,0,127,"100,0%"
-135,KFM_FROZEN_LB_211126,PT2183636,giao kho DC Long Biên,19/11/2026,20/11/2026,HOÀN THÀNH ,0 SKU,2379,2379,2379,0,42,"100,0%"
-136,KFM_FROZEN_HN_211126,PT2183602,giao 2 NSO B002 B005,19/11/2026,20/11/2026,HOÀN THÀNH ,0 SKU,1141,1141,1141,0,51,"100,0%"
-137,KFM_FROZEN_211126,PT2188219,Booking hàng ĐÔNG đi hàng ngày 21.11,20/11/2026,21/11/2026,HOÀN THÀNH ,0 SKU,18335,18335,18335,0,131,"100,0%"
-138,KFM_FROZEN_CNSO_A270_211126,PT2189466,Booking hàng ĐÔNG NSO đợt châm A270 đi hàng ngày 21.11,20/11/2026,21/11/2026,HOÀN THÀNH ,0 SKU,278,278,278,0,31,"100,0%"
-139,KFM_FROZEN_CNS0_221126,PT2194436,Booking hàng ĐÔNG NSO đợt châm A228 A278 A206 đi hàng ngày 22.11,21/11/2026,22/11/2026,HOÀN THÀNH ,0 SKU,512,512,512,0,33,"100,0%"
-140,KFM_FROZEN_241126,PT2203133,Booking hàng ĐÔNG đi hàng ngày 24.1,23/11/2026,24/11/2026,HOÀN THÀNH ,0 SKU,19016,19016,19016,0,126,"100,0%"
-141,KFM_FROZEN_NSO_261126,PT2203092,Booking hàng ĐÔNG NSO đợt 1 A281 A280 đi hàng ngày 26.11,23/11/2026,26/11/2026,HOÀN THÀNH ,0 SKU,1400,1400,1400,0,80,"100,0%"
-142,KFM_FROZEN_251126,PT2207936,Booking hàng ĐÔNG đi hàng ngày 25.11,24/11/2026,25/11/2026,HOÀN THÀNH ,0 SKU,18550,18550,18550,0,130,"100,0%"
-143,KFM_FROZEN_NSO_271126,PT2207888,Booking hàng ĐÔNG NSO đợt 1 A276 A283 A284 đi hàng ngày 27.11,24/11/2026,27/11/2026,HOÀN THÀNH ,0 SKU,1887,1887,1887,0,60,"100,0%"
-144,KFM_FROZEN_261126,PT2213190,booking hàng ĐÔNG NSO đợt 2 A280 A281 và ĐÔNG đi hàng ngày 26.11,25/11/2026,26/11/2026,HOÀN THÀNH ,0 SKU,14951,14951,14951,0,129,"100,0%"
-145,KFM_FROZEN_271126,PT2218885,booking hàng ĐÔNG NSO đợt 2 A276 A283 A284 và ĐÔNG đi hàng ngày 27.11,26/11/2026,27/11/2026,HOÀN THÀNH ,0 SKU,15711,15711,15711,0,127,"100,0%"
-146,KFM_FROZEN_LB_281126,PT2220179,booking hàng đông giao DC Long Biên xuất ngày 28/11,26/11/2026,28/11/2026,HOÀN THÀNH ,0 SKU,608,608,608,0,11,"100,0%"
-147,KFM_FROZEN_281126,PT2224576,Booking hàng ĐÔGN đi hàng ngày 28.11,27/11/2026,28/11/2026,HOÀN THÀNH ,0 SKU,14029,14029,14029,0,122,"100,0%"
-148,KFM_FROZEN_CNSO_281126,PT2225749,booking hàng ĐÔNG NSO đợt châm A280 A281 đi hàng ngày 28.11,27/11/2026,28/11/2026,HOÀN THÀNH ,0 SKU,224,224,224,0,18,"100,0%"
-149,KFM_FROZEN_CNSO_291126,PT2231096,Booking hàng ĐÔNG NSO đợt châm NSO A276 A283 A284 đi hàng ngày 29.11,28/11/2026,29/11/2026,HOÀN THÀNH ,0 SKU,648,648,648,0,35,"100,0%"
-150,KFM_FROZEN_011226,PT2240624,Booking hàng ĐÔNG đi hàng ngày 01.12,30/11/2026,01/12/2026,HOÀN THÀNH ,0 SKU,18158,18158,18158,0,128,"100,0%"
-151,KFM_FROZEN_021226,PT2245974,boooking hàng ĐÔNG đi hàng ngày 02.12,01/12/2026,02/12/2026,HOÀN THÀNH ,0 SKU,15170,15170,15170,0,127,"100,0%"
-152,KFM_FROZEN_BS_021226,PT2246331,boooking hàng ĐÔNG đi hàng ngày 02.12,01/12/2026,02/12/2026,HOÀN THÀNH ,0 SKU,30,30,30,0,1,"100,0%"
-153,KFM_FROZEN_NSO_041226,PT2245913,booking hàng ĐÔNG NSO đợt 1 A268 đi hàng ngày 04.12,01/12/2026,02/12/2026,HOÀN THÀNH ,0 SKU,661,661,661,0,61,"100,0%"
-154,KFM_FROZEN_031226,PT2251679,Booking hàng ĐÔNG đi hàng ngày 03.12,02/12/2026,03/12/2026,HOÀN THÀNH ,0 SKU,12344,12344,12344,0,125,"100,0%"
-155,KFM_FROZEN_NSO_0412,PT2256635,Booking hàng ĐÔNG NSO đợt 2 và ĐÔNG đi hàng ngày 04.12,03/12/2026,04/12/2026,HOÀN THÀNH ,0 SKU,11492,11492,11492,0,122,"100,0%"
-156,KFM_FROZEN_LB_051226,PT2257738,Booking hàng đông giao DC long biên xuất ngày 05/12,03/12/2026,05/12/2026,HOÀN THÀNH ,0 SKU,771,771,771,0,23,"100,0%"
-157,KFM_FROZEN_051226,PT2262107,Booking hàng ĐÔNg đi hàng ngày 05.12,04/12/2026,05/12/2026,HOÀN THÀNH ,0 SKU,18636,18636,18634,2,127,"100,0%"
-158,KFM_FROZEN_CNSO_A268_061226,PT2268344,booking hàng ĐÔNG NSO đợt châm A268 đi hàng ngày 06.12,05/12/2026,06/12/2026,HOÀN THÀNH ,0 SKU,146,146,146,0,26,"100,0%"
-159,KFM_FROZEN_081226,PT2277397,Booking hàng ĐÔNG đi hàng ngày 08.12,07/12/2026,08/12/2026,HOÀN THÀNH ,0 SKU,21309,21309,21309,0,130,"100,0%"
-160,KFM_FROZEN_NSO_101226,PT2277371,Booking hàng ĐÔNG NSO đợt 1 đi hàng ngày 10.12,07/12/2026,10/12/2026,HOÀN THÀNH ,0 SKU,2387,2387,2387,0,84,"100,0%"
+STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG THÁI ,SHORT,TỔNG LƯỢNG ,LƯỢNG ALLOCATE ĐƯỢC ,LƯỢNG PICK ,SỐ LƯỢNG UNIT RỚT ĐƠN HÀNG ,SỐ LƯỢNG SKU /ĐƠN HÀNG,TỶ LỆ 
+
+1,KFM_FROZEN_NSO_270826,PT1714502,hàng đông NSO đợt 1 đi hàng 27.08,24/08/2026,27/08/2026,HOÀN THÀNH ,6 SKU ,732,732,732,0,79,"100,0%"
+
+2,KFM_FROZEN_260826,PT1719215,Hàng ĐÔNG đi hàng ngày 26.08,25/08/2026,26/06/2026,HOÀN THÀNH ,11 SKU ,14864,14530,12669,1861,123,"85,2%"
+
+3,KFM_FROZEN_NS0_D1_270826,PT1723591,hàng đông NSO đợt 2 và đông daily đi hàng 27.08,26/06/2026,27/08/2026,HOÀN THÀNH ,20 SKU ,19316,18231,14351,3880,124,"74,3%"
+
+4, Wave - KFM_FROZEN_280626,PT1728736,hàng ĐÔNG đi hàng ngày 28.08,27/08/2026,28/8/2026,HOÀN THÀNH ,27 SKU ,15150,13424,12208,1216,129,"80,6%"
+
+5,KFM_FROZEN_290826,PT1733543,hàng ĐÔNG đi hàng 29.08,28/8/2026,29/08/2026,HOÀN THÀNH ,27 SKU ,15061,13867,12822,1045,124,"85,1%"
+
+6,KFM_FROZEN_CNSO_290826,PT1734211,Booking châm hàng ĐÔNG NSO A232 đi hàng ngày 29.08,28/8/2026,29/08/2026,HOÀN THÀNH ,6 SKU ,317,275,233,42,32,"73,5%"
+
+7, KFM_FROZEN_BSNSO_290826,PT1734396,Booking bổ sung NSO A232 hàng ĐÔNG mã short tồn đi hàng 29.08,28/8/2026,29/08/2026,HOÀN THÀNH ,0 SKU ,24,24,24,0,5,"100,0%"
+
+8,KFM_FROZEN_300826,PT1738035,Booking hàng ĐÔNG đi hàng ngày 30.08,29/08/2026,30/08/2026,HOÀN THÀNH ,23 SKU ,12395,11427,10974,453,124,"88,5%"
+
+9,KFM_FROZEN_310826,PT1741603,hàng ĐÔNG đi hàng ngày 31.08,30/08/2026,31/08/2026,HOÀN THÀNH ,24SKU ,8685,7597,6500,1097,118,"74,8%"
+
+10,KFM_FROZEN_BS_310826,PT1742468,bổ sung hàng Đông về hàng ngày 31.08,30/08/2026,31/08/2026,HOÀN THÀNH ,26 SKU,1694,1328,1200,128,98,"70,8%"
+
+11,KFM_FROZEN_BS_A232_310826,PT1742671,bổ sung thêm 1 ST mà chia thiếu của Anh Thiện,30/08/2026,31/08/2026,HOÀN THÀNH ,8 SKU,246,209,205,4,42,"83,3%"
+
+12,KFM_FROZEN_NSO_040926,PT1749839,hàng ĐÔNG NSO đợt 1 đi hàng ngày 04.09,01/09/2026,04/09/2026,HOÀN THÀNH ,3sku,784,760,760,0,81,"96,9%"
+
+13,KFM_FROZEN_020926,PT1749853,DAILY 02.09.2026,01/09/2026,02/09/2026,HOÀN THÀNH ,3 SKU,12988,12453,12453,0,125,"95,9%"
+
+14,KFM_FROZEN_030926,PT1754784,DAILY 03.09.2026,02/09/2026,03/09/2026,HOÀN THÀNH ,0 SKU,14048,14048,14048,0,122,"100,0%"
+
+15,KFM_FROZEN_040926,PT1759106,DAILY + NSO BS 04.09.26,03/09/2026,04/09/2026,HOÀN THÀNH ,0 SKU,11915,11915,11914,1,115,"100,0%"
+
+16,KFM_FROZEN_050926,PT1764778,booking hàng ĐÔNG đi hàng 05.09,04/09/2026,05/09/2026,HOÀN THÀNH ,0 SKU ,13778,13778,13778,0,88,"100,0%"
+
+17,KFM_FROZEN_060926,PT1769197,booking hàng ĐÔNG đi hàng 06.09,05/09/2026,06/09/2026,HOÀN THÀNH ,4 SKU,11252,11146,11146,0,115,"99,1%"
+
+18,KFM_FROZEN_CNSO_060926,PT1769763,châm NSO,05/09/2026,06/09/2026,HOÀN THÀNH ,0 SKU ,146,146,146,0,14,"100,0%"
+
+19,KFM_FROZEN_070926,PT1773623,booking hàng ĐÔNG đi hàng 07.09,06/09/2026,07/09/2026,HOÀN THÀNH ,7 SKU,10270,10216,10039,177,111,"97,8%"
+
+20,KFM_FROZEN_080926,PT1778209,booking hàng ĐÔNG đi hàng ngày 08.09,07/09/2026,08/09/2026,HOÀN THÀNH ,0 SKU ,15372,15222,15202,20,25,"98,9%"
+
+21,KFM_FROZEN_BS_080926,PT1779129,booking hàng ĐÔNG (mã sắp ngưng) đi hàng ngày 08.09,07/09/2026,08/09/2026,HOÀN THÀNH ,0 SKU ,5212,5212,5159,53,12,"99,0%"
+
+22,KFM_FROZEN_NSO_A250,PT1783212,hàng ĐÔNG NSO đợt 1 đi hàng ngày 11.09,08/09/2026,11/09/2026,HOÀN THÀNH ,0 SKU ,739,739,731,8,71,"98,9%"
+
+23,KFM_FROZEN_090926,PT1783893,hàng ĐÔNG đi hàng ngày 09.09,08/09/2026,09/09/2026,HOÀN THÀNH ,0 SKU ,10366,10366,10366,0,100,"100,0%"
+
+24,KFM_FROZEN_100926,PT1789442,hàng ĐÔNG đi hàng ngày 10.09,09/09/2026,10/09/2026,HOÀN THÀNH ,0 SKU ,11876,11876,11876,0,112,"100,0%"
+
+25,KFM_FROZEN_DL_NSO_110926,PT1795286,hàng đông NSO đợt 2 và đông daily đi hàng 11.09,10/09/2026,11/09/2026,HOÀN THÀNH ,0 SKU ,12747,12571,12571,0,99,"98,6%"
+
+26,KFM_FROZEN_120926,PT1801223,hàng ĐÔNG đi hàng ngày 12.09,11/09/2026,12/09/2026,HOÀN THÀNH ,0 SKU ,13355,13355,13257,98,111,"99,3%"
+
+27,KFM_FROZEN_130926,PT1807225,hàng ĐÔNG đi hàng ngày 13.09,12/09/2026,13/09/2026,HOÀN THÀNH ,2 SKU,12635,12635,12605,30,81,"99,8%"
+
+28,KFM_FROZEN_CA250,PT1808173,châm NSO,12/09/2026,13/09/2026,HOÀN THÀNH ,0 SKU,106,106,106,0,11,"100,0%"
+
+29,KFM_FROZEN_140926,PT1811728,hàng ĐÔNG đi hàng ngày 14.09,13/09/2026,14/09/2026,HOÀN THÀNH ,1 SKU,10852,10782,10782,0,81,"99,4%"
+
+30,KFM_FROZEN_160926,PT1823756,hàng ĐÔNG đi hàng ngày 16.09,15/09/2026,16/09/2026,HOÀN THÀNH ,0 sku,10602,10602,10602,0,99,"100,0%"
+
+31,KFM_FROZEN_NSO_180926,PT1823803,ĐƠN NSO,15/09/2026,18/09/2026,HOÀN THÀNH ,9 sku,2475,2285,2279,6,87,"92,1%"
+
+32,KFM_FROZEN_170926,PT1828684,Em gửi booking hàng đông giao ngày 17/09,16/09/2026,17/09/2026,HOÀN THÀNH ,0 sku,11700,11700,11684,16,101,"99,9%"
+
+33,KFM_FROZEN_BS_170926,PT1829883,BS KEM,16/09/2026,17/09/2026,HOÀN THÀNH ,0 SKU,16,16,16,0,1,"100,0%"
+
+34,KFM_FROZEN_BSD2_170926,PT1830637,BS CHẢ GIÒ,16/09/2026,17/09/2026,HOÀN THÀNH ,0 SKU,88,88,88,0,2,"100,0%"
+
+35,KFM_FROZEN_180926,PT1835454,Em gửi booking hàng đông giao ngày 18/09,17/09/2026,18/09/2026,HOÀN THÀNH ,0 SKU,9387,9387,9375,12,101,"99,9%"
+
+36,KFM_FROZEN_NS0_BS,PT1836248,BS NSO 18/09,17/09/2026,18/09/2026,HOÀN THÀNH ,0 SKU,56,56,56,0,4,"100,0%"
+
+37,KFM_FROZEN_190926,PT1841684,booking hàng đông giao ngày 19/09,18/09/2026,19/09/2026,HOÀN THÀNH ,0 SKU,8756,8756,8756,0,72,"100,0%"
+
+38,KFM_FROZEN_BS_190926,PT1842524,booking hàng đông giao ngày 19/09,18/09/2026,19/09/2026,HOÀN THÀNH ,0 SKU,1431,1431,1431,0,6,"100,0%"
+
+39,KFM_FROZEN_200926,PT1847464,booking hàng đông giao ngày 20/09,19/09/2026,20/09/2026,HOÀN THÀNH ,0 SKU,11689,11689,11689,0,84,"100,0%"
+
+40,KFM_FROZEN_BS_NSO_200926,PT1847911,booking NSO hàng đông giao ngày 20/09,17/09/2026,20/09/2026,HOÀN THÀNH ,0 SKU,338,338,338,0,21,"100,0%"
+
+41,KFM_FROZEN_210926,PT1848061,booking hàng đông giao ngày 21/09,20/09/2026,21/09/2026,HOÀN THÀNH ,0 SKU,11898,11898,11898,0,87,"100,0%"
+
+42,KFM_FROZEN_240926,PT1857959,booking hàng đông giao cho 2 NSO A215 A247 ngày 24/09,21/09/2026,24/09/2026,HOÀN THÀNH ,0 SKU,1492,1492,1492,0,72,"100,0%"
+
+43,KFM_FROZEN_220926,PT1858668,booking hàng đông giao ngày 22/09,21/09/2026,22/09/2026,HOÀN THÀNH ,0 SKU,10828,10828,10828,0,95,"100,0%"
+
+44,KFM_FROZEN_230926,PT1864360,Booking hàng ĐÔNG đi hàng ngày 23.09,22/09/2026,23/09/2026,HOÀN THÀNH ,0 SKU,14203,14203,14203,0,107,"100,0%"
+
+45,KFM_FROZEN_DL_240926,PT1870253,Booking ĐÔNG và ĐÔNG booking đợt 2 NSO đi hàng ngày 24.09,23/09/2026,24/09/2026,HOÀN THÀNH ,1 SKU ,15702,15680,15600,80,104,"99,4%"
+
+46,KFM_FROZEN_250926,PT1875803,Booking ĐÔNG đi hàng ngày 25.09,24/09/2026,25/09/2026,HOÀN THÀNH ,1 SKU ,11369,11285,11285,0,98,"99,3%"
+
+47,KFM_FROZEN_BS_250926,PT1876703,Booking ĐÔNG đi hàng ngày 25.09 - bổ sung,24/09/2026,25/09/2026,HOÀN THÀNH ,0 SKU,142,142,142,0,25,"100,0%"
+
+48,KFM_FROZEN_260926,PT1881689,booking hàng ĐÔNG đi hàng ngày 26.09,24/09/2026,26/09/2026,HOÀN THÀNH ,1 SKU,18842,18792,18792,0,105,"99,7%"
+
+49,KFM_FROZEN_BS_NSO_260926,PT1882705,booking châm hàng đông NSO đi hàng ngày 26.09,25/09/2026,26/09/2026,HOÀN THÀNH ,0 SKU ,221,221,221,0,21,"100,0%"
+
+50,KFM_FROZEN_290926,PT1897483,File boooking hàng ĐÔNG đi hàng ngày 29.09,28/09/2026,29/09/2026,HOÀN THÀNH ,0 SKU,19310,19310,19310,0,132,"100,0%"
+
+51,KFM_FROZEN_300926,PT1902740,booking hàng ĐÔNG đi hàng ngày 30.09,29/09/2026,30/09/2026,HOÀN THÀNH ,0 SKU,19208,19208,19208,0,121,"100,0%"
+
+52,KFM_FROZEN_NSO_021026,PT1902070,booking hàng ĐÔNG NSO đợt 1 đi hàng ngày 02.10,30/09/2026,02/10/2026,HOÀN THÀNH ,0 SKU,647,647,647,0,58,"100,0%"
+
+53,KFM_FROZEN_011026,PT1908222,Booking hàng ĐÔNG đi hàng ngày 01.10,30/09/2026,01/10/2026,HOÀN THÀNH ,0 SKU ,13535,13535,13535,0,121,"100,0%"
+
+54,KFM_FROZEN_BS_011026,PT1908795,Booking hàng ĐÔNG đi hàng ngày 01.10 bổ sung,30/09/2026,01/10/2026,HOÀN THÀNH ,0 SKU ,60,60,60,0,1,"100,0%"
+
+55,KFM_FROZEN_021026,PT1913493,Booking hàng ĐÔNG đi hàng ngày 02.10,01/10/2026,02/10/2026,HOÀN THÀNH ,0 SKU ,10695,10695,10694,1,119,"100,0%"
+
+56,KFM_FROZEN_BS_NSO_A222,PT1912638,booking hàng ĐÔNG NSO đợt 2 đi hàng ngày 02.10,01/10/2026,02/10/2026,HOÀN THÀNH ,0 SKU ,27,27,27,0,4,"100,0%"
+
+57,KFM_FROZEN_BS_021026,PT1914184,Booking hàng ĐÔNG đi hàng ngày 02.10 - Bổ sung,01/10/2026,02/10/2026,HOÀN THÀNH ,0 SKU ,610,610,610,0,1,"100,0%"
+
+58,KFM_FROZEN_031026,PT1918877,Booking hàng ĐÔNG đi hàng ngày 03.10,02/10/2026,03/10/2026,HOÀN THÀNH ,0 SKU ,14854,14854,14854,0,115,"100,0%"
+
+59,KFM_FROZEN_BS_031026,PT1919339,Booking hàng ĐÔNG đi hàng ngày 03.10 - bổ sung,02/10/2026,03/10/2026,HOÀN THÀNH ,1 SKU,456,456,454,2,5,"99,6%"
+
+60,KFM_FROZEN_061026,PT1935371,booking hàng ĐÔNG đi hàng ngày 06.10,05/10/2026,06/10/2026,HOÀN THÀNH ,0 SKU ,21321,21321,21321,0,121,"100,0%"
+
+61,KFM_FROZEN_NSO_081026,PT1935358,booking hàng ĐÔNG NSO đợt 1 đi hàng ngày 08.10,05/10/2026,08/10/2026,HOÀN THÀNH ,0 SKU ,1560,1560,1560,0,80,"100,0%"
+
+62,KFM_FROZEN_071026,PT1940757,Booking hàng ĐÔNG đi hàng ngày 07.10,06/10/2026,07/10/2026,HOÀN THÀNH ,0 SKU ,20326,20326,20326,0,124,"100,0%"
+
+63,KFM_FROZEN_081026,PT1946978,booking hàng ĐÔNG đi hàng ngày 08.10,07/10/2026,08/10/2026,HOÀN THÀNH ,0 SKU ,15611,15611,15611,0,122,"100,0%"
+
+64,KFM_FROZEN_BS_NSO_081026,PT1946389,booking hàng ĐÔNG NSO đợt 2 đi hàng ngày 08.10,07/10/2026,08/10/2026,HOÀN THÀNH ,4 SKU ,748,664,664,0,52,"88,8%"
+
+65,KFM_FROZEN_091026,PT1952290,booking hàng ĐÔNG đi hầng ngày 09.10,08/10/2026,09/10/2026,HOÀN THÀNH ,0 SKU,12785,12785,12785,0,117,"100,0%"
+
+66,KFM_FROZEN_101026,PT1958199,Booking hàng ĐÔNG đi hàng ngày 10.10,09/10/2026,10/10/2026,HOÀN THÀNH ,0 SKU ,16781,16781,16781,0,122,"100,0%"
+
+67,KFM_FROZEN_BS_NSO_101026,PT1959293,"Booking hàng ĐÔNG NSO A246, A258, A259 đợt bổ sung đi hàng ngày 10.10",09/10/2026,10/10/2026,HOÀN THÀNH ,0 SKU ,198,198,198,0,20,"100,0%"
+
+68,KFM_FROZEN_NSO_HN_141026,PT1959202,Booking NSO B001 đợt 1 đi hàng ngày 14.10,10/10/2026,14/10/2026,HOÀN THÀNH ,0 SKU ,839,839,839,0,66,"100,0%"
+
+69,KFM_FROZEN_BS_NSO_HN_141026,PT1959297,Booking NSO B001 đợt 1 đi hàng ngày 14.10 - Bổ sung,10/10/2026,14/10/2026,HOÀN THÀNH ,0 SKU ,56,56,56,0,5,"100,0%"
+
+70,KFM_FROZEN_131026,PT1974488,booking hàng ĐÔNG đi hàng ngày 13.10,12/10/2026,13/10/2026,HOÀN THÀNH ,0 SKU ,19501,19501,19501,0,120,"100,0%"
+
+71,KFM_FROZEN_NSO_A266,PT1974478,booking hàng ĐÔNG NSO A266 đợt 1 đi hàng ngày 15.10,12/10/2026,15/10/2026,HOÀN THÀNH ,0 SKU ,790,790,790,0,77,"100,0%"
+
+72,KFM_FROZEN_NSO_HN_171026,PT1974956,Booking NSO B001 đợt 2 đi hàng ngày 17.10 (Lưu kho Hà Nội),12/10/2026,14/10/2026,HOÀN THÀNH ,0 SKU,1971,1971,1971,0,70,"100,0%"
+
+73,KFM_FROZEN_141026,PT1979901,booking hàng ĐÔNG đi hàng ngày 14.10,13/10/2026,14/10/2026,HOÀN THÀNH ,0 SKU ,18546,18546,18538,8,121,"100,0%"
+
+74,KFM_FROZEN_BS_141026,PT1980870,Booking hàng ĐÔNG đi hàng ngày 14.10 - Bổ sung,13/10/2026,14/10/2026,HOÀN THÀNH ,0 SKU ,1798,1798,1798,0,1,"100,0%"
+
+75,KFM_FROZEN_151026,PT1985355,Booking hàng ĐÔNG đi hàng ngày 15.10,14/10/2026,15/10/2026,HOÀN THÀNH ,0 SKU ,15092,15092,15092,0,122,"100,0%"
+
+76,KFM_FROZEN_BS_NSO_151026,PT1985342,Booking hàng ĐÔNG NSO đợt 2 đi hàng ngày 15.10,14/10/2026,15/10/2026,HOÀN THÀNH ,0 SKU ,67,67,67,0,8,"100,0%"
+
+77,KFM_FROZEN_161026,PT1992163,booking hàng ĐÔNG đi hàng ngày 16.10,15/10/2026,16/10/2026,HOÀN THÀNH ,0 SKU,12078,12078,12078,0,122,"100,0%"
+
+78,KFM_FROZEN_HN_171026,PT1996374,booking hàng đông giao ngày 17/10 cho kho DC Long Biên,16/10/2026,17/10/2026,HOÀN THÀNH ,0 SKU ,"2,056","2,056","2,056",0,49,"100,0%"
+
+79,KFM_FROZEN_171026,PT1997961,booking hàng ĐÔNG đi hàng ngày 17.10,16/10/2026,17/10/2026,HOÀN THÀNH ,0 SKU,18324,18324,18321,3,122,"100,0%"
+
+80,KFM_FROZEN_NSO_A266_171026,PT1998604,booking hàng Đông châm hàng NSO A266 đi hàng ngày 17.10,16/10/2026,17/10/2026,HOÀN THÀNH ,0 SKU ,50,50,50,0,15,"100,0%"
+
+81,KFM_FROZEN_201026,PT2014042,booking hàng ĐÔNG đi hàng ngày 20.10,19/10/2026,20/10/2026,HOÀN THÀNH ,0 SKU,19443,19443,19443,0,118,"100,0%"
+
+82,KFM_FROZEN_NSO_221026,PT2013585,booking hàng ĐÔNG NSO đợt 1 đi hàng ngày 22.10,19/10/2026,22/10/2026,HOÀN THÀNH ,0 SKU,2005,2005,2005,0,78,"100,0%"
+
+83,KFM_FROZEN_211026,PT2019640,booking hàng ĐÔNG đi hàng ngày 21.10,20/10/2026,21/10/2026,HOÀN THÀNH ,0 SKU,22121,22121,22121,0,119,"100,0%"
+
+84,KFM_FROZEN_NSO_A262_231026,PT2019605,booking hàng ĐÔNG NSO A262 đợt 1 đi hàng ngày 23.10,20/10/0206,23/10/2026,HOÀN THÀNH ,0 SKU,615,615,615,0,56,"100,0%"
+
+85,KFM_FROZEN_221026,PT2025454,booking hàng ĐÔNG đi hàng ngày 22.10,21/10/2026,22/10/2026,HOÀN THÀNH ,0 SKU,16452,16452,16452,0,120,"100,0%"
+
+86,KFM_FROZEN_NS_NSO_221026,PT2025438,booking hàng ĐÔNG NSO A216 A254 A260 đợt 2 đi hàng ngày 22.10,21/10/2026,22/10/2026,HOÀN THÀNH ,0 SKU,170,170,170,0,10,"100,0%"
+
+87,KFM_FROZEN_BS_221026,PT2025958,Booking hàng ĐÔNG đi hàng ngày 22.10 (bổ sung),21/10/2026,22/10/2026,HOÀN THÀNH ,0 SKU,76,76,76,0,1,"100,0%"
+
+88,KFM_FROZEN_231026,PT2030891,booking hàng ĐÔNG đi hàng ngày 23.10,22/10/2026,23/10/2026,HOÀN THÀNH ,0 SKU,10692,10692,10692,0,122,"100,0%"
+
+89,KFM_FROZEN_BS_NSO_231026,PT2030594,booking hàng ĐÔNG NSO A262 đợt 2 đi hàng ngày 23.1012:46,22/10/2026,23/10/2026,HOÀN THÀNH ,0 SKU,48,48,48,0,6,"100,0%"
+
+90, KFM_FROZEN_HN_241026,PT2031558,booking hàng đông giao kho DC Long Biên xuất ngày 24.10,22/10/2026,24/10/2026,HOÀN THÀNH ,0 SKU,1353,1353,1353,0,45,"100,0%"
+
+91,KFM_FROZEN_BS_HN_241026,PT2035936,booking hàng đông bổ sung giao cho DC Long Biên ngày 24/10,23/10/2026,24/10/2026,HOÀN THÀNH ,0 SKU,90,90,90,0,1,"100,0%"
+
+92,KFM_FROZEN_241026,PT2036570,booking hàng ĐÔNG đi hàng ngày 24.10,23/10/2026,24/10/2026,HOÀN THÀNH ,0 SKU,18241,18241,18241,0,122,"100,0%"
+
+93,KFM_FROZEN_BS_241026,PT2037667,booking hàng ĐÔNG BS đi hàng ngày 24.10,23/10/2026,24/10/2026,HOÀN THÀNH ,0 SKU,378,378,378,0,26,"100,0%"
+
+94,KFM_FROZEN_BS_NSO__A262_241026,PT2043162,booking hàng ĐÔNG NSO A262 đợt bổ sung đi hàng ngày 25.10,24/10/2026,25/10/2026,HOÀN THÀNH ,0 SKU,176,176,176,0,15,"100,0%"
+
+95,KFM_FROZEN_A240_261026,PT2048819,booking hàng đông bổ sung hàng cho A240,26/10/2026,26/10/2026,HOÀN THÀNH ,0 SKU,246,246,246,0,44,"100,0%"
+
+96,KFM_FROZEN_271026,PT2053116,booking hàng ĐÔNG đi hàng ngày 27.10,26/10/2026,27/10/2026,HOÀN THÀNH ,0 SKU,17137,17137,17137,0,120,"100,0%"
+
+97,KFM_FROZEN_BS_271026,PT2053145,booking hàng ĐÔNG đi hàng ngày 27.10 - Bổ sung12:25,26/10/2026,27/10/2026,HOÀN THÀNH ,0 SKU,288,288,288,0,1,"100,0%"
+
+98,KFM_FROZEN_NSO_291026,PT2053068,booking hàng ĐÔNG NSO A265 A271 đợt 1 đi hàng ngày 29.10,26/10/2026,29/10/2026,HOÀN THÀNH ,0 SKU,1258,1258,1258,0,57,"100,0%"
+
+99,KFM_FROZEN_281026,PT2058722,Boooking Hàng ĐÔNG đi hàng ngày 28.10,27/10/2026,28/10/2026,HOÀN THÀNH ,0 SKU,15842,15842,15842,0,123,"100,0%"
+
+100,KFM_FROZEN_NSO_301026,PT2057742,Booking hàng ĐÔNG NSO A243 A269 đợt 1 đi hàng ngày 30.10,27/10/2026,30/10/2026,HOÀN THÀNH ,0 SKU,1278,1278,1278,0,58,"100,0%"
+
+101,KFM_FROZEN_291026,PT2065080,Booking hàng ĐÔNG đi hàng ngày 29.10,28/10/2026,29/10/2026,HOÀN THÀNH ,0 SKU,11941,11941,11941,0,122,"100,0%"
+
+102,KFM_FROZEN_BS_291026,PT2065364,Booking hàng ĐÔNG đi hàng ngày 29.10 ( bổ sung),28/10/2026,29/10/2026,HOÀN THÀNH ,0 SKU,1048,1048,1048,0,5,"100,0%"
+
+103,KFM_FROZEN_BS_NSO_2910,PT2065039,"Booking hàng ĐÔNG NSO A265, A271 đợt 2 đi hàng ngày 29.10",28/10/2026,29/10/2026,HOÀN THÀNH ,0 SKU,80,80,80,0,5,"100,0%"
+
+104,KFM_FROZEN_HN_311026,PT2069849,Booking giao hàng cho DC Long Biên ngày 31/10,29/10/2026,31/10/2026,HOÀN THÀNH ,0 SKU,653,653,653,0,14,"100,0%"
+
+105,KFM_FROZEN_301026,PT2070756,boooking hàng ĐÔNG đi hàng ngày 30.10,29/10/2026,30/10/2026,HOÀN THÀNH ,0 SKU,9328,9328,9328,0,122,"100,0%"
+
+106,KFM_FROZEN_BS_NSO_301026,PT2070701,booking hàng ĐÔNG NSO A143 A269 đợt 2 đi hàng ngày 30.10,29/10/2026,30/10/2026,HOÀN THÀNH ,0 SKU,72,72,72,0,6,"100,0%"
+
+107,KFM_FROZEN_BS_301026,PT2071507,booking hàng ĐÔNG đi hàng ngày 30.10,29/10/2026,30/10/2026,HOÀN THÀNH ,0 SKU,312,312,312,0,1,"100,0%"
+
+108,KFM_FROZEN_311026,PT2077128,booking hàng ĐÔNG đi hàng ngày 31.10,30/10/2026,31/10/2026,HOÀN THÀNH ,0 SKU,8390,8390,8390,0,123,"100,0%"
+
+109,KFM_FROZEN_BS_311026,PT2078185,Booking hàng ĐÔNG NSO A265 A271 đợt châm hàng đi hàng ngày 31.10,30/10/2026,31/10/2026,HOÀN THÀNH ,0 SKU,264,264,264,0,28,"100,0%"
+
+110,KFM_FROZEN_CHAM_NSO_011126,PT2083340,Booking hàng đông châm NSO A243 A269 đi hàng ngày 01.11,31/10/2026,01/11/2026,HOÀN THÀNH ,0 SKU,292,292,292,0,23,"100,0%"
+
+111,KFM_FROZEN_031126,PT2092433,Booking hàng ĐÔNG đi hàng ngày 03.11,02/11/2026,03/11/2026,HOÀN THÀNH ,0 SKU,16730,16730,16730,0,129,"100,0%"
+
+112,KFM_FROZEN_041126 ,PT2097647,booking hàng ĐÔNG đi hàng ngày 04.11,03/11/2026,04/11/2026,HOÀN THÀNH ,0 SKU,12535,12535,12535,0,128,"100,0%"
+
+113,KFM_FROZEN_NSO_061126,PT2096851,booking hàng ĐÔNG NSO A227 A264 đợt 1 đi hàng ngày 06.11,03/11/2026,06/11/2026,HOÀN THÀNH ,0 SKU,1350,1350,1350,0,64,"100,0%"
+
+114,KFM_FROZEN_051126,PT2103675,Booking hàng ĐÔNG đi hàng ngày 05.11,04/11/2026,05/11/2026,HOÀN THÀNH ,0 SKU,12701,12701,12701,0,127,"100,0%"
+
+115,KFM_FROZEN_061126,PT2108910,Booking hàng ĐÔNG và ĐÔNG NSO đợt 2 đi hàng ngày 06.11,05/11/2026,06/11/2026,HOÀN THÀNH ,0 SKU,13778,13778,13778,0,126,"100,0%"
+
+116,KFM_FROZEN_HN_071126,PT2109837,booking hàng đông giao cho DC hà nội xuất ngày 07/11,05/11/2026,07/11/2026,HOÀN THÀNH ,0 SKU,398,398,398,0,16,"100,0%"
+
+117,KFM_FROZEN_071126,PT2114270,booking hàng ĐÔNG đi hàng ngày 07.11,06/11/2026,07/11/2026,HOÀN THÀNH ,0 SKU,18643,18643,18643,0,130,"100,0%"
+
+118,KFM_FROZEN_CHAM_NSO_081126,PT2120450,booking hàng ĐÔNG đợt châm NSO A227 A264 đi hàng ngày 08.11,07/11/2026,08/11/2026,HOÀN THÀNH ,0 SKU,358,358,358,0,31,"100,0%"
+
+119,KFM_FROZEN_101126,PT2129407,booking hàng ĐÔNG đi hàng ngày 10.11,09/11/2026,10/11/2026,HOÀN THÀNH ,0 SKU,22628,22628,22628,0,124,"100,0%"
+
+120,KFM_FROZEN_NSO_A279_121126,PT2129392,Booking hàng ĐÔNG NSO đợt 1 A279 đi hàng ngày 12.11,09/11/2026,12/11/2026,HOÀN THÀNH ,0 SKU,611,611,611,0,58,"100,0%"
+
+121,KFM_FROZEN_111126,PT2134725,Booking hàng ĐÔNG đi hàng ngày 11.11,10/11/2026,11/11/2026,HOÀN THÀNH ,0 SKU,16653,16653,16653,0,124,"100,0%"
+
+122,KFM_FROZEN_NSO_A277_131126,PT2134695,booking hàng ĐÔNG đợt 1 NSO A277 đi hàng ngày 13.11,10/11/2026,13/11/2026,HOÀN THÀNH ,0 SKU,633,633,633,0,60,"100,0%"
+
+123,KFM_FROZEN_121126,PT2140509,Booking hàng ĐÔNG và ĐÔNG NSO đợt 2 A279 đi hàng ngày 12.11,11/11/2026,12/11/2026,HOÀN THÀNH ,0 SKU,11615,11615,11615,0,122,"100,0%"
+
+124,KFM_FROZEN_BS_121126,PT2140990,Booking hàng ĐÔNG đi hàng ngày 12.11 - Bổ sung,11/11/2026,12/11/2026,HOÀN THÀNH ,0 SKU,110,110,110,0,1,"100,0%"
+
+125,KFM_FROZEN_131126,PT2145784,Booking hàng ĐÔNG và ĐÔNG NSO đợt 2 đi hàng ngày 13.11,12/11/2026,13/11/2026,HOÀN THÀNH ,0 SKU,11790,11790,11747,43,123,"99,6%"
+
+126,KFM_FROZEN_141126,PT2151285,Booking hàng ĐÔNG đi hàng ngày 14.11,13/11/2026,14/11/2026,HOÀN THÀNH ,1 SKU,19608,19606,19606,0,122,"100,0%"
+
+127,KFM_FROZEN_CNSO_A279_141126,PT2152624,booking hàng ĐÔNG đợt châm NSO A279 đi hàng ngày 14.11,13/11/2026,14/11/2026,HOÀN THÀNH ,0 SKU,286,286,286,0,38,"100,0%"
+
+128,KFM_FROZEN_CNSO_A277_151126,PT2157728,booking hàng ĐÔNG NSO đợt châm A277 đi hàng ngày 15.11,14/11/2026,15/11/2026,HOÀN THÀNH ,0 SKU,188,188,188,0,27,"100,0%"
+
+129,KFM_FROZEN_171126,PT2166679,Booking hàng ĐÔNG đi hàng ngày 17.11,16/11/2026,17/11/2026,HOÀN THÀNH ,0 SKU,18406,18406,18406,0,128,"100,0%"
+
+130,KFM_FROZEN_NSO_191126,PT2166664,Booking hàng ĐÔNG NSO đợt 1 A270 đi hàng ngày 19.11,16/11/2026,19/11/2026,HOÀN THÀNH ,0 SKU,805,805,805,0,78,"100,0%"
+
+131,KFM_FROZEN_181126,PT2171830,Booking hàng ĐÔNG đi hàng ngày 18.11,17/11/2026,18/11/2026,HOÀN THÀNH ,0 SKU,17630,17630,17630,0,129,"100,0%"
+
+132,KFM_FROZEN_NSO_201126,PT2171761,booking hàng ĐÔNG NSO đợt 1 A228 A278 A206 đi hàng ngày 20.11,17/11/2026,20/11/2026,HOÀN THÀNH ,0 SKU,2095,2095,2095,0,83,"100,0%"
+
+133,KFM_FROZEN_191126,PT2177655,Booking hàng ĐÔNG NSO đợt 2 A270 và ĐÔNG đi hàng ngày 19.11,18/11/2026,19/11/2026,HOÀN THÀNH ,0 SKU,14189,14189,14189,0,130,"100,0%"
+
+134,KFM_FROZEN_201126,PT2182923,booking hàng ĐÔNG NSO đợt 2 A228 A278 A206 đợt 2 và ĐÔNG đi hàng ngày 20.11,19/11/2026,20/11/2026,HOÀN THÀNH ,0 SKU,12924,12924,12924,0,127,"100,0%"
+
+135,KFM_FROZEN_LB_211126,PT2183636,giao kho DC Long Biên,19/11/2026,20/11/2026,HOÀN THÀNH ,0 SKU,2379,2379,2379,0,42,"100,0%"
+
+136,KFM_FROZEN_HN_211126,PT2183602,giao 2 NSO B002 B005,19/11/2026,20/11/2026,HOÀN THÀNH ,0 SKU,1141,1141,1141,0,51,"100,0%"
+
+137,KFM_FROZEN_211126,PT2188219,Booking hàng ĐÔNG đi hàng ngày 21.11,20/11/2026,21/11/2026,HOÀN THÀNH ,0 SKU,18335,18335,18335,0,131,"100,0%"
+
+138,KFM_FROZEN_CNSO_A270_211126,PT2189466,Booking hàng ĐÔNG NSO đợt châm A270 đi hàng ngày 21.11,20/11/2026,21/11/2026,HOÀN THÀNH ,0 SKU,278,278,278,0,31,"100,0%"
+
+139,KFM_FROZEN_CNS0_221126,PT2194436,Booking hàng ĐÔNG NSO đợt châm A228 A278 A206 đi hàng ngày 22.11,21/11/2026,22/11/2026,HOÀN THÀNH ,0 SKU,512,512,512,0,33,"100,0%"
+
+140,KFM_FROZEN_241126,PT2203133,Booking hàng ĐÔNG đi hàng ngày 24.1,23/11/2026,24/11/2026,HOÀN THÀNH ,0 SKU,19016,19016,19016,0,126,"100,0%"
+
+141,KFM_FROZEN_NSO_261126,PT2203092,Booking hàng ĐÔNG NSO đợt 1 A281 A280 đi hàng ngày 26.11,23/11/2026,26/11/2026,HOÀN THÀNH ,0 SKU,1400,1400,1400,0,80,"100,0%"
+
+142,KFM_FROZEN_251126,PT2207936,Booking hàng ĐÔNG đi hàng ngày 25.11,24/11/2026,25/11/2026,HOÀN THÀNH ,0 SKU,18550,18550,18550,0,130,"100,0%"
+
+143,KFM_FROZEN_NSO_271126,PT2207888,Booking hàng ĐÔNG NSO đợt 1 A276 A283 A284 đi hàng ngày 27.11,24/11/2026,27/11/2026,HOÀN THÀNH ,0 SKU,1887,1887,1887,0,60,"100,0%"
+
+144,KFM_FROZEN_261126,PT2213190,booking hàng ĐÔNG NSO đợt 2 A280 A281 và ĐÔNG đi hàng ngày 26.11,25/11/2026,26/11/2026,HOÀN THÀNH ,0 SKU,14951,14951,14951,0,129,"100,0%"
+
+145,KFM_FROZEN_271126,PT2218885,booking hàng ĐÔNG NSO đợt 2 A276 A283 A284 và ĐÔNG đi hàng ngày 27.11,26/11/2026,27/11/2026,HOÀN THÀNH ,0 SKU,15711,15711,15711,0,127,"100,0%"
+
+146,KFM_FROZEN_LB_281126,PT2220179,booking hàng đông giao DC Long Biên xuất ngày 28/11,26/11/2026,28/11/2026,HOÀN THÀNH ,0 SKU,608,608,608,0,11,"100,0%"
+
+147,KFM_FROZEN_281126,PT2224576,Booking hàng ĐÔGN đi hàng ngày 28.11,27/11/2026,28/11/2026,HOÀN THÀNH ,0 SKU,14029,14029,14029,0,122,"100,0%"
+
+148,KFM_FROZEN_CNSO_281126,PT2225749,booking hàng ĐÔNG NSO đợt châm A280 A281 đi hàng ngày 28.11,27/11/2026,28/11/2026,HOÀN THÀNH ,0 SKU,224,224,224,0,18,"100,0%"
+
+149,KFM_FROZEN_CNSO_291126,PT2231096,Booking hàng ĐÔNG NSO đợt châm NSO A276 A283 A284 đi hàng ngày 29.11,28/11/2026,29/11/2026,HOÀN THÀNH ,0 SKU,648,648,648,0,35,"100,0%"
+
+150,KFM_FROZEN_011226,PT2240624,Booking hàng ĐÔNG đi hàng ngày 01.12,30/11/2026,01/12/2026,HOÀN THÀNH ,0 SKU,18158,18158,18158,0,128,"100,0%"
+
+151,KFM_FROZEN_021226,PT2245974,boooking hàng ĐÔNG đi hàng ngày 02.12,01/12/2026,02/12/2026,HOÀN THÀNH ,0 SKU,15170,15170,15170,0,127,"100,0%"
+
+152,KFM_FROZEN_BS_021226,PT2246331,boooking hàng ĐÔNG đi hàng ngày 02.12,01/12/2026,02/12/2026,HOÀN THÀNH ,0 SKU,30,30,30,0,1,"100,0%"
+
+153,KFM_FROZEN_NSO_041226,PT2245913,booking hàng ĐÔNG NSO đợt 1 A268 đi hàng ngày 04.12,01/12/2026,02/12/2026,HOÀN THÀNH ,0 SKU,661,661,661,0,61,"100,0%"
+
+154,KFM_FROZEN_031226,PT2251679,Booking hàng ĐÔNG đi hàng ngày 03.12,02/12/2026,03/12/2026,HOÀN THÀNH ,0 SKU,12344,12344,12344,0,125,"100,0%"
+
+155,KFM_FROZEN_NSO_0412,PT2256635,Booking hàng ĐÔNG NSO đợt 2 và ĐÔNG đi hàng ngày 04.12,03/12/2026,04/12/2026,HOÀN THÀNH ,0 SKU,11492,11492,11492,0,122,"100,0%"
+
+156,KFM_FROZEN_LB_051226,PT2257738,Booking hàng đông giao DC long biên xuất ngày 05/12,03/12/2026,05/12/2026,HOÀN THÀNH ,0 SKU,771,771,771,0,23,"100,0%"
+
+157,KFM_FROZEN_051226,PT2262107,Booking hàng ĐÔNg đi hàng ngày 05.12,04/12/2026,05/12/2026,HOÀN THÀNH ,0 SKU,18636,18636,18634,2,127,"100,0%"
+
+158,KFM_FROZEN_CNSO_A268_061226,PT2268344,booking hàng ĐÔNG NSO đợt châm A268 đi hàng ngày 06.12,05/12/2026,06/12/2026,HOÀN THÀNH ,0 SKU,146,146,146,0,26,"100,0%"
+
+159,KFM_FROZEN_081226,PT2277397,Booking hàng ĐÔNG đi hàng ngày 08.12,07/12/2026,08/12/2026,HOÀN THÀNH ,0 SKU,21309,21309,21309,0,130,"100,0%"
+
+160,KFM_FROZEN_NSO_101226,PT2277371,Booking hàng ĐÔNG NSO đợt 1 đi hàng ngày 10.12,07/12/2026,10/12/2026,HOÀN THÀNH ,0 SKU,2387,2387,2387,0,84,"100,0%"
+
 161,KFM_FROZEN_091226,PT2282757,Booking hàng ĐÔNG đi hàng ngày 09.12,08/12/2026,09/12/2026,HOÀN THÀNH ,0 SKU,17450,17450,17450,0,129,"100,0%"
 `;
 
@@ -2422,8 +2580,8 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
         if (filterMonthEl) filterMonthEl.className = 'w-full py-2 px-3 bg-slate-900 border border-amber-500/60 rounded-lg text-xs font-bold text-amber-300 focus:outline-none focus:ring-1 focus:ring-amber-500 transition';
         if (filterStartEl) filterStartEl.className = 'w-full py-2 px-2.5 bg-slate-900 border border-amber-500/60 rounded-lg text-xs font-bold text-amber-300 focus:outline-none focus:ring-1 focus:ring-amber-500 transition';
         if (filterEndEl) filterEndEl.className = 'w-full py-2 px-2.5 bg-slate-900 border border-amber-500/60 rounded-lg text-xs font-bold text-amber-300 focus:outline-none focus:ring-1 focus:ring-amber-500 transition';
-        if (thPick) { thPick.innerText = 'Ngày Soạn Hàng ★ ↕'; thPick.className = 'py-3 px-3 cursor-pointer hover:text-amber-300 text-amber-300 font-bold'; }
-        if (thShip) { thShip.innerText = 'Ngày Đi Hàng ↕'; thShip.className = 'py-3 px-3 cursor-pointer hover:text-white'; }
+        if (thPick) { thPick.innerText = 'Ngày Soạn ★ ↕'; thPick.className = 'py-2.5 px-2 cursor-pointer hover:text-amber-300 text-amber-300 font-bold whitespace-nowrap'; }
+        if (thShip) { thShip.innerText = 'Ngày Đi ↕'; thShip.className = 'py-2.5 px-2 cursor-pointer hover:text-white whitespace-nowrap'; }
         if (bannerDesc) bannerDesc.innerHTML = 'Đang lọc & xuất báo cáo theo <span class="text-amber-300 font-bold">Ngày Soạn Hàng</span> (áp dụng cho KPIs, biểu đồ, bảng và file Excel)';
       } else {
         if (btnShip) btnShip.className = 'px-3 py-1 rounded-md bg-cyan-600 text-white font-bold transition shadow-sm';
@@ -2434,8 +2592,8 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
         if (filterMonthEl) filterMonthEl.className = 'w-full py-2 px-3 bg-slate-900 border border-cyan-500/60 rounded-lg text-xs font-bold text-cyan-300 focus:outline-none focus:ring-1 focus:ring-cyan-500 transition';
         if (filterStartEl) filterStartEl.className = 'w-full py-2 px-2.5 bg-slate-900 border border-cyan-500/60 rounded-lg text-xs font-bold text-cyan-300 focus:outline-none focus:ring-1 focus:ring-cyan-500 transition';
         if (filterEndEl) filterEndEl.className = 'w-full py-2 px-2.5 bg-slate-900 border border-cyan-500/60 rounded-lg text-xs font-bold text-cyan-300 focus:outline-none focus:ring-1 focus:ring-cyan-500 transition';
-        if (thShip) { thShip.innerText = 'Ngày Đi Hàng ★ ↕'; thShip.className = 'py-3 px-3 cursor-pointer hover:text-cyan-300 text-cyan-300 font-bold'; }
-        if (thPick) { thPick.innerText = 'Ngày Soạn Hàng ↕'; thPick.className = 'py-3 px-3 cursor-pointer hover:text-amber-300 text-slate-300'; }
+        if (thShip) { thShip.innerText = 'Ngày Đi ★ ↕'; thShip.className = 'py-2.5 px-2 cursor-pointer hover:text-cyan-300 text-cyan-300 font-bold whitespace-nowrap'; }
+        if (thPick) { thPick.innerText = 'Ngày Soạn ↕'; thPick.className = 'py-2.5 px-2 cursor-pointer hover:text-amber-300 text-slate-300 whitespace-nowrap'; }
         if (bannerDesc) bannerDesc.innerHTML = 'Đang lọc & xuất báo cáo theo <span class="text-cyan-300 font-bold">Ngày Đi Hàng</span> (áp dụng cho KPIs, biểu đồ, bảng và file Excel)';
       }
 
@@ -2804,7 +2962,8 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
       const maxDemand = Math.max(...daysList.map(d => Math.max(d.demand, d.picked)), 1000);
       const roundedMax = Math.ceil(maxDemand / 2000) * 2000;
 
-      const chartW = Math.max(760, daysList.length * 56 + 100);
+      const chartW = Math.max(760, daysList.length * 44 + 80);
+      svg.style.minWidth = daysList.length > 26 ? `${chartW}px` : '0px';
       const chartH = 300;
       const topPad = 35;
       const bottomPad = 225;
@@ -2918,7 +3077,8 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
         return;
       }
 
-      const chartW = Math.max(760, daysList.length * 48 + 100);
+      const chartW = Math.max(760, daysList.length * 42 + 80);
+      svg.style.minWidth = daysList.length > 26 ? `${chartW}px` : '0px';
       const chartH = 300;
       const topPad = 35;
       const bottomPad = 225;
@@ -3085,7 +3245,7 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
       if (filteredOrders.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="16" class="py-10 text-center text-slate-400">
+            <td colspan="10" class="py-10 text-center text-slate-400">
               Không tìm thấy đơn hàng nào phù hợp với kỳ báo cáo hiện tại.
             </td>
           </tr>
@@ -3095,7 +3255,7 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
 
       filteredOrders.forEach((o) => {
         const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-700/40 transition cursor-pointer';
+        tr.className = 'odd:bg-slate-800/30 even:bg-slate-800/65 hover:bg-cyan-950/35 transition cursor-pointer';
         tr.onclick = (e) => {
           if (e.target.closest('.recon-action-btn') || e.target.closest('.dispatch-action-ctrl')) return;
           openModal(o);
@@ -3119,23 +3279,25 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
           rateBadgeClass = 'bg-amber-950/60 text-amber-300 border-amber-700/50';
         }
 
-        let shortBadge = `<span class="text-slate-400">${o.shortText || '0 SKU'}</span>`;
+        let shortInline = `<span class="text-slate-400">${o.shortText || '0 SKU'}</span>`;
         if (o.shortSkuCount > 0) {
-          shortBadge = `<span class="px-2 py-0.5 rounded-full bg-rose-900/40 text-rose-300 font-bold border border-rose-800/40">${o.shortText}</span>`;
+          shortInline = `<span class="px-1.5 py-0.2 rounded bg-rose-900/50 text-rose-300 font-bold border border-rose-800/50">${o.shortText}</span>`;
         }
 
         let droppedVal = Math.abs(o.dropped);
-        let droppedDisplay = droppedVal === 0 ? '<span class="text-slate-400">0</span>' : `<span class="text-rose-400 font-semibold">${droppedVal.toLocaleString()}</span>`;
+        let droppedSubline = droppedVal === 0
+          ? '<span class="text-slate-500">Rớt: 0</span>'
+          : `<span class="text-rose-400 font-semibold">Rớt: ${droppedVal.toLocaleString()}</span>`;
 
         let reconBadge = '';
         if (o.reconcile) {
           if (o.reconcile.overStockCount > 0) {
-            reconBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-950/70 text-rose-300 border border-rose-700/60 font-bold text-[10px]" title="Có ${o.reconcile.overStockCount} SKU Booking Vượt Tồn (${o.reconcile.overStockQty.toLocaleString()} sp)">⚠️ Vượt tồn: ${o.reconcile.overStockCount} SKU</span>`;
+            reconBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-950/70 text-rose-300 border border-rose-700/60 font-bold text-[10px] whitespace-nowrap" title="Có ${o.reconcile.overStockCount} SKU Booking Vượt Tồn (${o.reconcile.overStockQty.toLocaleString()} sp)">⚠️ ${o.reconcile.overStockCount} SKU</span>`;
           } else {
-            reconBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-950/70 text-emerald-300 border border-emerald-700/60 font-semibold text-[10px]">✅ Đủ tồn kho</span>`;
+            reconBadge = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-950/70 text-emerald-300 border border-emerald-700/60 font-semibold text-[10px] whitespace-nowrap">✅ Đủ tồn</span>`;
           }
         } else {
-          reconBadge = `<button onclick="openT1ForWave('${o.wave}')" class="recon-action-btn px-2 py-0.5 rounded-full bg-slate-800 hover:bg-amber-900/60 text-slate-400 hover:text-amber-300 border border-slate-700 text-[10px] transition" title="Bấm để nạp file đối chiếu cho Wave này">+ Nạp file</button>`;
+          reconBadge = `<button onclick="openT1ForWave('${o.wave}')" class="recon-action-btn px-2 py-0.5 rounded-full bg-slate-800 hover:bg-amber-900/60 text-slate-400 hover:text-amber-300 border border-slate-700 text-[10px] transition whitespace-nowrap" title="Bấm để nạp file đối chiếu cho Wave này">+ Nạp file</button>`;
         }
 
         const dInfo = getDispatchStatusInfo(o);
@@ -3149,42 +3311,51 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
           : `Tự động tính từ Ngày Đi Hàng (${o.shipDate || o.date}). Bấm để chỉnh tay nếu cần.`;
 
         tr.innerHTML = `
-          <td class="py-3 px-3 font-mono text-slate-400">${o.stt}</td>
-          <td class="py-3 px-3 font-medium text-white">${o.wave}</td>
-          <td class="py-3 px-3 font-mono text-cyan-300">${o.pt}</td>
-          <td class="py-3 px-3 max-w-[190px] truncate text-slate-300" title="${o.type}">${o.type}</td>
-          <td class="py-3 px-3 ${filterDateField === 'pick' ? 'font-bold text-amber-300 bg-amber-950/20' : 'text-slate-300 font-medium'}">${o.pickDate || o.date}</td>
-          <td class="py-3 px-3 ${filterDateField === 'ship' ? 'font-bold text-cyan-300 bg-cyan-950/20' : 'text-slate-300 font-medium'}">${o.shipDate || o.date}</td>
-          <td class="py-3 px-3 text-center dispatch-action-ctrl" onclick="event.stopPropagation()">
-            <div class="inline-flex items-center gap-1">
-              <select
-                onchange="updateWaveDispatchOverrideByKey('${dKeySafe}', this.value)"
-                title="${dispatchTitle}"
-                class="dispatch-action-ctrl py-0.5 px-2 rounded-full text-[11px] font-bold border cursor-pointer focus:outline-none transition ${dispatchSelectCls}${manualRing}"
-              >
-                <option value="AUTO"${dInfo.mode === 'AUTO' ? ' selected' : ''} class="bg-slate-900 text-slate-200">${dInfo.isShipped && !dInfo.isManual ? '✅ Đã xuất hàng' : (!dInfo.isShipped && !dInfo.isManual ? '⏳ Chưa xuất hàng' : ('🤖 Tự động (' + dInfo.autoLabel + ')'))}</option>
-                <option value="SHIPPED"${dInfo.mode === 'SHIPPED' ? ' selected' : ''} class="bg-slate-900 text-emerald-300">✅ Đã xuất hàng${dInfo.mode === 'SHIPPED' ? ' ✎' : ''}</option>
-                <option value="NOT_SHIPPED"${dInfo.mode === 'NOT_SHIPPED' ? ' selected' : ''} class="bg-slate-900 text-amber-300">⏳ Chưa xuất hàng${dInfo.mode === 'NOT_SHIPPED' ? ' ✎' : ''}</option>
-              </select>
+          <td class="py-2.5 px-2.5 text-center font-mono text-[11px] text-slate-400 whitespace-nowrap">${o.stt}</td>
+          <td class="py-2.5 px-2.5 max-w-[270px]">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="font-semibold text-white truncate max-w-[175px]" title="${o.wave}">${o.wave}</span>
+              <span class="px-1.5 py-0.2 rounded bg-cyan-950/80 text-cyan-300 border border-cyan-800/60 font-mono text-[10px] font-semibold">${o.pt}</span>
+            </div>
+            <div class="text-[11px] text-slate-400 truncate mt-0.5" title="${o.type}">${o.type || '-'}</div>
+          </td>
+          <td class="py-2.5 px-2 whitespace-nowrap ${filterDateField === 'pick' ? 'font-bold text-amber-300 bg-amber-950/15' : 'text-slate-300 font-medium'}">${o.pickDate || o.date}</td>
+          <td class="py-2.5 px-2 whitespace-nowrap ${filterDateField === 'ship' ? 'font-bold text-cyan-300 bg-cyan-950/15' : 'text-slate-300 font-medium'}">${o.shipDate || o.date}</td>
+          <td class="py-2.5 px-2 text-center dispatch-action-ctrl whitespace-nowrap" onclick="event.stopPropagation()">
+            <select
+              onchange="updateWaveDispatchOverrideByKey('${dKeySafe}', this.value)"
+              title="${dispatchTitle}"
+              class="dispatch-action-ctrl py-0.5 px-2 rounded-full text-[11px] font-bold border cursor-pointer focus:outline-none transition ${dispatchSelectCls}${manualRing}"
+            >
+              <option value="AUTO"${dInfo.mode === 'AUTO' ? ' selected' : ''} class="bg-slate-900 text-slate-200">${dInfo.isShipped && !dInfo.isManual ? '✅ Đã xuất' : (!dInfo.isShipped && !dInfo.isManual ? '⏳ Chưa xuất' : ('🤖 Tự động (' + dInfo.autoLabel + ')'))}</option>
+              <option value="SHIPPED"${dInfo.mode === 'SHIPPED' ? ' selected' : ''} class="bg-slate-900 text-emerald-300">✅ Đã xuất hàng${dInfo.mode === 'SHIPPED' ? ' ✎' : ''}</option>
+              <option value="NOT_SHIPPED"${dInfo.mode === 'NOT_SHIPPED' ? ' selected' : ''} class="bg-slate-900 text-amber-300">⏳ Chưa xuất hàng${dInfo.mode === 'NOT_SHIPPED' ? ' ✎' : ''}</option>
+            </select>
+          </td>
+          <td class="py-2.5 px-2 whitespace-nowrap">
+            <div>
+              <span class="px-1.5 py-0.2 rounded-full text-[10px] border ${statusBadgeClass}">${o.status}</span>
+            </div>
+            <div class="text-[10px] mt-1 flex items-center gap-1.5 text-slate-400">
+              <span class="text-cyan-200 font-mono font-semibold">${o.skuPerOrder > 0 ? o.skuPerOrder.toLocaleString() + ' SKU' : '-'}</span>
+              <span>•</span>
+              ${shortInline}
             </div>
           </td>
-          <td class="py-3 px-3">
-            <span class="px-2 py-0.5 rounded-full text-[10px] border ${statusBadgeClass}">
-              ${o.status}
-            </span>
+          <td class="py-2.5 px-2 text-right font-mono whitespace-nowrap">
+            <div class="font-bold text-white">${o.total.toLocaleString()}</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Alloc: ${o.allocated.toLocaleString()}</div>
           </td>
-          <td class="py-3 px-3">${shortBadge}</td>
-          <td class="py-3 px-3 text-right font-mono font-semibold text-cyan-200">${o.skuPerOrder > 0 ? o.skuPerOrder.toLocaleString() : '-'}</td>
-          <td class="py-3 px-3 text-right font-mono font-semibold">${o.total.toLocaleString()}</td>
-          <td class="py-3 px-3 text-right font-mono text-slate-300">${o.allocated.toLocaleString()}</td>
-          <td class="py-3 px-3 text-right font-mono font-semibold text-emerald-400">${o.picked.toLocaleString()}</td>
-          <td class="py-3 px-3 text-right font-mono">${droppedDisplay}</td>
-          <td class="py-3 px-4 text-center">
-            <span class="inline-block px-2.5 py-0.5 rounded-full font-mono text-xs font-bold border ${rateBadgeClass}">
+          <td class="py-2.5 px-2 text-right font-mono whitespace-nowrap">
+            <div class="font-bold text-emerald-400">${o.picked.toLocaleString()}</div>
+            <div class="text-[10px] mt-0.5">${droppedSubline}</div>
+          </td>
+          <td class="py-2.5 px-2 text-center whitespace-nowrap">
+            <span class="inline-block px-2 py-0.5 rounded-full font-mono text-[11px] font-bold border ${rateBadgeClass}">
               ${rateText}
             </span>
           </td>
-          <td class="py-3 px-3 text-center">
+          <td class="py-2.5 px-2.5 text-center whitespace-nowrap">
             ${reconBadge}
           </td>
         `;
