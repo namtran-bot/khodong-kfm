@@ -256,8 +256,8 @@
         <div class="bg-slate-800/80 border border-slate-700/80 rounded-xl p-4 shadow-sm relative overflow-hidden">
           <div class="text-xs font-medium text-slate-400">Tổng Số Wave</div>
           <div class="text-2xl font-black text-white mt-1" id="kpiTotalWaves">0</div>
-          <div class="text-[11px] text-cyan-400 mt-1 flex items-center gap-1">
-            <span id="kpiCompletedWaves">0</span> đã xuất kho
+          <div class="text-[11px] text-cyan-400 mt-1 flex items-center gap-1 flex-wrap" id="kpiCompletedWaves">
+            0 đã xuất
           </div>
           <div class="absolute -bottom-2 -right-2 text-slate-700/30 text-5xl select-none font-bold">#</div>
         </div>
@@ -490,6 +490,12 @@
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-700/60 text-xs">
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-slate-400 font-medium">Lọc nhanh:</span>
+            <select id="filterDispatchStatus" onchange="handleFilterChange()" class="py-1 px-2.5 bg-slate-900 border border-emerald-600/50 rounded-full text-xs font-semibold text-emerald-300 focus:outline-none focus:border-emerald-400 transition" title="Lọc theo trạng thái Đã xuất hàng / Chưa xuất hàng">
+              <option value="ALL">🚚 Xuất hàng: Tất cả</option>
+              <option value="SHIPPED">✅ Đã xuất hàng</option>
+              <option value="NOT_SHIPPED">⏳ Chưa xuất hàng</option>
+              <option value="MANUAL">✏️ Đã chỉnh tay</option>
+            </select>
             <button onclick="setFilterQuick('NSO')" class="px-2.5 py-1 rounded-full bg-slate-700 hover:bg-cyan-900/60 text-slate-300 hover:text-cyan-200 border border-slate-600 transition">Đơn NSO</button>
             <button onclick="setFilterQuick('DAILY')" class="px-2.5 py-1 rounded-full bg-slate-700 hover:bg-cyan-900/60 text-slate-300 hover:text-cyan-200 border border-slate-600 transition">Đơn Daily</button>
             <button onclick="setFilterQuick('SHORT')" class="px-2.5 py-1 rounded-full bg-rose-950/40 hover:bg-rose-900/60 text-rose-300 border border-rose-800/50 transition">⚠️ Đơn Có Rớt Hàng</button>
@@ -525,6 +531,7 @@
                 <th onclick="sortTable('type')" class="py-3 px-3 cursor-pointer hover:text-white">Loại Đơn ↕</th>
                 <th id="thPickDate" onclick="sortTable('pickDate')" class="py-3 px-3 cursor-pointer hover:text-amber-300 text-amber-300 font-bold" title="Đang dùng Ngày Soạn Hàng để lọc & xuất báo cáo">Ngày Soạn Hàng ★ ↕</th>
                 <th id="thShipDate" onclick="sortTable('shipDate')" class="py-3 px-3 cursor-pointer hover:text-white">Ngày Đi Hàng ↕</th>
+                <th onclick="sortTable('dispatchStatus')" class="py-3 px-3 text-center cursor-pointer hover:text-emerald-300 text-emerald-300" title="Tự động theo Ngày Đi Hàng (≤ hôm nay = Đã xuất hàng; > hôm nay = Chưa xuất hàng). Bấm trực tiếp từng dòng để chỉnh sửa.">Xuất Hàng (Thực Tế) ↕</th>
                 <th onclick="sortTable('status')" class="py-3 px-3 cursor-pointer hover:text-white">Trạng Thái ↕</th>
                 <th onclick="sortTable('shortSku')" class="py-3 px-3 cursor-pointer hover:text-white">Short SKU ↕</th>
                 <th onclick="sortTable('skuPerOrder')" class="py-3 px-3 text-right cursor-pointer hover:text-cyan-300" title="Số lượng SKU trên 1 đơn hàng">SKU / Đơn ↕</th>
@@ -1540,8 +1547,17 @@
             <span class="text-slate-400 block mb-1">Ngày đi hàng</span>
             <span class="text-white font-semibold text-sm" id="modalShipDate">-</span>
           </div>
+          <div class="bg-slate-900/60 p-3 rounded-lg border border-emerald-700/40">
+            <span class="text-slate-400 block mb-1">Xuất hàng (chỉnh sửa)</span>
+            <select id="modalDispatchSelect" onchange="updateModalDispatchOverride(this.value)" class="w-full py-1 px-2 bg-slate-800 border border-slate-600 rounded text-xs font-bold text-emerald-300 focus:outline-none focus:border-emerald-400">
+              <option value="AUTO" id="modalDispatchAutoOpt">🤖 Tự động</option>
+              <option value="SHIPPED">✅ Đã xuất hàng</option>
+              <option value="NOT_SHIPPED">⏳ Chưa xuất hàng</option>
+            </select>
+            <span id="modalDispatchNote" class="text-[10px] text-slate-400 block mt-1">-</span>
+          </div>
           <div class="bg-slate-900/60 p-3 rounded-lg border border-slate-700/50">
-            <span class="text-slate-400 block mb-1">Trạng thái</span>
+            <span class="text-slate-400 block mb-1">Trạng thái Pick</span>
             <span class="text-emerald-400 font-semibold text-sm" id="modalStatus">-</span>
           </div>
           <div class="bg-slate-900/60 p-3 rounded-lg border border-slate-700/50">
@@ -1798,6 +1814,93 @@ function doPost(e) {
     let visualMode = 'volume'; // 'volume' | 'rate' | 'cards'
     let filterTimeMode = 'month'; // 'month' | 'range'
     let filterDateField = 'pick'; // 'pick' (Ngày Soạn Hàng) | 'ship' (Ngày Đi Hàng)
+    const DISPATCH_OVERRIDES_STORAGE_KEY = 'kfm_dispatch_overrides_v1';
+    let dispatchOverrides = {};
+
+    function loadDispatchOverrides() {
+      try {
+        const raw = localStorage.getItem(DISPATCH_OVERRIDES_STORAGE_KEY);
+        dispatchOverrides = raw ? (JSON.parse(raw) || {}) : {};
+      } catch (e) {
+        dispatchOverrides = {};
+      }
+      return dispatchOverrides;
+    }
+    loadDispatchOverrides();
+
+    function getDispatchOverrideKey(o) {
+      return `${(o && o.wave ? o.wave : '').trim()}__${(o && o.pt ? o.pt : '').trim()}`;
+    }
+
+    function getTodayMidnightMs() {
+      const now = new Date();
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    }
+
+    function getDispatchStatusInfo(o) {
+      const todayMs = getTodayMidnightMs();
+      const shipMs = (o && o.shipDateObj && o.shipDateObj.getTime() > 0) ? o.shipDateObj.getTime() : 0;
+      const autoShipped = shipMs > 0 ? (shipMs <= todayMs) : false;
+      const key = getDispatchOverrideKey(o);
+      const override = dispatchOverrides[key];
+
+      let isShipped = autoShipped;
+      if (override === 'SHIPPED') isShipped = true;
+      else if (override === 'NOT_SHIPPED') isShipped = false;
+
+      return {
+        key,
+        isShipped,
+        label: isShipped ? 'Đã xuất hàng' : 'Chưa xuất hàng',
+        mode: override || 'AUTO',
+        isManual: override === 'SHIPPED' || override === 'NOT_SHIPPED',
+        autoLabel: autoShipped ? 'Đã xuất hàng' : 'Chưa xuất hàng'
+      };
+    }
+
+    function updateWaveDispatchOverrideByKey(key, mode) {
+      if (!key) return;
+      if (mode === 'SHIPPED' || mode === 'NOT_SHIPPED') {
+        dispatchOverrides[key] = mode;
+      } else {
+        delete dispatchOverrides[key];
+      }
+      try {
+        localStorage.setItem(DISPATCH_OVERRIDES_STORAGE_KEY, JSON.stringify(dispatchOverrides));
+      } catch (e) {
+        console.warn('Lưu trạng thái xuất hàng thất bại:', e);
+      }
+      if (typeof pushCloudReconciliations === 'function') {
+        pushCloudReconciliations(false);
+      }
+      if (currentSelectedWaveObj && getDispatchOverrideKey(currentSelectedWaveObj) === key) {
+        syncModalDispatchControl(currentSelectedWaveObj);
+      }
+      applyFilters();
+    }
+
+    function updateModalDispatchOverride(mode) {
+      if (!currentSelectedWaveObj) return;
+      updateWaveDispatchOverrideByKey(getDispatchOverrideKey(currentSelectedWaveObj), mode);
+    }
+
+    function syncModalDispatchControl(o) {
+      const sel = document.getElementById('modalDispatchSelect');
+      const autoOpt = document.getElementById('modalDispatchAutoOpt');
+      const noteEl = document.getElementById('modalDispatchNote');
+      if (!sel) return;
+      const info = getDispatchStatusInfo(o);
+      if (autoOpt) autoOpt.innerText = `🤖 Tự động (${info.autoLabel})`;
+      sel.value = info.mode;
+      sel.className = info.isShipped
+        ? 'w-full py-1 px-2 bg-emerald-950/80 border border-emerald-600/70 rounded text-xs font-bold text-emerald-300 focus:outline-none'
+        : 'w-full py-1 px-2 bg-amber-950/80 border border-amber-600/70 rounded text-xs font-bold text-amber-300 focus:outline-none';
+      if (noteEl) {
+        noteEl.innerText = info.isManual
+          ? `✏️ Đã chỉnh tay (theo ngày đi: ${info.autoLabel})`
+          : `🤖 Tự động tính từ Ngày Đi Hàng`;
+      }
+    }
     let currentSelectedWaveObj = null;
 
     const INITIAL_CSV_DATA = `
@@ -1861,8 +1964,8 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
 57,KFM_FROZEN_BS_021026,PT1914184,Booking hàng ĐÔNG đi hàng ngày 02.10 - Bổ sung,01/10/2026,02/10/2026,HOÀN THÀNH ,0 SKU ,610,610,610,0,1,"100,0%"
 58,KFM_FROZEN_031026,PT1918877,Booking hàng ĐÔNG đi hàng ngày 03.10,02/10/2026,03/10/2026,HOÀN THÀNH ,0 SKU ,14854,14854,14854,0,115,"100,0%"
 59,KFM_FROZEN_BS_031026,PT1919339,Booking hàng ĐÔNG đi hàng ngày 03.10 - bổ sung,02/10/2026,03/10/2026,HOÀN THÀNH ,1 SKU,456,456,454,2,5,"99,6%"
-60,KFM_FROZEN_061026,PT1935371,booking hàng ĐÔNG đi hàng ngày 06.10,05/06/2026,06/10/2026,HOÀN THÀNH ,0 SKU ,21321,21321,21321,0,121,"100,0%"
-61,KFM_FROZEN_NSO_081026,PT1935358,booking hàng ĐÔNG NSO đợt 1 đi hàng ngày 08.10,05/06/2026,08/10/2026,HOÀN THÀNH ,0 SKU ,1560,1560,1560,0,80,"100,0%"
+60,KFM_FROZEN_061026,PT1935371,booking hàng ĐÔNG đi hàng ngày 06.10,05/10/2026,06/10/2026,HOÀN THÀNH ,0 SKU ,21321,21321,21321,0,121,"100,0%"
+61,KFM_FROZEN_NSO_081026,PT1935358,booking hàng ĐÔNG NSO đợt 1 đi hàng ngày 08.10,05/10/2026,08/10/2026,HOÀN THÀNH ,0 SKU ,1560,1560,1560,0,80,"100,0%"
 62,KFM_FROZEN_071026,PT1940757,Booking hàng ĐÔNG đi hàng ngày 07.10,06/10/2026,07/10/2026,HOÀN THÀNH ,0 SKU ,20326,20326,20326,0,124,"100,0%"
 63,KFM_FROZEN_081026,PT1946978,booking hàng ĐÔNG đi hàng ngày 08.10,07/10/2026,08/10/2026,HOÀN THÀNH ,0 SKU ,15611,15611,15611,0,122,"100,0%"
 64,KFM_FROZEN_BS_NSO_081026,PT1946389,booking hàng ĐÔNG NSO đợt 2 đi hàng ngày 08.10,07/10/2026,08/10/2026,HOÀN THÀNH ,4 SKU ,748,664,664,0,52,"88,8%"
@@ -1961,7 +2064,8 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
 157,KFM_FROZEN_051226,PT2262107,Booking hàng ĐÔNg đi hàng ngày 05.12,04/12/2026,05/12/2026,HOÀN THÀNH ,0 SKU,18636,18636,18634,2,127,"100,0%"
 158,KFM_FROZEN_CNSO_A268_061226,PT2268344,booking hàng ĐÔNG NSO đợt châm A268 đi hàng ngày 06.12,05/12/2026,06/12/2026,HOÀN THÀNH ,0 SKU,146,146,146,0,26,"100,0%"
 159,KFM_FROZEN_081226,PT2277397,Booking hàng ĐÔNG đi hàng ngày 08.12,07/12/2026,08/12/2026,HOÀN THÀNH ,0 SKU,21309,21309,21309,0,130,"100,0%"
-160,KFM_FROZEN_NSO_101226,PT2277371,Booking hàng ĐÔNG NSO đợt 1 đi hàng ngày 10.12,07/12/2026,10/12/2026,HOÀN THÀNH ,0 SKU,2387,2387,2387,0,84,"100,0%"
+160,KFM_FROZEN_NSO_101226,PT2277371,Booking hàng ĐÔNG NSO đợt 1 đi hàng ngày 10.12,07/12/2026,10/12/2026,HOÀN THÀNH ,0 SKU,2387,2387,2387,0,84,"100,0%"
+161,KFM_FROZEN_091226,PT2282757,Booking hàng ĐÔNG đi hàng ngày 09.12,08/12/2026,09/12/2026,HOÀN THÀNH ,0 SKU,17450,17450,17450,0,129,"100,0%"
 `;
 
     // ---------- TAB NAVIGATION SWITCHER ----------
@@ -2414,6 +2518,8 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
       document.getElementById('filterType').value = 'ALL';
       document.getElementById('filterRate').value = 'ALL';
       document.getElementById('filterReconStatus').value = 'ALL';
+      const dispatchSel = document.getElementById('filterDispatchStatus');
+      if (dispatchSel) dispatchSel.value = 'ALL';
       switchFilterMode('month');
       applyFilters();
     }
@@ -2423,6 +2529,8 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
       const typeFilter = document.getElementById('filterType').value;
       const rateFilter = document.getElementById('filterRate').value;
       const reconFilter = document.getElementById('filterReconStatus').value;
+      const dispatchFilterEl = document.getElementById('filterDispatchStatus');
+      const dispatchFilter = dispatchFilterEl ? dispatchFilterEl.value : 'ALL';
 
       let labelText = '';
 
@@ -2480,6 +2588,13 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
         if (reconFilter === 'OK' && (!item.reconcile || item.reconcile.overStockCount > 0)) return false;
         if (reconFilter === 'NONE' && item.reconcile) return false;
 
+        if (dispatchFilter !== 'ALL') {
+          const dInfo = getDispatchStatusInfo(item);
+          if (dispatchFilter === 'SHIPPED' && !dInfo.isShipped) return false;
+          if (dispatchFilter === 'NOT_SHIPPED' && dInfo.isShipped) return false;
+          if (dispatchFilter === 'MANUAL' && !dInfo.isManual) return false;
+        }
+
         return true;
       });
 
@@ -2515,6 +2630,14 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
         } else if (sortField === 'shipDate') {
           valA = a.shipDateObj ? a.shipDateObj.getTime() : a.dateObj.getTime();
           valB = b.shipDateObj ? b.shipDateObj.getTime() : b.dateObj.getTime();
+        } else if (sortField === 'dispatchStatus') {
+          valA = getDispatchStatusInfo(a).isShipped ? 1 : 0;
+          valB = getDispatchStatusInfo(b).isShipped ? 1 : 0;
+          if (valA === valB) {
+            const dA = a.shipDateObj ? a.shipDateObj.getTime() : 0;
+            const dB = b.shipDateObj ? b.shipDateObj.getTime() : 0;
+            return sortAsc ? dA - dB : dB - dA;
+          }
         } else if (sortField === 'recon') {
           valA = a.reconcile ? a.reconcile.overStockCount : -1;
           valB = b.reconcile ? b.reconcile.overStockCount : -1;
@@ -2538,8 +2661,9 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
       const count = filteredOrders.length;
       document.getElementById('kpiTotalWaves').innerText = count;
       
-      const completed = filteredOrders.filter(o => o.status === 'HOÀN THÀNH').length;
-      document.getElementById('kpiCompletedWaves').innerText = `${completed} Wave`;
+      const shippedCount = filteredOrders.filter(o => getDispatchStatusInfo(o).isShipped).length;
+      const unshippedCount = count - shippedCount;
+      document.getElementById('kpiCompletedWaves').innerHTML = `<span class="text-emerald-400 font-semibold">${shippedCount} đã xuất</span><span class="text-slate-500">·</span><span class="text-amber-300 font-semibold">${unshippedCount} chưa xuất</span>`;
 
       const totalDemand = filteredOrders.reduce((acc, o) => acc + o.total, 0);
       const totalAllocated = filteredOrders.reduce((acc, o) => acc + o.allocated, 0);
@@ -2961,7 +3085,7 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
       if (filteredOrders.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="15" class="py-10 text-center text-slate-400">
+            <td colspan="16" class="py-10 text-center text-slate-400">
               Không tìm thấy đơn hàng nào phù hợp với kỳ báo cáo hiện tại.
             </td>
           </tr>
@@ -2973,7 +3097,7 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-slate-700/40 transition cursor-pointer';
         tr.onclick = (e) => {
-          if (e.target.closest('.recon-action-btn')) return;
+          if (e.target.closest('.recon-action-btn') || e.target.closest('.dispatch-action-ctrl')) return;
           openModal(o);
         };
 
@@ -3014,6 +3138,16 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
           reconBadge = `<button onclick="openT1ForWave('${o.wave}')" class="recon-action-btn px-2 py-0.5 rounded-full bg-slate-800 hover:bg-amber-900/60 text-slate-400 hover:text-amber-300 border border-slate-700 text-[10px] transition" title="Bấm để nạp file đối chiếu cho Wave này">+ Nạp file</button>`;
         }
 
+        const dInfo = getDispatchStatusInfo(o);
+        const dKeySafe = dInfo.key.replace(/'/g, "\\'");
+        const dispatchSelectCls = dInfo.isShipped
+          ? 'bg-emerald-950/80 text-emerald-300 border-emerald-600/60 hover:border-emerald-400'
+          : 'bg-amber-950/80 text-amber-300 border-amber-600/60 hover:border-amber-400';
+        const manualRing = dInfo.isManual ? ' ring-1 ring-cyan-400/70' : '';
+        const dispatchTitle = dInfo.isManual
+          ? `Đã chỉnh tay (Tự động theo ngày đi: ${dInfo.autoLabel}). Bấm để đổi hoặc chọn lại Tự động.`
+          : `Tự động tính từ Ngày Đi Hàng (${o.shipDate || o.date}). Bấm để chỉnh tay nếu cần.`;
+
         tr.innerHTML = `
           <td class="py-3 px-3 font-mono text-slate-400">${o.stt}</td>
           <td class="py-3 px-3 font-medium text-white">${o.wave}</td>
@@ -3021,6 +3155,19 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
           <td class="py-3 px-3 max-w-[190px] truncate text-slate-300" title="${o.type}">${o.type}</td>
           <td class="py-3 px-3 ${filterDateField === 'pick' ? 'font-bold text-amber-300 bg-amber-950/20' : 'text-slate-300 font-medium'}">${o.pickDate || o.date}</td>
           <td class="py-3 px-3 ${filterDateField === 'ship' ? 'font-bold text-cyan-300 bg-cyan-950/20' : 'text-slate-300 font-medium'}">${o.shipDate || o.date}</td>
+          <td class="py-3 px-3 text-center dispatch-action-ctrl" onclick="event.stopPropagation()">
+            <div class="inline-flex items-center gap-1">
+              <select
+                onchange="updateWaveDispatchOverrideByKey('${dKeySafe}', this.value)"
+                title="${dispatchTitle}"
+                class="dispatch-action-ctrl py-0.5 px-2 rounded-full text-[11px] font-bold border cursor-pointer focus:outline-none transition ${dispatchSelectCls}${manualRing}"
+              >
+                <option value="AUTO"${dInfo.mode === 'AUTO' ? ' selected' : ''} class="bg-slate-900 text-slate-200">${dInfo.isShipped && !dInfo.isManual ? '✅ Đã xuất hàng' : (!dInfo.isShipped && !dInfo.isManual ? '⏳ Chưa xuất hàng' : ('🤖 Tự động (' + dInfo.autoLabel + ')'))}</option>
+                <option value="SHIPPED"${dInfo.mode === 'SHIPPED' ? ' selected' : ''} class="bg-slate-900 text-emerald-300">✅ Đã xuất hàng${dInfo.mode === 'SHIPPED' ? ' ✎' : ''}</option>
+                <option value="NOT_SHIPPED"${dInfo.mode === 'NOT_SHIPPED' ? ' selected' : ''} class="bg-slate-900 text-amber-300">⏳ Chưa xuất hàng${dInfo.mode === 'NOT_SHIPPED' ? ' ✎' : ''}</option>
+              </select>
+            </div>
+          </td>
           <td class="py-3 px-3">
             <span class="px-2 py-0.5 rounded-full text-[10px] border ${statusBadgeClass}">
               ${o.status}
@@ -3061,6 +3208,7 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
       if (document.getElementById('modalShipDate')) document.getElementById('modalShipDate').innerText = o.shipDate || o.date;
       if (document.getElementById('modalDate')) document.getElementById('modalDate').innerText = o.pickDate || o.date;
       document.getElementById('modalStatus').innerText = o.status;
+      syncModalDispatchControl(o);
       document.getElementById('modalTotal').innerText = o.total.toLocaleString() + ' sản phẩm';
       document.getElementById('modalPicked').innerText = o.picked.toLocaleString() + ' sản phẩm';
       document.getElementById('modalSkuPerOrder').innerText = (o.skuPerOrder > 0 ? o.skuPerOrder.toLocaleString() + ' SKU' : '-');
@@ -3218,6 +3366,12 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
 
       const allData = getAllReconciliations();
       const count = Object.keys(allData).length;
+      if (Object.keys(dispatchOverrides).length > 0) {
+        allData[DISPATCH_OVERRIDES_STORAGE_KEY] = {
+          overrides: dispatchOverrides,
+          updatedAt: new Date().toISOString()
+        };
+      }
 
       if (!url) {
         if (isManual) {
@@ -3284,7 +3438,10 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
         let syncedCount = 0;
 
         Object.keys(data).forEach(key => {
-          if (key.startsWith('kfm_recon_')) {
+          if (key === DISPATCH_OVERRIDES_STORAGE_KEY && data[key] && data[key].overrides) {
+            dispatchOverrides = Object.assign({}, data[key].overrides, dispatchOverrides);
+            localStorage.setItem(DISPATCH_OVERRIDES_STORAGE_KEY, JSON.stringify(dispatchOverrides));
+          } else if (key.startsWith('kfm_recon_')) {
             localStorage.setItem(key, JSON.stringify(data[key]));
             syncedCount++;
           } else if (data[key] && data[key].wave) {
@@ -3723,6 +3880,8 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
         ['Lượng thực tế Pick', totalPicked, 'Sản phẩm đã soạn'],
         ['Lượng rớt / hụt hàng', totalShort, 'Sản phẩm thiếu'],
         ['Tỷ lệ hoàn thành trung bình', `${avgRate}%`, 'Tỷ lệ đáp ứng đơn hàng'],
+        ['Số Wave đã xuất hàng', filteredOrders.filter(o => getDispatchStatusInfo(o).isShipped).length, 'Wave'],
+        ['Số Wave chưa xuất hàng', filteredOrders.filter(o => !getDispatchStatusInfo(o).isShipped).length, 'Wave'],
         ['Số Wave phát sinh rớt hàng / short', filteredOrders.filter(o => o.shortSkuCount > 0 || o.dropped < 0).length, 'Wave'],
         ['Số Wave có mã Booking vượt tồn kho', filteredOrders.filter(o => o.reconcile && o.reconcile.overStockCount > 0).length, 'Wave']
       ];
@@ -3730,7 +3889,7 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
       summaryAoa.push([]);
       summaryAoa.push(['--- DANH SÁCH CHI TIẾT CÁC ĐỢT SÓNG (WAVE) XUẤT KHO ---']);
       summaryAoa.push([
-        'STT', 'Tên Wave', 'Số PT', 'Loại Đơn', 'Ngày Soạn Hàng', 'Ngày Đi Hàng', 
+        'STT', 'Tên Wave', 'Số PT', 'Loại Đơn', 'Ngày Soạn Hàng', 'Ngày Đi Hàng', 'Xuất Hàng (Thực Tế)',
         'Trạng Thái', 'Short SKU', 'SKU / Đơn', 'Tổng Lượng Y/C', 
         'Lượng Allocate', 'Lượng Thực Pick', 'Unit Rớt Đơn', 
         'Tỷ Lệ Đáp Ứng', 'Tình Trạng Tồn Kho', 'Số SKU Vượt Tồn'
@@ -3742,6 +3901,7 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
           ? (o.reconcile.overStockCount > 0 ? `Vượt tồn (${o.reconcile.overStockCount} SKU)` : 'Đủ tồn kho')
           : 'Chưa đối chiếu';
         const overSkuNum = o.reconcile ? o.reconcile.overStockCount : 0;
+        const dispatchLabel = getDispatchStatusInfo(o).label;
 
         summaryAoa.push([
           o.stt,
@@ -3750,6 +3910,7 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
           o.type,
           o.pickDate || o.date,
           o.shipDate || o.date,
+          dispatchLabel,
           o.status,
           o.shortText || '',
           o.skuPerOrder,
@@ -3771,6 +3932,7 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
         { wch: 32 },
         { wch: 16 },
         { wch: 16 },
+        { wch: 18 },
         { wch: 14 },
         { wch: 12 },
         { wch: 12 },
@@ -3786,7 +3948,7 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
 
       // Sheet 2: Chi Tiết Các Wave
       const ordersHeader = [
-        'STT', 'Tên Wave', 'Số PT', 'Loại Đơn', 'Ngày Soạn Hàng', 'Ngày Đi Hàng', 
+        'STT', 'Tên Wave', 'Số PT', 'Loại Đơn', 'Ngày Soạn Hàng', 'Ngày Đi Hàng', 'Xuất Hàng (Thực Tế)',
         'Trạng Thái', 'Short SKU', 'SKU / Đơn', 'Tổng Lượng Y/C', 
         'Lượng Allocate', 'Lượng Thực Pick', 'Unit Rớt Đơn', 
         'Tỷ Lệ Đáp Ứng', 'Tình Trạng Tồn Kho', 'Số SKU Vượt Tồn'
@@ -3799,6 +3961,7 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
           ? (o.reconcile.overStockCount > 0 ? `Vượt tồn (${o.reconcile.overStockCount} SKU)` : 'Đủ tồn kho')
           : 'Chưa đối chiếu';
         const overSkuNum = o.reconcile ? o.reconcile.overStockCount : 0;
+        const dispatchLabel = getDispatchStatusInfo(o).label;
 
         ordersAoa.push([
           o.stt,
@@ -3807,6 +3970,7 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
           o.type,
           o.pickDate || o.date,
           o.shipDate || o.date,
+          dispatchLabel,
           o.status,
           o.shortText,
           o.skuPerOrder,
@@ -3820,6 +3984,12 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
         ]);
       });
       const wsOrders = XLSX.utils.aoa_to_sheet(ordersAoa);
+      wsOrders['!cols'] = [
+        { wch: 6 }, { wch: 28 }, { wch: 14 }, { wch: 32 },
+        { wch: 16 }, { wch: 16 }, { wch: 18 }, { wch: 14 },
+        { wch: 12 }, { wch: 12 }, { wch: 15 }, { wch: 15 },
+        { wch: 15 }, { wch: 14 }, { wch: 14 }, { wch: 22 }, { wch: 16 }
+      ];
       XLSX.utils.book_append_sheet(wb, wsOrders, 'Chi Tiết Các Wave');
 
       // Sheet 3: Chi Tiết SKU Booking Vượt Tồn
