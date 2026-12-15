@@ -212,6 +212,15 @@
           <span>🎯</span>
           <span>4. FC & Nhập-Xuất</span>
         </button>
+
+        <button 
+          id="navBtnCapacity" 
+          onclick="switchMainTab('tab-capacity')"
+          class="px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-white flex items-center gap-1 transition"
+        >
+          <span>🏭</span>
+          <span>5. Capacity Kho</span>
+        </button>
       </nav>
 
       <!-- Global Actions -->
@@ -1452,6 +1461,178 @@
 
 
 
+
+    <!-- ========================================================================= -->
+    <!-- TAB 5: CAPACITY KHO ĐÔNG (SỨC CHỨA · SƠ ĐỒ KỆ · CHỜ PUT · CONTAINER)      -->
+    <!-- ========================================================================= -->
+    <div id="tab-capacity" class="main-tab-content hidden space-y-4">
+
+      <!-- Header Banner & Quick Import Controls -->
+      <div class="bg-gradient-to-r from-slate-800/95 via-slate-900/95 to-indigo-950/50 border border-cyan-500/30 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-lg">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center text-xl border border-cyan-500/30 shrink-0">
+            🏭
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-sm sm:text-base font-bold text-white">Quản Lý Công Suất & Tỷ Lệ Lấp Đầy Kho Đông</h2>
+              <span id="capDataBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cyan-950 text-cyan-300 border border-cyan-700/60">Dữ liệu mẫu 12/12/2026</span>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-0.5">
+              Chỉ tính sức chứa từ <b class="text-cyan-300">Tầng 2–6</b> (loại trừ Tầng 1 không chứa hàng) • Tách riêng <b class="text-amber-300">FRSG01 (Chờ Put)</b>, <b class="text-purple-300">F01.01.01/02.01 (Ảo Put/Gấp)</b> & <b class="text-orange-300">F01.19.01/20.01 (Container)</b>
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap text-xs">
+          <label class="px-3 py-1.5 bg-cyan-600 hover:bg-cyan-500 text-white font-bold rounded-lg cursor-pointer flex items-center gap-1.5 transition shadow-sm" title="Kéo thả hoặc chọn file Excel tồn kho vị trí mới (Location, Barcode, Sản Phẩm, Expire Date, UOM, Số lượng)">
+            <span>📤 Nạp Tồn Kho (.xlsx/.csv)</span>
+            <input type="file" id="capInvFileInput" accept=".xlsx,.xls,.csv" class="hidden" onchange="CapacityModule.handleInvFile(event)" />
+          </label>
+          <label class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold rounded-lg border border-slate-600 cursor-pointer flex items-center gap-1 transition" title="Cập nhật file danh mục vị trí kệ (Book2.xlsx)">
+            <span>🗺️ Nạp Book2 Vị Trí</span>
+            <input type="file" id="capLocFileInput" accept=".xlsx,.xls,.csv" class="hidden" onchange="CapacityModule.handleLocFile(event)" />
+          </label>
+          <button onclick="CapacityModule.copyEmptyLocations()" class="px-2.5 py-1.5 bg-emerald-950/70 hover:bg-emerald-900 text-emerald-300 font-semibold rounded-lg border border-emerald-700/60 transition" title="Copy toàn bộ danh sách ô trống Tầng 2–6 để gửi xe nâng">
+            📋 Copy Ô Trống
+          </button>
+          <button onclick="CapacityModule.exportExcel()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg transition shadow-sm">
+            ⬇ Xuất Excel Capacity
+          </button>
+          <button onclick="CapacityModule.resetDefaults()" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white rounded-lg border border-slate-700 transition" title="Khôi phục lại dữ liệu mặc định">
+            ↺ Mặc định
+          </button>
+        </div>
+      </div>
+
+      <!-- Dropzone Strip (compact drag-and-drop) -->
+      <div id="capDropZone" class="border border-dashed border-slate-700 hover:border-cyan-500 bg-slate-800/40 rounded-xl px-4 py-2.5 text-xs text-slate-400 flex flex-wrap items-center justify-between gap-2 transition">
+        <span>💡 <b>Mẹo cập nhật nhanh hằng ngày:</b> Kéo thả trực tiếp file <b>Tồn Kho Theo Vị Trí</b> (cột <code class="text-cyan-300">Location, Barcode, Sản Phẩm, Số lượng</code>) vào khung này để cập nhật ngay biểu đồ & danh sách ô trống.</span>
+        <span id="capLastUpdatedText" class="text-[11px] font-mono text-slate-400"></span>
+      </div>
+
+      <!-- 5 KPI Cards -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        <div class="bg-slate-800/80 border border-slate-700 border-t-2 border-t-cyan-400 rounded-xl p-3.5 shadow-sm">
+          <div class="text-[11px] font-semibold text-slate-400">Sức Chứa Lưu Trữ (T2–T6)</div>
+          <div class="text-2xl font-black text-white mt-0.5" id="capKpiTotalSlots">0</div>
+          <div class="text-[11px] text-cyan-300 mt-1" id="capKpiVolWeight">0 m³ · 0 tấn</div>
+        </div>
+
+        <div class="bg-slate-800/80 border border-slate-700 border-t-2 border-t-blue-400 rounded-xl p-3.5 shadow-sm">
+          <div class="text-[11px] font-semibold text-slate-400">Tỷ Lệ Lấp Đầy Kho</div>
+          <div class="flex items-baseline gap-2 mt-0.5">
+            <span class="text-2xl font-black text-amber-300" id="capKpiFillRate">0%</span>
+            <span class="text-xs text-slate-300 font-semibold" id="capKpiOccupiedSlots">0 ô</span>
+          </div>
+          <div class="w-full bg-slate-900 rounded-full h-1.5 mt-2 overflow-hidden">
+            <div id="capKpiFillBar" class="bg-amber-400 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="bg-slate-800/80 border border-slate-700 border-t-2 border-t-emerald-400 rounded-xl p-3.5 shadow-sm">
+          <div class="text-[11px] font-semibold text-slate-400">Vị Trí Còn Trống (T2–T6)</div>
+          <div class="flex items-baseline gap-2 mt-0.5">
+            <span class="text-2xl font-black text-emerald-400" id="capKpiEmptySlots">0</span>
+            <span class="text-xs text-emerald-300" id="capKpiEmptyPct">(0%)</span>
+          </div>
+          <div class="text-[11px] text-slate-400 mt-1" id="capKpiEmptySplit">F01: 0 · F02: 0</div>
+        </div>
+
+        <div class="bg-slate-800/80 border border-slate-700 border-t-2 border-t-amber-400 rounded-xl p-3.5 shadow-sm">
+          <div class="text-[11px] font-semibold text-slate-400">Hàng Chờ Put (FRSG01)</div>
+          <div class="text-2xl font-black text-amber-300 mt-0.5" id="capKpiStagingCount">0 dòng</div>
+          <div class="text-[11px] text-slate-400 mt-1" id="capKpiStagingQty">0 đơn vị chờ put kệ</div>
+        </div>
+
+        <div class="bg-slate-800/80 border border-slate-700 border-t-2 border-t-purple-400 rounded-xl p-3.5 shadow-sm">
+          <div class="text-[11px] font-semibold text-slate-400">Ảo Put/Gấp · Container · T1</div>
+          <div class="text-xs font-bold text-slate-200 mt-1 space-y-0.5">
+            <div>⚡ Ảo (01.01/02.01): <span id="capKpiVirtualInfo" class="text-purple-300">0</span></div>
+            <div>🚢 Container (19.01/20.01): <span id="capKpiContainerInfo" class="text-orange-300">0</span></div>
+            <div id="capKpiLevel1WarnRow" class="hidden text-rose-300">🚨 Tầng 1 khác: <span id="capKpiLevel1WarnInfo">0</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Breakdown Cards: By Rack & By Level -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-700/70 pb-2">
+            <h3 class="text-xs font-bold text-white uppercase tracking-wide">📊 Công Suất Theo Dãy Kệ (Tầng 2–6)</h3>
+            <span class="text-[11px] text-slate-400">Không tính Tầng 1</span>
+          </div>
+          <div id="capRackBreakdown" class="space-y-2.5 text-xs"></div>
+        </div>
+
+        <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-700/70 pb-2">
+            <h3 class="text-xs font-bold text-white uppercase tracking-wide">📶 Tỷ Lệ Lấp Đầy Theo Tầng (Tầng 2 → Tầng 6)</h3>
+            <span class="text-[11px] text-slate-400">39 ô Tầng 1 tách riêng</span>
+          </div>
+          <div id="capLevelBreakdown" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Visual Rack Heatmap (F01 & F02) -->
+      <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-4 space-y-3 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/70 pb-3">
+          <div>
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>🗺️ Sơ Đồ Kệ Kho Đông Trực Quan (Dãy F01 & F02)</span>
+            </h3>
+            <p class="text-[11px] text-slate-400 mt-0.5">Bấm vào từng ô kệ bất kỳ để xem chi tiết Barcode, Sản phẩm, Số lượng & Hạn sử dụng đang nằm tại ô đó.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <div class="relative">
+              <input type="text" id="capMapSearchInput" oninput="CapacityModule.renderMap()" placeholder="Tìm Location / Barcode / SP..." class="pl-3 pr-3 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white placeholder-slate-400 focus:outline-none focus:border-cyan-500 w-52" />
+            </div>
+            <div class="bg-slate-900 p-0.5 rounded-lg border border-slate-700 flex text-[11px]">
+              <button id="capMapModeAll" onclick="CapacityModule.setMapFilter('ALL')" class="px-2.5 py-1 rounded bg-cyan-600 text-white font-bold transition">Tất cả ô</button>
+              <button id="capMapModeEmpty" onclick="CapacityModule.setMapFilter('EMPTY')" class="px-2.5 py-1 rounded text-slate-400 hover:text-white transition">Chỉ tô Ô Trống</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-300">
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-cyan-900/90 border border-cyan-500/60"></span> Đang chứa hàng (T2–T6)</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-950/90 border border-dashed border-emerald-400"></span> Ô Trống khả dụng (T2–T6)</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-purple-950/90 border border-purple-400"></span> Vị trí Ảo (F01.01.01 · F01.02.01)</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-orange-950/90 border border-orange-400"></span> Container (F01.19.01 · F01.20.01)</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-900 border border-slate-700"></span> Tầng 1 (Không lưu hàng)</span>
+          <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-950 border border-rose-500"></span> Cảnh báo Tầng 1 đang có hàng</span>
+        </div>
+
+        <div id="capRackMapContainer" class="space-y-4 overflow-x-auto custom-scrollbar pb-1"></div>
+
+        <!-- Selected Rack Cell Inspector -->
+        <div id="capCellInspector" class="hidden bg-slate-900/90 border border-cyan-500/50 rounded-xl p-3.5 space-y-2 text-xs"></div>
+      </div>
+
+      <!-- Detail Sub-Tables Switcher -->
+      <div class="bg-slate-800/80 border border-slate-700 rounded-2xl overflow-hidden shadow-sm">
+        <div class="px-4 py-3 border-b border-slate-700 bg-slate-900/50 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
+            <button id="capSubTabEmpty" onclick="CapacityModule.switchSubTab('empty')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white transition">
+              🟢 Ô Trống Khả Dụng (<span id="capBadgeEmpty">0</span>)
+            </button>
+            <button id="capSubTabSpecial" onclick="CapacityModule.switchSubTab('special')" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition">
+              ⚡ Chờ Put · Ảo · Container · Tầng 1 (<span id="capBadgeSpecial">0</span>)
+            </button>
+            <button id="capSubTabAllInv" onclick="CapacityModule.switchSubTab('inventory')" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition">
+              📦 Toàn Bộ Tồn Kho Vị Trí (<span id="capBadgeInv">0</span>)
+            </button>
+          </div>
+          <input type="text" id="capTableSearchInput" oninput="CapacityModule.renderSubTable()" placeholder="Lọc nhanh Location, Barcode, Sản phẩm..." class="px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white placeholder-slate-400 focus:outline-none focus:border-cyan-500 w-64" />
+        </div>
+
+        <div id="capSubTableBody" class="p-4 overflow-x-auto max-h-[60vh] overflow-y-auto custom-scrollbar"></div>
+      </div>
+
+    </div>
+
     <!-- POPUP MODAL: UPDATE / VIEW FC WEEK DATA -->
     <div id="fcWeekModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden no-print">
       <div class="bg-slate-800 border border-slate-700 rounded-2xl max-w-4xl w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto custom-scrollbar">
@@ -2323,13 +2504,14 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
         'tab-tool1': 'navBtnTool1',
         'tab-tool2': 'navBtnTool2',
         'tab-tool3': 'navBtnTool3',
-        'tab-inout': 'navBtnInOut'
+        'tab-inout': 'navBtnInOut',
+        'tab-capacity': 'navBtnCapacity'
       };
 
       Object.values(btnMap).forEach(btnId => {
         const btn = document.getElementById(btnId);
         if (btn) {
-          btn.className = 'px-3 py-1.5 rounded-lg text-slate-400 hover:text-white flex items-center gap-1.5 transition';
+          btn.className = 'px-2.5 py-1.5 rounded-lg text-slate-400 hover:text-white flex items-center gap-1 transition';
         }
       });
 
@@ -2337,12 +2519,14 @@ STT,TÊN WAVE ,SỐ PT,LOẠI ĐƠN ,NGÀY SOẠN HÀNG,NGÀY ĐI HÀNG ,TRẠNG
       if (activeBtnId) {
         const activeBtn = document.getElementById(activeBtnId);
         if (activeBtn) {
-          activeBtn.className = 'px-3 py-1.5 rounded-lg bg-cyan-600 text-white shadow-sm flex items-center gap-1.5 transition';
+          activeBtn.className = 'px-2.5 py-1.5 rounded-lg bg-cyan-600 text-white shadow-sm flex items-center gap-1 transition';
         }
       }
 
       if (targetTabId === 'tab-inout') {
         if (typeof renderInOutTab === 'function') renderInOutTab();
+      } else if (targetTabId === 'tab-capacity') {
+        if (typeof CapacityModule !== 'undefined' && CapacityModule.render) CapacityModule.render();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -8681,9 +8865,1317 @@ PR1002705371,PO1002705371,Phiếu tạm,FZA50101,FZA50101 _ Sóng Thần _ Lưu 
       }
     });
 
+
+    // =========================================================================
+    // TAB 5 MODULE: CAPACITY KHO ĐÔNG (F01 / F02 · TẦNG 2-6 · FRSG01 · ẢO · CONT)
+    // =========================================================================
+    const CapacityModule = (() => {
+      const STORAGE_KEY_LOCS = 'kfm_cap_locations_v1';
+      const STORAGE_KEY_INV = 'kfm_cap_inventory_v1';
+      const STORAGE_KEY_META = 'kfm_cap_meta_v1';
+
+      const VIRTUAL_PUT_LOCS = new Set(['F01.01.01', 'F01.02.01']);
+      const CONTAINER_LOCS = new Set(['F01.19.01', 'F01.20.01']);
+      const STAGING_LOCS = new Set(['FRSG01']);
+
+      const DEFAULT_LOCATIONS_CSV = `Location,Rack,Position,Level,TYPE,Active,CBM,GW (KG),Note,SEQ,,1620000,1m35
+F01.01.01,F01,1,1,Storge + Pick Face,1,1620000,1000,135,10055,,,
+F01.01.02,F01,1,2,Storge,1,1620000,1000,135,10056,,,
+F01.01.03,F01,1,3,Storge,1,1620000,1000,135,10057,,,
+F01.01.04,F01,1,4,Storge,1,1620000,1000,135,10058,,,
+F01.01.05,F01,1,5,Storge,1,1620000,1000,135,10059,,,
+F01.01.06,F01,1,6,Storge,1,1620000,1000,135,10060,,,
+F01.02.01,F01,2,1,Storge + Pick Face,1,1620000,1000,135,10049,,,
+F01.02.02,F01,2,2,Storge,1,1620000,1000,135,10050,,,
+F01.02.03,F01,2,3,Storge,1,1620000,1000,135,10051,,,
+F01.02.04,F01,2,4,Storge,1,1620000,1000,135,10052,,,
+F01.02.05,F01,2,5,Storge,1,1620000,1000,135,10053,,,
+F01.02.06,F01,2,6,Storge,1,1620000,1000,135,10054,,,
+F01.03.01,F01,3,1,Storge + Pick Face,1,1620000,1000,135,10061,,,
+F01.03.02,F01,3,2,Storge,1,1620000,1000,135,10062,,,
+F01.03.03,F01,3,3,Storge,1,1620000,1000,135,10063,,,
+F01.03.04,F01,3,4,Storge,1,1620000,1000,135,10064,,,
+F01.03.05,F01,3,5,Storge,1,1620000,1000,135,10065,,,
+F01.03.06,F01,3,6,Storge,1,1620000,1000,135,10066,,,
+F01.04.01,F01,4,1,Storge + Pick Face,1,1620000,1000,135,10043,,,
+F01.04.02,F01,4,2,Storge,1,1620000,1000,135,10044,,,
+F01.04.03,F01,4,3,Storge,1,1620000,1000,135,10045,,,
+F01.04.04,F01,4,4,Storge,1,1620000,1000,135,10046,,,
+F01.04.05,F01,4,5,Storge,1,1620000,1000,135,10047,,,
+F01.04.06,F01,4,6,Storge,1,1620000,1000,135,10048,,,
+F01.05.01,F01,5,1,Storge + Pick Face,1,1620000,1000,135,10067,,,
+F01.05.02,F01,5,2,Storge,1,1620000,1000,135,10068,,,
+F01.05.03,F01,5,3,Storge,1,1620000,1000,135,10069,,,
+F01.05.04,F01,5,4,Storge,1,1620000,1000,135,10070,,,
+F01.05.05,F01,5,5,Storge,1,1620000,1000,135,10072,,,
+F01.05.06,F01,5,6,Storge,1,1620000,1000,135,10074,,,
+F01.06.01,F01,6,1,Storge + Pick Face,1,1620000,1000,135,10037,,,
+F01.06.02,F01,6,2,Storge,1,1620000,1000,135,10038,,,
+F01.06.03,F01,6,3,Storge,1,1620000,1000,135,10039,,,
+F01.06.04,F01,6,4,Storge,1,1620000,1000,135,10040,,,
+F01.06.05,F01,6,5,Storge,1,1620000,1000,135,10041,,,
+F01.06.06,F01,6,6,Storge,1,1620000,1000,135,10042,,,
+F01.07.01,F01,7,1,Storge + Pick Face,1,1620000,1000,135,10076,,,
+F01.07.02,F01,7,2,Storge,1,1620000,1000,135,10077,,,
+F01.07.03,F01,7,3,Storge,1,1620000,1000,135,10078,,,
+F01.07.04,F01,7,4,Storge,1,1620000,1000,135,10079,,,
+F01.07.05,F01,7,5,Storge,1,1620000,1000,135,10081,,,
+F01.07.06,F01,7,6,Storge,1,1620000,1000,135,10083,,,
+F01.08.01,F01,8,1,Storge + Pick Face,1,1620000,1000,135,10031,,,
+F01.08.02,F01,8,2,Storge,1,1620000,1000,135,10032,,,
+F01.08.03,F01,8,3,Storge,1,1620000,1000,135,10033,,,
+F01.08.04,F01,8,4,Storge,1,1620000,1000,135,10034,,,
+F01.08.05,F01,8,5,Storge,1,1620000,1000,135,10035,,,
+F01.08.06,F01,8,6,Storge,1,1620000,1000,135,10036,,,
+F01.09.01,F01,9,1,Storge + Pick Face,1,1620000,1000,135,10085,,,
+F01.09.02,F01,9,2,Storge,1,1620000,1000,135,10086,,,
+F01.09.03,F01,9,3,Storge,1,1620000,1000,135,10087,,,
+F01.09.04,F01,9,4,Storge,1,1620000,1000,135,10088,,,
+F01.09.05,F01,9,5,Storge,1,1620000,1000,135,10090,,,
+F01.09.06,F01,9,6,Storge,1,1620000,1000,135,10092,,,
+F01.10.01,F01,10,1,Storge + Pick Face,1,1620000,1000,135,10025,,,
+F01.10.02,F01,10,2,Storge,1,1620000,1000,135,10026,,,
+F01.10.03,F01,10,3,Storge,1,1620000,1000,135,10027,,,
+F01.10.04,F01,10,4,Storge,1,1620000,1000,135,10028,,,
+F01.10.05,F01,10,5,Storge,1,1620000,1000,135,10029,,,
+F01.10.06,F01,10,6,Storge,1,1620000,1000,135,10030,,,
+F01.11.01,F01,11,1,Storge + Pick Face,1,1620000,1000,135,10094,,,
+F01.11.02,F01,11,2,Storge,1,1620000,1000,135,10096,,,
+F01.11.03,F01,11,3,Storge,1,1620000,1000,135,10098,,,
+F01.11.04,F01,11,4,Storge,1,1620000,1000,135,10100,,,
+F01.11.05,F01,11,5,Storge,1,1620000,1000,135,10102,,,
+F01.11.06,F01,11,6,Storge,1,1620000,1000,135,10104,,,
+F01.12.01,F01,12,1,Storge + Pick Face,1,1620000,1000,135,10019,,,
+F01.12.02,F01,12,2,Storge,1,1620000,1000,135,10020,,,
+F01.12.03,F01,12,3,Storge,1,1620000,1000,135,10021,,,
+F01.12.04,F01,12,4,Storge,1,1620000,1000,135,10022,,,
+F01.12.05,F01,12,5,Storge,1,1620000,1000,135,10023,,,
+F01.12.06,F01,12,6,Storge,1,1620000,1000,135,10024,,,
+F01.13.01,F01,13,1,Storge + Pick Face,1,1620000,1000,135,10106,,,
+F01.13.02,F01,13,2,Storge,1,1620000,1000,135,10108,,,
+F01.13.03,F01,13,3,Storge,1,1620000,1000,135,10110,,,
+F01.13.04,F01,13,4,Storge,1,1620000,1000,135,10112,,,
+F01.13.05,F01,13,5,Storge,1,1620000,1000,135,10114,,,
+F01.13.06,F01,13,6,Storge,1,1620000,1000,135,10116,,,
+F01.14.01,F01,14,1,Storge + Pick Face,1,1620000,1000,135,10013,,,
+F01.14.02,F01,14,2,Storge,1,1620000,1000,135,10014,,,
+F01.14.03,F01,14,3,Storge,1,1620000,1000,135,10015,,,
+F01.14.04,F01,14,4,Storge,1,1620000,1000,135,10016,,,
+F01.14.05,F01,14,5,Storge,1,1620000,1000,135,10017,,,
+F01.14.06,F01,14,6,Storge,1,1620000,1000,135,10018,,,
+F01.15.01,F01,15,1,Storge + Pick Face,1,1620000,1000,135,10118,,,
+F01.15.02,F01,15,2,Storge,1,1620000,1000,135,10120,,,
+F01.15.03,F01,15,3,Storge,1,1620000,1000,135,10122,,,
+F01.15.04,F01,15,4,Storge,1,1620000,1000,135,10124,,,
+F01.15.05,F01,15,5,Storge,1,1620000,1000,135,10126,,,
+F01.15.06,F01,15,6,Storge,1,1620000,1000,135,10128,,,
+F01.16.01,F01,16,1,Storge + Pick Face,1,1620000,1000,135,10007,,,
+F01.16.02,F01,16,2,Storge,1,1620000,1000,135,10008,,,
+F01.16.03,F01,16,3,Storge,1,1620000,1000,135,10009,,,
+F01.16.04,F01,16,4,Storge,1,1620000,1000,135,10010,,,
+F01.16.05,F01,16,5,Storge,1,1620000,1000,135,10011,,,
+F01.16.06,F01,16,6,Storge,1,1620000,1000,135,10012,,,
+F01.17.01,F01,17,1,Storge + Pick Face,1,1620000,1000,135,10130,,,
+F01.17.02,F01,17,2,Storge,1,1620000,1000,135,10132,,,
+F01.17.03,F01,17,3,Storge,1,1620000,1000,135,10134,,,
+F01.17.04,F01,17,4,Storge,1,1620000,1000,135,10136,,,
+F01.17.05,F01,17,5,Storge,1,1620000,1000,135,10138,,,
+F01.17.06,F01,17,6,Storge,1,1620000,1000,135,10140,,,
+F01.18.01,F01,18,1,Storge + Pick Face,1,1620000,1000,135,10001,,,
+F01.18.02,F01,18,2,Storge,1,1620000,1000,135,10002,,,
+F01.18.03,F01,18,3,Storge,1,1620000,1000,135,10003,,,
+F01.18.04,F01,18,4,Storge,1,1620000,1000,135,10004,,,
+F01.18.05,F01,18,5,Storge,1,1620000,1000,135,10005,,,
+F01.18.06,F01,18,6,Storge,1,1620000,1000,135,10006,,,
+F01.19.04,F01,19,4,Storge,1,1620000,1000,135,10145,,,
+F01.19.05,F01,19,5,Storge,1,1620000,1000,135,10147,,,
+F01.19.06,F01,19,6,Storge,1,1620000,1000,135,10149,,,
+F01.21.04,F01,21,4,Storge,1,1620000,1000,135,10154,,,
+F01.21.05,F01,21,5,Storge,1,1620000,1000,135,10156,,,
+F01.21.06,F01,21,6,Storge,1,1620000,1000,135,10158,,,
+F01.23.04,F01,23,4,Storge,1,1620000,1000,135,10163,,,
+F01.23.05,F01,23,5,Storge,1,1620000,1000,135,10165,,,
+F01.23.06,F01,23,6,Storge,1,1620000,1000,135,10167,,,
+F02.01.01,F02,1,1,Storge + Pick Face,1,1620000,1000,135,10181,,,
+F02.01.02,F02,1,2,Storge,1,1620000,1000,135,10182,,,
+F02.01.03,F02,1,3,Storge,1,1620000,1000,135,10183,,,
+F02.01.04,F02,1,4,Storge,1,1620000,1000,135,10184,,,
+F02.01.05,F02,1,5,Storge,1,1620000,1000,135,10185,,,
+F02.01.06,F02,1,6,Storge,1,1620000,1000,135,10186,,,
+F02.02.01,F02,2,1,Storge + Pick Face,1,1620000,1000,135,10175,,,
+F02.02.02,F02,2,2,Storge,1,1620000,1000,135,10176,,,
+F02.02.03,F02,2,3,Storge,1,1620000,1000,135,10177,,,
+F02.02.04,F02,2,4,Storge,1,1620000,1000,135,10178,,,
+F02.02.05,F02,2,5,Storge,1,1620000,1000,135,10179,,,
+F02.02.06,F02,2,6,Storge,1,1620000,1000,135,10180,,,
+F02.03.01,F02,3,1,Storge + Pick Face,1,1620000,1000,135,10187,,,
+F02.03.02,F02,3,2,Storge,1,1620000,1000,135,10188,,,
+F02.03.03,F02,3,3,Storge,1,1620000,1000,135,10189,,,
+F02.03.04,F02,3,4,Storge,1,1620000,1000,135,10190,,,
+F02.03.05,F02,3,5,Storge,1,1620000,1000,135,10191,,,
+F02.03.06,F02,3,6,Storge,1,1620000,1000,135,10192,,,
+F02.04.01,F02,4,1,Storge + Pick Face,1,1620000,1000,135,10169,,,
+F02.04.02,F02,4,2,Storge,1,1620000,1000,135,10170,,,
+F02.04.03,F02,4,3,Storge,1,1620000,1000,135,10171,,,
+F02.04.04,F02,4,4,Storge,1,1620000,1000,135,10172,,,
+F02.04.05,F02,4,5,Storge,1,1620000,1000,135,10173,,,
+F02.04.06,F02,4,6,Storge,1,1620000,1000,135,10174,,,
+F02.05.01,F02,5,1,Storge + Pick Face,1,1620000,1000,135,10193,,,
+F02.05.02,F02,5,2,Storge,1,1620000,1000,135,10194,,,
+F02.05.03,F02,5,3,Storge,1,1620000,1000,135,10195,,,
+F02.05.04,F02,5,4,Storge,1,1620000,1000,135,10196,,,
+F02.05.05,F02,5,5,Storge,1,1620000,1000,135,10197,,,
+F02.05.06,F02,5,6,Storge,1,1620000,1000,135,10198,,,
+F02.06.01,F02,6,1,Storge + Pick Face,1,1620000,1000,135,10160,,,
+F02.06.02,F02,6,2,Storge,1,1620000,1000,135,10161,,,
+F02.06.03,F02,6,3,Storge,1,1620000,1000,135,10162,,,
+F02.06.04,F02,6,4,Storge,1,1620000,1000,135,10164,,,
+F02.06.05,F02,6,5,Storge,1,1620000,1000,135,10166,,,
+F02.06.06,F02,6,6,Storge,1,1620000,1000,135,10168,,,
+F02.07.01,F02,7,1,Storge + Pick Face,1,1620000,1000,135,10199,,,
+F02.07.02,F02,7,2,Storge,1,1620000,1000,135,10200,,,
+F02.07.03,F02,7,3,Storge,1,1620000,1000,135,10201,,,
+F02.07.04,F02,7,4,Storge,1,1620000,1000,135,10202,,,
+F02.07.05,F02,7,5,Storge,1,1620000,1000,135,10203,,,
+F02.07.06,F02,7,6,Storge,1,1620000,1000,135,10204,,,
+F02.08.01,F02,8,1,Storge + Pick Face,1,1620000,1000,135,10151,,,
+F02.08.02,F02,8,2,Storge,1,1620000,1000,135,10152,,,
+F02.08.03,F02,8,3,Storge,1,1620000,1000,135,10153,,,
+F02.08.04,F02,8,4,Storge,1,1620000,1000,135,10155,,,
+F02.08.05,F02,8,5,Storge,1,1620000,1000,135,10157,,,
+F02.08.06,F02,8,6,Storge,1,1620000,1000,135,10159,,,
+F02.09.01,F02,9,1,Storge + Pick Face,1,1620000,1000,135,10205,,,
+F02.09.02,F02,9,2,Storge,1,1620000,1000,135,10206,,,
+F02.09.03,F02,9,3,Storge,1,1620000,1000,135,10207,,,
+F02.09.04,F02,9,4,Storge,1,1620000,1000,135,10208,,,
+F02.09.05,F02,9,5,Storge,1,1620000,1000,135,10209,,,
+F02.09.06,F02,9,6,Storge,1,1620000,1000,135,10210,,,
+F02.10.01,F02,10,1,Storge + Pick Face,1,1620000,1000,135,10142,,,
+F02.10.02,F02,10,2,Storge,1,1620000,1000,135,10143,,,
+F02.10.03,F02,10,3,Storge,1,1620000,1000,135,10144,,,
+F02.10.04,F02,10,4,Storge,1,1620000,1000,135,10146,,,
+F02.10.05,F02,10,5,Storge,1,1620000,1000,135,10148,,,
+F02.10.06,F02,10,6,Storge,1,1620000,1000,135,10150,,,
+F02.11.01,F02,11,1,Storge + Pick Face,1,1620000,1000,135,10211,,,
+F02.11.02,F02,11,2,Storge,1,1620000,1000,135,10212,,,
+F02.11.03,F02,11,3,Storge,1,1620000,1000,135,10213,,,
+F02.11.04,F02,11,4,Storge,1,1620000,1000,135,10214,,,
+F02.11.05,F02,11,5,Storge,1,1620000,1000,135,10215,,,
+F02.11.06,F02,11,6,Storge,1,1620000,1000,135,10216,,,
+F02.12.01,F02,12,1,Storge + Pick Face,1,1620000,1000,135,10131,,,
+F02.12.02,F02,12,2,Storge,1,1620000,1000,135,10133,,,
+F02.12.03,F02,12,3,Storge,1,1620000,1000,135,10135,,,
+F02.12.04,F02,12,4,Storge,1,1620000,1000,135,10137,,,
+F02.12.05,F02,12,5,Storge,1,1620000,1000,135,10139,,,
+F02.12.06,F02,12,6,Storge,1,1620000,1000,135,10141,,,
+F02.13.01,F02,13,1,Storge + Pick Face,1,1620000,1000,135,10217,,,
+F02.13.02,F02,13,2,Storge,1,1620000,1000,135,10218,,,
+F02.13.03,F02,13,3,Storge,1,1620000,1000,135,10219,,,
+F02.13.04,F02,13,4,Storge,1,1620000,1000,135,10220,,,
+F02.13.05,F02,13,5,Storge,1,1620000,1000,135,10221,,,
+F02.13.06,F02,13,6,Storge,1,1620000,1000,135,10222,,,
+F02.14.01,F02,14,1,Storge + Pick Face,1,1620000,1000,135,10119,,,
+F02.14.02,F02,14,2,Storge,1,1620000,1000,135,10121,,,
+F02.14.03,F02,14,3,Storge,1,1620000,1000,135,10123,,,
+F02.14.04,F02,14,4,Storge,1,1620000,1000,135,10125,,,
+F02.14.05,F02,14,5,Storge,1,1620000,1000,135,10127,,,
+F02.14.06,F02,14,6,Storge,1,1620000,1000,135,10129,,,
+F02.15.01,F02,15,1,Storge + Pick Face,1,1620000,1000,135,10223,,,
+F02.15.02,F02,15,2,Storge,1,1620000,1000,135,10224,,,
+F02.15.03,F02,15,3,Storge,1,1620000,1000,135,10225,,,
+F02.15.04,F02,15,4,Storge,1,1620000,1000,135,10226,,,
+F02.15.05,F02,15,5,Storge,1,1620000,1000,135,10227,,,
+F02.15.06,F02,15,6,Storge,1,1620000,1000,135,10228,,,
+F02.16.01,F02,16,1,Storge + Pick Face,1,1620000,1000,135,10107,,,
+F02.16.02,F02,16,2,Storge,1,1620000,1000,135,10109,,,
+F02.16.03,F02,16,3,Storge,1,1620000,1000,135,10111,,,
+F02.16.04,F02,16,4,Storge,1,1620000,1000,135,10113,,,
+F02.16.05,F02,16,5,Storge,1,1620000,1000,135,10115,,,
+F02.16.06,F02,16,6,Storge,1,1620000,1000,135,10117,,,
+F02.17.01,F02,17,1,Storge + Pick Face,1,1620000,1000,135,10229,,,
+F02.17.02,F02,17,2,Storge,1,1620000,1000,135,10230,,,
+F02.17.03,F02,17,3,Storge,1,1620000,1000,135,10231,,,
+F02.17.04,F02,17,4,Storge,1,1620000,1000,135,10232,,,
+F02.17.05,F02,17,5,Storge,1,1620000,1000,135,10233,,,
+F02.17.06,F02,17,6,Storge,1,1620000,1000,135,10234,,,
+F02.18.01,F02,18,1,Storge + Pick Face,1,1620000,1000,135,10095,,,
+F02.18.02,F02,18,2,Storge,1,1620000,1000,135,10097,,,
+F02.18.03,F02,18,3,Storge,1,1620000,1000,135,10099,,,
+F02.18.04,F02,18,4,Storge,1,1620000,1000,135,10101,,,
+F02.18.05,F02,18,5,Storge,1,1620000,1000,135,10103,,,
+F02.18.06,F02,18,6,Storge,1,1620000,1000,135,10105,,,
+F02.19.01,F02,19,1,Storge + Pick Face,1,1620000,1000,135,10235,,,
+F02.19.02,F02,19,2,Storge,1,1620000,1000,135,10236,,,
+F02.19.03,F02,19,3,Storge,1,1620000,1000,135,10237,,,
+F02.19.04,F02,19,4,Storge,1,1620000,1000,135,10238,,,
+F02.19.05,F02,19,5,Storge,1,1620000,1000,135,10239,,,
+F02.19.06,F02,19,6,Storge,1,1620000,1000,135,10240,,,
+F02.20.04,F02,20,4,Storge,1,1620000,1000,135,10089,,,
+F02.20.05,F02,20,5,Storge,1,1620000,1000,135,10091,,,
+F02.20.06,F02,20,6,Storge,1,1620000,1000,135,10093,,,
+F02.21.01,F02,21,1,Storge + Pick Face,1,1620000,1000,135,10241,,,
+F02.21.02,F02,21,2,Storge,1,1620000,1000,135,10242,,,
+F02.21.03,F02,21,3,Storge,1,1620000,1000,135,10243,,,
+F02.21.04,F02,21,4,Storge,1,1620000,1000,135,10244,,,
+F02.21.05,F02,21,5,Storge,1,1620000,1000,135,10245,,,
+F02.21.06,F02,21,6,Storge,1,1620000,1000,135,10246,,,
+F02.22.04,F02,22,4,Storge,1,1620000,1000,135,10080,,,
+F02.22.05,F02,22,5,Storge,1,1620000,1000,135,10082,,,
+F02.22.06,F02,22,6,Storge,1,1620000,1000,135,10084,,,
+F02.23.01,F02,23,1,Storge + Pick Face,1,1620000,1000,135,10247,,,
+F02.23.02,F02,23,2,Storge,1,1620000,1000,135,10248,,,
+F02.23.03,F02,23,3,Storge,1,1620000,1000,135,10249,,,
+F02.23.04,F02,23,4,Storge,1,1620000,1000,135,10250,,,
+F02.23.05,F02,23,5,Storge,1,1620000,1000,135,10251,,,
+F02.23.06,F02,23,6,Storge,1,1620000,1000,135,10252,,,
+F02.24.04,F02,24,4,Storge,1,1620000,1000,135,10071,,,
+F02.24.05,F02,24,5,Storge,1,1620000,1000,135,10073,,,
+F02.24.06,F02,24,6,Storge,1,1620000,1000,135,10075,,,`;
+      const DEFAULT_INVENTORY_CSV = `Location,Barcode,Sản Phẩm,Expire Date,UOM,Số lượng
+F01.01.01,4953823080543,LOTTE - KEM YUKIMI DAIFUKU MINI 270ML,31/08/2028,HỘ,630
+F01.01.02,8935319710130,CP - GÀ CHIÊN POPCORN 300G,19/04/2028,GÓ,960
+F01.01.03,8935319710499,CP - GÀ KARAAGE CHIÊN GIÒN 300G,07/02/2028,GÓ,204
+F01.01.04,8936200101563,TRẦN GIA - KHOAI TÂY ĐÔNG LẠNH 500G,29/12/2027,GÓ,450
+F01.01.05,8938523699055,MANNA - PIZZA PHÔ MAI 120G,07/12/2027,HỘ,600
+F01.02.03,8936077110262,BAMBOO - BÁNH BAO KIM SA 240G,02/05/2028,GÓ,80
+F01.02.04,8936200101563,TRẦN GIA - KHOAI TÂY ĐÔNG LẠNH 500G,29/12/2027,GÓ,450
+F01.02.05,8935360204329,SAVORA - LÕI VAI BÒ ÚC CẮT LÁT 200G ĐÔNG LẠNH,07/12/2027,KH,450
+F01.02.05,8935360202882,SAVORA - BA CHỈ BÒ ÚC CẮT CUỘN 200G ĐÔNG LẠNH,04/12/2027,KH,320
+F01.03.02,8935319710499,CP - GÀ KARAAGE CHIÊN GIÒN 300G,07/02/2028,GÓ,760
+F01.03.03,8934717264474,CJ CẦU TRE - CHẢ GIÒ DA XỐP NHÂN TÔM & THỊT 400G,18/11/2027,GÓ,480
+F01.03.04,8935319710130,CP - GÀ CHIÊN POPCORN 300G,19/04/2028,GÓ,290
+F01.03.05,8934717402432,BIBIGO - BÁNH XẾP KIỂU HÀN QUỐC 365 HẢI SẢN THẬP CẨM 250G (COMBO 1+1),24/09/2027,GÓ,86
+F01.03.06,8936077114925,KINGxBON - BÁNH CUỐN HẢI SẢN VÀ RAU CỦ 275G,28/03/2028,GÓ,72
+F01.03.06,8936077113829,BAMBOO - BÁNH BAO GẠO LỨT NHÂN THỊT BÒ PHÔ MAI 40G*6,02/05/2028,GÓ,126
+F01.04.03,8936136430904,COCHI - TÔM THẺ NÕN HẤP CÒN ĐUÔI 31-40 200G,01/10/2028,GÓ,400
+F01.04.04,8936200101563,TRẦN GIA - KHOAI TÂY ĐÔNG LẠNH 500G,29/12/2027,GÓ,202
+F01.04.05,8936239090036,365 FRESH FOODS - BA CHỈ BÒ MỸ TÚI ZIP 200G,01/06/2028,TÚ,22
+F01.04.06,8936239090036,365 FRESH FOODS - BA CHỈ BÒ MỸ TÚI ZIP 200G,01/06/2028,TÚ,600
+F01.05.02,8935039573602,AJINOMOTO - THỊT HEO CHIÊN XÙ KIỂU NHẬT 240G,22/04/2028,GÓ,102
+F01.05.02,8934717275081,CJ CẦU TRE - HÁ CẢO NHÂN TÔM CẢI BÓ XÔI 300G,05/11/2027,GÓ,1
+F01.05.02,5410376831972,LUTOSA - KHOAI TÂY ĐÔNG LẠNH SỢI LỚN 450G,27/02/2028,GÓ,122
+F01.05.02,8935297107298,CJ OHYA - BÁNH SỪNG BÒ CROISSANT (10x25G),12/10/2027,HỘ,96
+F01.05.03,8934717262012,CJ CẦU TRE - CHẢ GIÒ BÁNH TRÁNG CHAY 500G,12/10/2027,GÓ,87
+F01.05.03,8934717264474,CJ CẦU TRE - CHẢ GIÒ DA XỐP NHÂN TÔM & THỊT 400G,18/11/2027,GÓ,255
+F01.05.04,8936013238791,SG FOOD - MỲ Ý XỐT BÒ BẰM 250G,13/11/2027,HỘ,1008
+F01.05.05,8934717402432,BIBIGO - BÁNH XẾP KIỂU HÀN QUỐC 365 HẢI SẢN THẬP CẨM 250G (COMBO 1+1),24/09/2027,GÓ,360
+F01.05.06,8935101607211,O'FOOD - SỦI CẢO NHÂN THỊT HEO RAU CỦ 450G,23/10/2027,GÓ,340
+F01.06.03,8936083243350,CP - CÁ VIÊN CAO CẤP 500G,08/06/2028,GÓ,484
+F01.06.04,8936013238333,SG FOOD - CƠM CHIÊN HẢI SẢN NGŨ SẮC 200G,09/11/2027,GÓ,600
+F01.06.05,8935360200994,SAVORA - BA CHỈ BÒ ÚC CẮT LÁT 200G ĐÔNG LẠNH,04/12/2027,KH,520
+F01.06.06,8935360204329,SAVORA - LÕI VAI BÒ ÚC CẮT LÁT 200G ĐÔNG LẠNH,07/12/2027,KH,450
+F01.07.02,8936200100092,TRẦN GIA - RAU QUẢ HỖN HỢP 500G,24/11/2027,GÓ,926
+F01.07.03,8936077110187,BAMBOO - HOÀNH THÁNH TÔM THỊT 220G,14/05/2028,GÓ,980
+F01.07.04,8936013238340,SG FOOD - CƠM CHIÊN CÁ MẶN GÀ XÉ 200G,30/10/2027,GÓ,1040
+F01.07.05,8936013238791,SG FOOD - MỲ Ý XỐT BÒ BẰM 250G,11/11/2027,HỘ,198
+F01.07.06,8934717261282,CJ CẦU TRE - CHẢ GIÒ REAL THỊT 400G,15/10/2027,GÓ,398
+F01.08.02,8936136430904,COCHI - TÔM THẺ NÕN HẤP CÒN ĐUÔI 31-40 200G,01/10/2028,GÓ,191
+F01.08.02,8936219600002,HOA DOANH - CÁ VIÊN 200G,26/11/2027,GÓ,10
+F01.08.03,8938527710565,SEAPRODEX - TÔM SÚ THỊT SINH THÁI 71/90 200G,21/11/2028,GÓ,117
+F01.08.03,8938535604238,TPN - CÁ HỒI PHI LÊ CẮT KHÚC ĐÔNG LẠNH 200G,19/09/2028,KH,64
+F01.08.04,8935360200598,SAVORA - THĂN NGOẠI BÒ HOKUBEE ÚC ĐL - 200G,21/11/2027,KH,1533
+F01.08.06,8935360200598,SAVORA - THĂN NGOẠI BÒ HOKUBEE ÚC ĐL - 200G,03/12/2027,KH,800
+F01.09.02,8801114175033,PULMUONE - PHÔ MAI QUE 406G,22/09/2027,GÓ,144
+F01.09.02,8935039573602,AJINOMOTO - THỊT HEO CHIÊN XÙ KIỂU NHẬT 240G,22/04/2028,GÓ,450
+F01.09.03,8936077114192,BAMBOO - HÁ CẢO MỰC HOÀNG GIA 275G,14/05/2028,GÓ,392
+F01.09.04,8934717401299,BIBIGO - BÁNH XẾP MANDU NHÂN THỊT 350G,16/09/2027,GÓ,184
+F01.09.04,8934717275081,CJ CẦU TRE - HÁ CẢO NHÂN TÔM CẢI BÓ XÔI 300G,28/11/2027,GÓ,392
+F01.09.05,8936200101563,TRẦN GIA - KHOAI TÂY ĐÔNG LẠNH 500G,29/12/2027,GÓ,450
+F01.09.06,8936013231662,SG FOOD - MỲ Ý XỐT KEM THỊT XÔNG KHÓI 250G,10/11/2027,GÓ,500
+F01.10.02,8935360202882,SAVORA - BA CHỈ BÒ ÚC CẮT CUỘN 200G ĐÔNG LẠNH,25/11/2027,KH,78
+F01.10.02,8936219600040,HOA DOANH - BÒ VIÊN 200G,02/12/2027,GÓ,315
+F01.10.02,8936202460316,SP - CÁ THU 1 NẮNG 500G,07/12/2027,GÓ,30
+F01.10.03,8936239090036,365 FRESH FOODS - BA CHỈ BÒ MỸ TÚI ZIP 200G,01/06/2028,TÚ,180
+F01.10.03,8938559140026,MELTIQUE BEEF - THĂN NGOẠI BÒ ÚC HOKUBEE 200G,19/02/2028,HỘ,2
+F01.10.04,8936190860716,FRESHFOCO-BA CHỈ BÒ ÚC NGŨ CỐC 200G ĐÔNG LẠNH,01/12/2027,VỈ,309
+F01.10.05,8935275600568,OG BLUE - CÁ SABA BIỂN NAUY PHI LÊ 250G,03/06/2028,GÓ,364
+F01.10.05,8935275600797,OG PARTY - MỰC VÒNG XÙ 200G,21/05/2028,GÓ,288
+F01.10.06,8936093240011,AKIRA - QUE SURIMI HƯƠNG CUA AKIRA 250G,24/10/2028,GÓ,1106
+F01.11.02,8936077114918,KINGxBON - HÁ CẢO HẢI SẢN 250G,25/03/2028,GÓ,121
+F01.11.02,8938523699055,MANNA - PIZZA PHÔ MAI 120G,01/12/2027,HỘ,198
+F01.11.02,8936077110132,BAMBOO - HÁ CẢO TÔM 270G,14/05/2028,GÓ,44
+F01.11.02,8936077110187,BAMBOO - HOÀNH THÁNH TÔM THỊT 220G,14/05/2028,GÓ,14
+F01.11.02,8935319710499,CP - GÀ KARAAGE CHIÊN GIÒN 300G,24/03/2028,GÓ,46
+F01.11.02,8936077114925,KINGxBON - BÁNH CUỐN HẢI SẢN VÀ RAU CỦ 275G,28/03/2028,GÓ,18
+F01.11.03,8936013238791,SG FOOD - MỲ Ý XỐT BÒ BẰM 250G,13/11/2027,HỘ,837
+F01.11.04,8936076279670,SUNDO - BÁNH MÌ QUE GÀ XÉ PHÔ MAI 189G,30/05/2027,GÓ,510
+F01.11.05,8801114175033,PULMUONE - PHÔ MAI QUE 406G,22/09/2027,GÓ,360
+F01.11.06,8938536904283,PULMUONE - BÁNH HOTTEOK NHÂN PHÔ MAI XÚC XÍCH 360G,02/11/2027,GÓ,340
+F01.12.02,8936224900937,NISSI - BÀO NGƯ 20-25 CON/KG 300G,14/08/2028,GÓ,42
+F01.12.02,6938104600151,NISSI - SÒ ĐIỆP ÉP ĐÔNG LẠNH 250G,26/07/2028,HỘ,49
+F01.12.03,8935275600568,OG BLUE - CÁ SABA BIỂN NAUY PHI LÊ 250G,28/05/2028,GÓ,387
+F01.12.04,8938535604597,TPN - CÁ TRỨNG CANADA 400G,18/06/2028,VỈ,550
+F01.12.05,8938535604047,TPN - LƯỜN CÁ HỒI ĐL 500G,11/12/2027,KH,129
+F01.12.06,8936239090050,365 FRESH FOODS - BA CHỈ BÒ MỸ TÚI ZIP 500G,01/06/2028,TÚ,52
+F01.13.02,8936077110071,BAMBOO - XÍU MẠI TÔM 300G,14/05/2028,GÓ,44
+F01.13.02,8935101608461,O'FOOD - CHẢ GIÒ DA XỐP HẢI SẢN 300G,23/11/2027,GÓ,280
+F01.13.02,8936210415551,LC FOODS - BENTO HÁ CẢO TÔM TRỨNG CÁ 270G,17/11/2027,GÓ,52
+F01.13.03,8935275600797,OG PARTY - MỰC VÒNG XÙ 200G,21/05/2028,GÓ,720
+F01.13.04,8936200100092,TRẦN GIA - RAU QUẢ HỖN HỢP 500G,24/11/2027,GÓ,226
+F01.13.05,8936077113263,KINGxBON - PIZZA THẬP CẨM 210G,22/04/2028,CÁ,201
+F01.13.06,8934717264474,CJ CẦU TRE - CHẢ GIÒ DA XỐP NHÂN TÔM & THỊT 400G,18/11/2027,GÓ,634
+F01.14.02,8938527710565,SEAPRODEX - TÔM SÚ THỊT SINH THÁI 71/90 200G,03/11/2028,GÓ,48
+F01.14.02,8935360204121,SAVORA - GẦU BÒ ÚC CẮT CUỘN 200G ĐÔNG LẠNH,26/10/2027,KH,108
+F01.14.02,8936187610461,CẦN GIỜ - CÁ ĐỔNG MỘT NẮNG 500G,20/11/2027,GÓ,22
+F01.14.02,8935360204114,SAVORA - BẮP BÒ ÚC CẮT LÁT 200G ĐÔNG LẠNH,04/11/2027,KH,104
+F01.14.02,8936187610423,CẦN GIỜ - CÁ DỨA MỘT NẮNG GÓI 600G,01/12/2027,GÓ,5
+F01.14.03,8936239090036,365 FRESH FOODS - BA CHỈ BÒ MỸ TÚI ZIP 200G,01/06/2028,TÚ,600
+F01.14.04,8936239090036,365 FRESH FOODS - BA CHỈ BÒ MỸ TÚI ZIP 200G,01/06/2028,TÚ,600
+F01.14.04,8938562732072,AN GIA - LÕI VAI BÒ MỸ STEAK 300G (TOP BLADE),25/11/2027,KH,636
+F01.14.05,8938535604597,TPN - CÁ TRỨNG CANADA 400G,18/06/2028,VỈ,324
+F01.14.06,8936239090050,365 FRESH FOODS - BA CHỈ BÒ MỸ TÚI ZIP 500G,01/06/2028,TÚ,432
+F01.15.02,8801114175033,PULMUONE - PHÔ MAI QUE 406G,22/09/2027,GÓ,139
+F01.15.02,8935101607211,O'FOOD - SỦI CẢO NHÂN THỊT HEO RAU CỦ 450G,29/09/2027,GÓ,50
+F01.15.02,8938536904283,PULMUONE - BÁNH HOTTEOK NHÂN PHÔ MAI XÚC XÍCH 360G,29/09/2027,GÓ,42
+F01.15.03,8935275600100,OG PARTY - CHẢ MỰC 240G,23/05/2028,GÓ,576
+F01.15.04,8938562732072,AN GIA - LÕI VAI BÒ MỸ STEAK 300G (TOP BLADE),25/11/2027,KH,386
+F01.15.05,8934717262005,CJ CẦU TRE - CHẢ GIÒ BÁNH TRÁNG ĐẶC BIỆT HẢI SẢN 500G,20/10/2027,GÓ,680
+F01.15.06,9555894504567,EB - ĐẬU HŨ CÁ PHÔ MAI 500G,01/11/2028,GÓ,594
+F01.16.02,8938535604238,TPN - CÁ HỒI PHI LÊ CẮT KHÚC ĐÔNG LẠNH 200G,19/10/2028,KH,84
+F01.16.02,8938521793328,YFC - CÁ NGẦN 250G,04/08/2027,HỘ,6
+F01.16.02,8936202460316,SP - CÁ THU 1 NẮNG 500G,16/11/2027,GÓ,20
+F01.16.02,8938520657447,RÂU BẠCH TUỘC CHẦN ĐÔNG LẠNH 200G,02/11/2028,VỈ,71
+F01.16.02,8938535604238,TPN - CÁ HỒI PHI LÊ CẮT KHÚC ĐÔNG LẠNH 200G,19/09/2028,KH,123
+F01.16.03,8936239090050,365 FRESH FOODS - BA CHỈ BÒ MỸ TÚI ZIP 500G,01/06/2028,TÚ,174
+F01.16.04,8936190860716,FRESHFOCO-BA CHỈ BÒ ÚC NGŨ CỐC 200G ĐÔNG LẠNH,09/12/2027,VỈ,1257
+F01.16.05,8936190861010,FRESHFOCO - BA CHỈ HEO TÚI ZIP 300G ĐÔNG LẠNH,08/12/2027,TÚ,400
+F01.16.06,8936210415551,LC FOODS - BENTO HÁ CẢO TÔM TRỨNG CÁ 270G,27/11/2027,GÓ,360
+F01.17.02,8936077114918,KINGxBON - HÁ CẢO HẢI SẢN 250G,25/03/2028,GÓ,306
+F01.17.03,8936077110132,BAMBOO - HÁ CẢO TÔM 270G,14/05/2028,GÓ,1200
+F01.17.04,8936077110132,BAMBOO - HÁ CẢO TÔM 270G,14/05/2028,GÓ,1200
+F01.17.05,8936077113829,BAMBOO - BÁNH BAO GẠO LỨT NHÂN THỊT BÒ PHÔ MAI 40G*6,02/05/2028,GÓ,522
+F01.17.06,8934717401336,BIBIGO - BÁNH XẾP MANDU NHÂN HẢI SẢN 350G,01/12/2027,GÓ,384
+F01.18.02,8938535604597,TPN - CÁ TRỨNG CANADA 400G,18/06/2028,VỈ,520
+F01.18.03,8936239090050,365 FRESH FOODS - BA CHỈ BÒ MỸ TÚI ZIP 500G,01/06/2028,TÚ,330
+F01.18.04,8936190861010,FRESHFOCO - BA CHỈ HEO TÚI ZIP 300G ĐÔNG LẠNH,08/12/2027,TÚ,15
+F01.18.05,8936190861010,FRESHFOCO - BA CHỈ HEO TÚI ZIP 300G ĐÔNG LẠNH,08/12/2027,TÚ,400
+F01.18.06,8936207131723,TTC - BA CHỈ BÒ CANADA CẮT CUỘN 300G,29/06/2028,KH,899
+F02.01.02,8934673600644,VINAMILK - KEM GELATO MATCHA 90ML,05/11/2028,HỘ,838
+F02.01.03,074570052028,HAAGEN DAZS - KEM VỊ BÁNH QUY VÀ KEM 100ML,06/10/2027,HỘ,454
+F02.01.03,8934673600699,VINAMILK - KEM GELATO DỪA 90ML,10/10/2028,HỘ,506
+F02.01.04,3415581533187,HAAGEN DAZS - KEM SÔ CÔ LA BỈ 100ML,11/10/2027,HỘ,2860
+F02.01.05,8934673600347,VINAMILK - KEM DỪA 400ML,17/11/2028,HỘ,181
+F02.01.05,8934673600378,VINAMILK - KEM KHOAI MÔN 400ML,03/11/2028,HỘ,41
+F02.01.05,8934673290883,VINAMILK - BÁNH CÔN KEM HÀNG KM,06/05/2027,HỘ,216
+F02.01.06,3415584126188,HAAGEN DAZS - KEM TRÀ XANH 100ML,13/10/2027,HỘ,1623
+F02.02.02,8935101607211,O'FOOD - SỦI CẢO NHÂN THỊT HEO RAU CỦ 450G,23/10/2027,GÓ,113
+F02.02.02,8936077114925,KINGxBON - BÁNH CUỐN HẢI SẢN VÀ RAU CỦ 275G,19/03/2028,GÓ,5
+F02.02.03,9555894515624,EB - CHẢ TÔM TRỨNG CÁ ROE 250G,05/10/2028,GÓ,105
+F02.02.03,9555894501924,EB - COMBO LẨU VIÊN HẢI SẢN 5IN1 500G,01/10/2028,GÓ,178
+F02.02.04,8936013238333,SG FOOD - CƠM CHIÊN HẢI SẢN NGŨ SẮC 200G,03/11/2027,GÓ,414
+F02.02.05,8936077110132,BAMBOO - HÁ CẢO TÔM 270G,14/05/2028,GÓ,936
+F02.02.06,8936207131723,TTC - BA CHỈ BÒ CANADA CẮT CUỘN 300G,29/06/2028,KH,231
+F02.03.02,8934673290982,VINAMILK - KEM GELATO SOCOLA BÁNH QUY 400ML,01/11/2028,HỘ,64
+F02.03.02,8934673600378,VINAMILK - KEM KHOAI MÔN 400ML,10/12/2027,HỘ,4
+F02.03.02,8934673290975,VINAMILK - KEM GELATO PHÔ MAI CHANH DÂY 400ML,24/10/2028,HỘ,11
+F02.03.02,8934673600378,VINAMILK - KEM KHOAI MÔN 400ML,12/11/2028,HỘ,44
+F02.03.04,8934673600620,VINAMILK - KEM GELATO TIRAMISU 90ML,14/11/2028,HỘ,929
+F02.03.05,074570022021,HAAGEN DAZS - KEM DÂU TÂY 100ML,12/10/2027,HỘ,2193
+F02.03.06,8934673600347,VINAMILK - KEM DỪA 400ML,17/11/2028,HỘ,414
+F02.04.02,8936013231662,SG FOOD - MỲ Ý XỐT KEM THỊT XÔNG KHÓI 250G,22/10/2027,GÓ,474
+F02.04.05,8936077110071,BAMBOO - XÍU MẠI TÔM 300G,01/06/2028,GÓ,864
+F02.04.06,8936077113232,KINGxBON - PIZZA HẢI SẢN 220G,14/05/2028,CÁ,277
+F02.05.02,3415581533187,HAAGEN DAZS - KEM SÔ CÔ LA BỈ 100ML,11/10/2027,HỘ,378
+F02.05.02,45116568,LOTTE - KEM YUKIMI DAIFUKU 94ML,24/06/2028,HỘ,166
+F02.05.02,3415581113181,HAAGEN DAZS - KEM SÔ CÔ LA BỈ 473ML,22/09/2027,HỘ,94
+F02.05.03,3415581139181,HAAGEN DAZS - KEM HẠT MACADAMIA 100ML,03/10/2027,HỘ,1804
+F02.05.04,4953823415581,LOTTE - KEM YUKIMI DAIFUKU TRÀ XANH 270ML,08/04/2028,HỘ,116
+F02.05.04,4902720115063,MORINAGA - KEM MOW VỊ VANI 140ML,15/07/2028,HỘ,11
+F02.05.04,4953823388700,LOTTE - KEM GHANA RICH 330ML,01/06/2028,HỘ,126
+F02.05.04,45116568,LOTTE - KEM YUKIMI DAIFUKU 94ML,10/06/2028,HỘ,383
+F02.05.05,8934673290975,VINAMILK - KEM GELATO PHÔ MAI CHANH DÂY 400ML,24/10/2028,HỘ,114
+F02.05.05,3415581119183,HAAGEN DAZS - KEM VỊ HẠT MACADAMIA 473ML,21/10/2027,HỘ,212
+F02.05.06,8851932348218,WALL'S - KEM HỘP 2IN1 SOCOLA CHIP & SOCOLA 390G,11/06/2028,HỘ,398
+F02.06.02,9555715202061,CB - COMBO CÁ VIÊN LUCKY 5 TRONG 1 500G,07/08/2028,GÓ,128
+F02.06.02,8934717401350,BIBIGO - BÁNH XẾP MANDU NHÂN THỊT VÀ BẮP 350G,03/11/2027,GÓ,182
+F02.06.02,8935297107298,CJ OHYA - BÁNH SỪNG BÒ CROISSANT (10x25G),10/09/2027,HỘ,5
+F02.06.02,8936077113683,BON - CALZONE - PIZZA GẬP THỊT 180G (90G*2),02/05/2028,HỘ,105
+F02.06.03,8934717401350,BIBIGO - BÁNH XẾP MANDU NHÂN THỊT VÀ BẮP 350G,06/10/2027,GÓ,110
+F02.06.03,8934717275081,CJ CẦU TRE - HÁ CẢO NHÂN TÔM CẢI BÓ XÔI 300G,23/10/2027,GÓ,367
+F02.06.04,8936077110286,BAMBOO - HÁ CẢO BABY 300G,02/05/2028,GÓ,716
+F02.06.05,8936077110132,BAMBOO - HÁ CẢO TÔM 270G,14/05/2028,GÓ,1200
+F02.06.06,8935297103726,BIBIGO - BÁNH RÁN KIỂU HÀN QUỐC HOTTEOK MOZZARELLA 300G,28/11/2027,GÓ,148
+F02.07.02,5410376831972,LUTOSA - KHOAI TÂY ĐÔNG LẠNH SỢI LỚN 450G,27/02/2028,GÓ,340
+F02.07.03,8938532826121,O'SMILES - BÁNH MÌ NGUYÊN CÁM ĐL 210G (3x70G),02/06/2027,GÓ,500
+F02.07.04,4902720146814,MORINAGA - KEM MOW VỊ MATCHA 140ML,25/05/2028,HỘ,264
+F02.07.05,8938532826008,O'SMILES - BÁNH MÌ TƯƠI ĐL 350G (5x70G),02/06/2027,GÓ,300
+F02.07.06,5410376699008,LUTOSA - KHOAI TÂY ĐÔNG LẠNH CẮT MIẾNG 1 KG,09/06/2028,GÓ,400
+F02.08.02,8934717262005,CJ CẦU TRE - CHẢ GIÒ BÁNH TRÁNG ĐẶC BIỆT HẢI SẢN 500G,24/09/2027,GÓ,520
+F02.08.03,8936077110262,BAMBOO - BÁNH BAO KIM SA 240G,02/05/2028,GÓ,600
+F02.08.04,8938535604412,TPN - TÔM THẺ NÕN SIZE 51-60 150G,12/09/2028,GÓ,1375
+F02.08.05,8936077110279,BAMBOO - BÁNH CUỐN HẢI SẢN 250G,14/05/2028,GÓ,1280
+F02.08.06,8938539773534,HETORI - COMBO PIZZA MINI HẢI SẢN VÀ PHÔ MAI XỐT HOÀNG KIM 140G (2*70G),08/12/2027,HỘ,390
+F02.09.02,8938532826121,O'SMILES - BÁNH MÌ NGUYÊN CÁM ĐL 210G (3x70G),02/06/2027,GÓ,500
+F02.09.03,8938532826008,O'SMILES - BÁNH MÌ TƯƠI ĐL 350G (5x70G),06/06/2027,GÓ,400
+F02.09.04,8938532826008,O'SMILES - BÁNH MÌ TƯƠI ĐL 350G (5x70G),06/06/2027,GÓ,400
+F02.09.05,8938532826008,O'SMILES - BÁNH MÌ TƯƠI ĐL 350G (5x70G),06/06/2027,GÓ,100
+F02.09.06,8936076279755,SUNDO - BÁNH MÌ QUE PATE TRUYỀN THỐNG 189G,08/06/2027,GÓ,640
+F02.10.02,8936077114192,BAMBOO - HÁ CẢO MỰC HOÀNG GIA 275G,14/05/2028,GÓ,291
+F02.10.02,8801114164730,PULMUONE - BÁNH HOTTEOK NHÂN PHÔ MAI 300G,22/10/2027,GÓ,162
+F02.10.03,8938539773022,HETORI - PIZZA THỊT BÒ VÀ BẮP 150G,08/12/2027,HỘ,600
+F02.10.04,8936077113287,KINGxBON - PIZZA PHÔ MAI ĐẶC BIỆT 120G,15/04/2028,CÁ,34
+F02.10.04,8936077113690,BON - BÁNH MÌ BƠ TỎI PHÔ MAI 180G (45G*4),15/04/2028,HỘ,114
+F02.10.05,8938539773022,HETORI - PIZZA THỊT BÒ VÀ BẮP 150G,01/12/2027,HỘ,292
+F02.10.06,8938539773015,HETORI - PIZZA HẢI SẢN 150G,08/12/2027,HỘ,238
+F02.11.02,5410376699008,LUTOSA - KHOAI TÂY ĐÔNG LẠNH CẮT MIẾNG 1 KG,09/06/2028,GÓ,98
+F02.11.03,8938532826008,O'SMILES - BÁNH MÌ TƯƠI ĐL 350G (5x70G),06/06/2027,GÓ,400
+F02.11.04,8938532826183,O'SMILES - BÁNH MÌ LỢI KHUẨN ĐA HẠT PROBIOTIC 50Gx4,02/06/2027,GÓ,176
+F02.11.05,8906078780894,FARM BEST - KHOAI TÂY ĐÔNG LẠNH SỢI NHỎ 1KG,04/06/2028,TÚ,181
+F02.11.06,8936076279670,SUNDO - BÁNH MÌ QUE GÀ XÉ PHÔ MAI 189G,30/05/2027,GÓ,135
+F02.12.02,8936019920089,MAYUMI - THANH CUA SURIMI 250G,21/03/2028,GÓ,40
+F02.12.02,8936220300274,JIN YANG - CHẢ TÔM PHỈ THÚY 130G,14/11/2027,GÓ,570
+F02.12.03,9555894501924,EB - COMBO LẨU VIÊN HẢI SẢN 5IN1 500G,15/10/2028,GÓ,306
+F02.12.04,8938539773534,HETORI - COMBO PIZZA MINI HẢI SẢN VÀ PHÔ MAI XỐT HOÀNG KIM 140G (2*70G),08/12/2027,HỘ,864
+F02.12.05,8938535604047,TPN - LƯỜN CÁ HỒI ĐL 500G,11/12/2028,KH,260
+F02.12.06,9555894504567,EB - ĐẬU HŨ CÁ PHÔ MAI 500G,01/11/2028,GÓ,740
+F02.13.03,8938555386725,OPLANT - BÁNH MÌ GẠO NGUYÊN CÁM ĐL (10x30G),08/12/2027,GÓ,192
+F02.13.04,8938555386725,OPLANT - BÁNH MÌ GẠO NGUYÊN CÁM ĐL (10x30G),08/12/2027,GÓ,240
+F02.13.06,8938555386725,OPLANT - BÁNH MÌ GẠO NGUYÊN CÁM ĐL (10x30G),08/12/2027,GÓ,240
+F02.14.02,8935275600100,OG PARTY - CHẢ MỰC 240G,19/05/2028,GÓ,24
+F02.14.02,8934717266713,CJ CẦU TRE - CHẢ GIÒ DA GẠO HẢI SẢN 400G,08/11/2027,GÓ,2
+F02.14.02,8935297107298,CJ OHYA - BÁNH SỪNG BÒ CROISSANT (10x25G),12/10/2027,HỘ,120
+F02.14.02,8934717401299,BIBIGO - BÁNH XẾP MANDU NHÂN THỊT 350G,01/10/2027,GÓ,43
+F02.14.03,8936077110132,BAMBOO - HÁ CẢO TÔM 270G,14/05/2028,GÓ,1200
+F02.14.04,8936077110132,BAMBOO - HÁ CẢO TÔM 270G,14/05/2028,GÓ,436
+F02.14.05,8936076279755,SUNDO - BÁNH MÌ QUE PATE TRUYỀN THỐNG 189G,08/06/2027,GÓ,240
+F02.15.02,8936220300229,JIN YANG - TÔM TẨM BỘT TEMPURA 180G,30/03/2028,GÓ,80
+F02.15.02,8936200100092,TRẦN GIA - RAU QUẢ HỖN HỢP 500G,17/11/2028,GÓ,32
+F02.15.02,8936220300274,JIN YANG - CHẢ TÔM PHỈ THÚY 130G,08/10/2027,GÓ,12
+F02.15.02,8938532826008,O'SMILES - BÁNH MÌ TƯƠI ĐL 350G (5x70G),02/06/2027,GÓ,203
+F02.15.02,8888003652400,SPRING HOME - BÁNH PARATHA VỊ TRUYỀN THỐNG 325G (5x65G),28/10/2028,GÓ,8
+F02.15.03,8938555386725,OPLANT - BÁNH MÌ GẠO NGUYÊN CÁM ĐL (10x30G),08/12/2027,GÓ,90
+F02.15.05,8938555386725,OPLANT - BÁNH MÌ GẠO NGUYÊN CÁM ĐL (10x30G),08/12/2027,GÓ,240
+F02.15.06,8938555386725,OPLANT - BÁNH MÌ GẠO NGUYÊN CÁM ĐL (10x30G),08/12/2027,GÓ,240
+F02.16.02,8936220300229,JIN YANG - TÔM TẨM BỘT TEMPURA 180G,30/03/2028,GÓ,80
+F02.16.02,8938558491310,HƯƠNG VỊ VIỆT - HỦ TIẾU XÀO HẢI SẢN 300G,30/11/2027,HỘ,147
+F02.16.02,8936220300229,JIN YANG - TÔM TẨM BỘT TEMPURA 180G,20/02/2028,GÓ,66
+F02.16.03,8938535604412,TPN - TÔM THẺ NÕN SIZE 51-60 150G,12/09/2028,GÓ,471
+F02.16.04,8936077110187,BAMBOO - HOÀNH THÁNH TÔM THỊT 220G,14/05/2028,GÓ,980
+F02.16.05,8936013238340,SG FOOD - CƠM CHIÊN CÁ MẶN GÀ XÉ 200G,23/10/2027,GÓ,428
+F02.16.06,8936077110279,BAMBOO - BÁNH CUỐN HẢI SẢN 250G,14/05/2028,GÓ,876
+F02.17.02,8938555386725,OPLANT - BÁNH MÌ GẠO NGUYÊN CÁM ĐL (10x30G),08/12/2027,GÓ,240
+F02.17.03,8938532826008,O'SMILES - BÁNH MÌ TƯƠI ĐL 350G (5x70G),02/06/2027,GÓ,16
+F02.17.04,8938555386015,OPLANT - BÁNH MÌ TƯƠI VIỆT NAM ĐL (10X30G),01/12/2027,GÓ,73
+F02.17.05,8938555386725,OPLANT - BÁNH MÌ GẠO NGUYÊN CÁM ĐL (10x30G),08/12/2027,GÓ,240
+F02.17.06,8906078780894,FARM BEST - KHOAI TÂY ĐÔNG LẠNH SỢI NHỎ 1KG,04/06/2028,TÚ,400
+F02.18.02,8936077114925,KINGxBON - BÁNH CUỐN HẢI SẢN VÀ RAU CỦ 275G,28/03/2028,GÓ,342
+F02.18.03,9555894503485,EB - ĐẬU HŨ CÁ PHÔ MAI HÌNH BÔNG HOA 380G,01/11/2028,GÓ,354
+F02.18.03,9555894515624,EB - CHẢ TÔM TRỨNG CÁ ROE 250G,05/10/2028,GÓ,192
+F02.18.04,8934717264474,CJ CẦU TRE - CHẢ GIÒ DA XỐP NHÂN TÔM & THỊT 400G,18/11/2027,GÓ,640
+F02.18.06,8936077114192,BAMBOO - HÁ CẢO MỰC HOÀNG GIA 275G,14/05/2028,GÓ,1120
+FRSG01,8938508228850,4P's - PIZZA GÀ TERIYAKI 150G,12/08/2027,HỘ,532
+FRSG01,8936187610461,CẦN GIỜ - CÁ ĐỔNG MỘT NẮNG 500G,20/11/2027,GÓ,60
+FRSG01,8935282905878,ANDROS - VIỆT QUẤT ĐÔNG LẠNH 300G,15/10/2029,TÚ,920
+FRSG01,8934717472008,CJ CẦU TRE - LẨU THẢ LONG CUNG 300G,05/12/2027,GÓ,1098
+FRSG01,8938521793090,YFC - MỰC GHIM MINO 9/12 300G,18/11/2028,GÓ,425
+FRSG01,8934717266713,CJ CẦU TRE - CHẢ GIÒ DA GẠO HẢI SẢN 400G,08/11/2027,GÓ,732
+FRSG01,8938508228836,4P's - PIZZA 4 LOẠI PHÔ MAI 138G,17/03/2027,HỘ,1680
+FRSG01,8934717402302,BIBIGO - BÁNH XẾP KIỂU HÀN QUỐC 365 THỊT VÀ RAU CỦ 350G,11/11/2027,GÓ,816
+FRSG01,8938559140026,MELTIQUE BEEF - THĂN NGOẠI BÒ ÚC HOKUBEE 200G,19/02/2028,HỘ,500
+FRSG01,8938539773015,HETORI - PIZZA HẢI SẢN 150G,08/12/2027,HỘ,750
+FRSG01,8938520657447,RÂU BẠCH TUỘC CHẦN ĐÔNG LẠNH 200G,02/11/2028,VỈ,270
+FRSG01,8934717401336,BIBIGO - BÁNH XẾP MANDU NHÂN HẢI SẢN 350G,01/12/2027,GÓ,1116
+FRSG01,8936187610423,CẦN GIỜ - CÁ DỨA MỘT NẮNG GÓI 600G,01/12/2027,GÓ,180
+FRSG01,8938521793335,YFC - THỊT BỀ BỀ 250G,15/10/2027,GÓ,330
+FRSG01,8935101608461,O'FOOD - CHẢ GIÒ DA XỐP HẢI SẢN 300G,02/12/2027,GÓ,760
+FRSG01,8888003652400,SPRING HOME - BÁNH PARATHA VỊ TRUYỀN THỐNG 325G (5x65G),24/11/2028,GÓ,600
+FRSG01,8934717266003,CJ CẦU TRE - CHẢ GIÒ BÁNH RẾ HẢI SẢN 500G,09/11/2027,GÓ,540
+F02.22.06,5043010004,BTP_VỤN BÒ ĐÔNG,"11 thg 12, 2026",Thùng,8
+F02.21.02,6035010562,CÁ HỒI NAUY TƯƠI PHI LÊ,"18 thg 11, 2026",Thùng,1
+F02.20.04,6035012007,LƯỜN XƯƠNG CÁ HỒI ĐÔNG LẠNH,"7 thg 1, 2027",KG,195
+F01.23.04,6043010122,SAVORA - LÕI VAI BÒ ÚC ĐÔNG LẠNH CẮT LÁT BBQ - 200g,"11 thg 12, 2026",Khay,60
+F01.21.06,6043010122,SAVORA - LÕI VAI BÒ ÚC ĐÔNG LẠNH CẮT LÁT BBQ - 200g,"8 thg 12, 2026",Khay,180
+F01.19.06,6043010122,SAVORA - LÕI VAI BÒ ÚC ĐÔNG LẠNH CẮT LÁT BBQ - 200g,"11 thg 12, 2026",Khay,420
+F01.21.06,6043010124,SAVORA - BA CHỈ BÒ ÚC ĐÔNG LẠNH CẮT LÁT - 200g,"10 thg 12, 2026",Khay,80
+F01.21.05,6043010124,SAVORA - BA CHỈ BÒ ÚC ĐÔNG LẠNH CẮT LÁT - 200g,"7 thg 1, 2027",Khay,80
+F01.21.04,6043010124,SAVORA - BA CHỈ BÒ ÚC ĐÔNG LẠNH CẮT LÁT - 200g,"8 thg 12, 2026",Khay,320
+F01.21.06,6043010125,SAVORA - BẮP BÒ ÚC ĐÔNG LẠNH CẮT LÁT - 200g,"10 thg 12, 2026",Khay,90
+F01.19.05,6043010125,SAVORA - BẮP BÒ ÚC ĐÔNG LẠNH CẮT LÁT - 200g,"17 thg 11, 2026",Khay,210
+F02.21.03,6043010126,SAVORA - GẦU BÒ ÚC ĐÔNG LẠNH CẮT CUỘN - 200g,"18 thg 12, 2026",Khay,200
+F02.22.05,6043010127,VỤN BÒ ĐÔNG,"21 thg 12, 2026",Thùng,1
+F02.22.04,6043010127,VỤN BÒ ĐÔNG,"2 thg 1, 2027",Thùng,1
+F02.20.05,6043010127,VỤN BÒ ĐÔNG,"13 thg 11, 2026",Thùng,1
+F02.20.04,6043010127,VỤN BÒ ĐÔNG,"7 thg 1, 2027",Thùng,1
+F02.22.05,6043010128,VỤN BÒ HOKUBEE ĐÔNG LẠNH,"30 thg 11, 2026",Thùng,1
+F02.22.04,6043010128,VỤN BÒ HOKUBEE ĐÔNG LẠNH,"2 thg 1, 2027",Thùng,3
+F02.20.05,6043010128,VỤN BÒ HOKUBEE ĐÔNG LẠNH,"13 thg 11, 2026",Thùng,2
+F02.24.05,6044010702,THỊT VỤN HEO NGA,"24 thg 11, 2026",Thùng,2
+F02.22.05,6044010702,THỊT VỤN HEO NGA,"1 thg 11, 2026",Thùng,2
+F02.22.05,6044010702,THỊT VỤN HEO NGA,"14 thg 11, 2026",Thùng,5
+F02.22.05,6044010702,THỊT VỤN HEO NGA,"21 thg 12, 2026",Thùng,2
+F02.22.04,6044010702,THỊT VỤN HEO NGA,"2 thg 1, 2027",Thùng,2
+F01.23.05,6044010702,THỊT VỤN HEO NGA,"20 thg 11, 2026",Thùng,2
+F01.19.04,6044010702,THỊT VỤN HEO NGA,"24 thg 9, 2026",Thùng,2
+F01.23.04,9033010021,SAVORA - THĂN NGOẠI BÒ HOKUBEE ÚC ĐÔNG LẠNH STEAK  (200gr),"11 thg 12, 2026",Khay,400
+F01.21.06,9033010021,SAVORA - THĂN NGOẠI BÒ HOKUBEE ÚC ĐÔNG LẠNH STEAK  (200gr),"10 thg 12, 2026",Khay,80
+F01.21.05,9033010021,SAVORA - THĂN NGOẠI BÒ HOKUBEE ÚC ĐÔNG LẠNH STEAK  (200gr),"10 thg 12, 2026",Khay,40
+F01.21.05,9033010021,SAVORA - THĂN NGOẠI BÒ HOKUBEE ÚC ĐÔNG LẠNH STEAK  (200gr),"10 thg 12, 2026",Khay,560
+F02.19.03,9033010045,BẮP BÒ ÚC ĐÔNG LẠNH NGUYÊN KHỐI,"8 thg 10, 2026",Thùng,20.7
+F01.19.04,9033010047,LÕI VAI BÒ ÚC ĐÔNG LẠNH NGUYÊN KHỐI,"12 thg 9, 2026",Thùng,1
+F02.23.04,9033010059,BA CHỈ BÒ ÚC ĐÔNG LẠNH NGUYÊN KHỐI,"9 thg 10, 2026",Thùng,20
+F02.23.03,9033010059,BA CHỈ BÒ ÚC ĐÔNG LẠNH NGUYÊN KHỐI,"1 thg 5, 2028",Thùng,11.4
+F02.22.06,9033010059,BA CHỈ BÒ ÚC ĐÔNG LẠNH NGUYÊN KHỐI,"9 thg 10, 2026",Thùng,10.8
+F02.10.02,9033010063,GẦU BÒ ÚC ĐÔNG LẠNH NGUYÊN KHỐI,"12 thg 10, 2026",Thùng,22
+F02.23.06,9033010088,THĂN NGOẠI BÒ HOKUBEE ÚC ĐÔNG LẠNH NGUYÊN KHỐI,"13 thg 11, 2026",Thùng,70
+F02.23.05,9033010088,THĂN NGOẠI BÒ HOKUBEE ÚC ĐÔNG LẠNH NGUYÊN KHỐI,"13 thg 11, 2026",Thùng,40
+F02.22.04,9033010088,THĂN NGOẠI BÒ HOKUBEE ÚC ĐÔNG LẠNH NGUYÊN KHỐI,"12 thg 10, 2026",Thùng,1.1
+F01.23.05,9033010088,THĂN NGOẠI BÒ HOKUBEE ÚC ĐÔNG LẠNH NGUYÊN KHỐI,"10 thg 9, 2026",Thùng,0.2
+F01.19.04,9033010088,THĂN NGOẠI BÒ HOKUBEE ÚC ĐÔNG LẠNH NGUYÊN KHỐI,"6 thg 8, 2026",Thùng,3.4
+F01.19.04,9033010088,THĂN NGOẠI BÒ HOKUBEE ÚC ĐÔNG LẠNH NGUYÊN KHỐI,"24 thg 2, 2028",Thùng,6
+F01.19.01,9033010088,THĂN NGOẠI BÒ HOKUBEE ÚC ĐÔNG LẠNH NGUYÊN KHỐI,"13 thg 11, 2026",Thùng,81
+F02.22.04,9033010093,SAVORA - BA CHỈ BÒ ÚC ĐÔNG LẠNH CẮT CUỘN - 200G,"29 thg 12, 2026",Khay,80
+F01.21.06,9033010093,SAVORA - BA CHỈ BÒ ÚC ĐÔNG LẠNH CẮT CUỘN - 200G,"10 thg 12, 2026",Khay,200
+F01.21.04,9033010093,SAVORA - BA CHỈ BÒ ÚC ĐÔNG LẠNH CẮT CUỘN - 200G,"8 thg 12, 2026",Khay,240
+F02.24.05,9033010136,PHỤ PHẨM HEO ĐÔNG LẠNH,"24 thg 11, 2026",Thùng,3
+F02.22.05,9033010136,PHỤ PHẨM HEO ĐÔNG LẠNH,"14 thg 11, 2026",Thùng,2
+F02.22.05,9033010136,PHỤ PHẨM HEO ĐÔNG LẠNH,"21 thg 12, 2026",Thùng,1
+F02.22.04,9033010136,PHỤ PHẨM HEO ĐÔNG LẠNH,"2 thg 1, 2027",Thùng,1
+F01.23.05,9033010136,PHỤ PHẨM HEO ĐÔNG LẠNH,"20 thg 11, 2026",Thùng,2
+F02.24.05,9033010137,PHỤ PHẨM BÒ,"24 thg 11, 2026",Thùng,2
+F02.22.06,9033010137,PHỤ PHẨM BÒ,"27 thg 12, 2026",Thùng,5
+F02.22.05,9033010137,PHỤ PHẨM BÒ,"1 thg 11, 2026",Thùng,3
+F02.22.04,9033010137,PHỤ PHẨM BÒ,"2 thg 1, 2027",Thùng,11
+F02.20.05,9033010137,PHỤ PHẨM BÒ,"13 thg 11, 2026",Thùng,10
+F02.20.04,9033010137,PHỤ PHẨM BÒ,"7 thg 1, 2027",Thùng,4
+F01.23.05,9033010137,PHỤ PHẨM BÒ,"20 thg 11, 2026",Thùng,3
+F01.19.01,9033010137,PHỤ PHẨM BÒ,"28 thg 11, 2026",Thùng,3
+F02.21.02,9035010561,CÁ HỒI NAUY TƯƠI NGUYÊN CON,"18 thg 12, 2026",Thùng,2
+F01.19.04,9043010002,PHÔ MAI MOZZARELLA NGUYÊN KHỐI,"9 thg 10, 2026",Thùng,9
+F02.19.04,9043010101,LÕI VAI BÒ ĐÔNG LẠNH NOTHERN RIVERS - ÚC,"1 thg 1, 2028",Thùng,15
+F01.19.01,9043010103,BA CHỈ BÒ ĐÔNG LẠNH AMH - ÚC,"30 thg 11, 2026",Thùng,219
+F02.21.05,9043010104,LÕI VAI BÒ ĐÔNG LẠNH GREENHAM - ÚC,"20 thg 12, 2026",Thùng,35
+F02.21.04,9043010104,LÕI VAI BÒ ĐÔNG LẠNH GREENHAM - ÚC,"20 thg 12, 2026",Thùng,35
+F02.21.03,9043010104,LÕI VAI BÒ ĐÔNG LẠNH GREENHAM - ÚC,"20 thg 12, 2026",Thùng,17
+F02.19.06,9043010104,LÕI VAI BÒ ĐÔNG LẠNH GREENHAM - ÚC,"20 thg 12, 2026",Thùng,40
+F02.19.05,9043010104,LÕI VAI BÒ ĐÔNG LẠNH GREENHAM - ÚC,"20 thg 12, 2026",Thùng,35
+F01.19.04,9044010300,COTLET HEO CÓ XƯƠNG ĐÔNG LẠNH FRIMESA - BRAZIL,"9 thg 10, 2026",Thùng,1
+F01.19.04,9044010301,SƯỜN BẸ HEO ĐÔNG LẠNH SEARA - BRAZIL,"11 thg 12, 2026",Thùng,1
+F01.19.04,9044010301,SƯỜN BẸ HEO ĐÔNG LẠNH SEARA - BRAZIL,"15 thg 10, 2026",Thùng,2.1
+F01.19.04,9044010302,SƯỜN BẸ HEO ĐÔNG LẠNH PAMALI - BRAZIL,"15 thg 10, 2026",Thùng,1
+F02.22.06,9044010700,BA CHỈ HEO CÓ DA RÚT SƯỜN APK - NGA,"26 thg 5, 2028",Thùng,1
+F02.21.06,9044010701,BA CHỈ HEO CÓ DA RÚT SƯỜN VLMK - NGA,"9 thg 10, 2026",Thùng,30
+F02.20.06,9044010701,BA CHỈ HEO CÓ DA RÚT SƯỜN VLMK - NGA,"9 thg 10, 2026",Thùng,30
+F01.19.01,9044010701,BA CHỈ HEO CÓ DA RÚT SƯỜN VLMK - NGA,"9 thg 10, 2026",Thùng,85
+F01.19.01,9044011000,SƯỜN BẸ HEO ĐÔNG LẠNH RIVASAM - TÂY BAN NHA,"30 thg 11, 2026",Thùng,280
+F02.22.04,9044011001,SƯỜN BẸ HEO ĐÔNG LẠNH MAFRIGES - TÂY BAN NHA,"28 thg 7, 2028",Thùng,0.9
+F01.19.01,9044011002,SƯỜN BẸ HEO ĐÔNG LẠNH  - TÂY BAN NHA,"1 thg 8, 2028",Thùng,550
+F02.20.01,9045012001,Cá hồi Chile nguyên con đông lạnh,"31 thg 3, 2028",Thùng,680`;
+
+      let locations = [];
+      let inventory = [];
+      let analysis = null;
+      let currentSubTab = 'empty';
+      let mapFilterMode = 'ALL';
+      let selectedMapLoc = null;
+      let metaInfo = { sourceLabel: 'Dữ liệu mẫu 12/12/2026', updatedAt: '' };
+
+      function parseCsvRows(csvText) {
+        const lines = (csvText || '').trim().split(/\r?\n/);
+        if (lines.length < 2) return [];
+        const headers = parseCSVLine(lines[0]).map(h => h.trim());
+        const out = [];
+        for (let i = 1; i < lines.length; i++) {
+          const raw = lines[i].trim();
+          if (!raw) continue;
+          const cols = parseCSVLine(raw);
+          const obj = {};
+          headers.forEach((h, idx) => {
+            if (h) obj[h] = cols[idx] !== undefined ? String(cols[idx]).trim() : '';
+          });
+          out.push(obj);
+        }
+        return out;
+      }
+
+      function normalizeLocations(rows) {
+        const map = new Map();
+        rows.forEach(r => {
+          const keys = Object.keys(r);
+          const getVal = (candidates) => {
+            for (const c of candidates) {
+              const match = keys.find(k => k.toLowerCase().trim() === c.toLowerCase());
+              if (match && r[match] !== undefined && String(r[match]).trim() !== '') return String(r[match]).trim();
+            }
+            return '';
+          };
+          const loc = getVal(['Location', 'Vị trí', 'Ma vi tri', 'BIN']).toUpperCase();
+          if (!loc) return;
+          const parts = loc.split('.');
+          const rack = (getVal(['Rack', 'Dãy']) || (parts[0] || '')).toUpperCase();
+          const pos = parseInt(getVal(['Position', 'Cột', 'Bay']) || parts[1] || '0') || 0;
+          const level = parseInt(getVal(['Level', 'Tầng']) || parts[2] || '0') || 0;
+          const activeRaw = getVal(['Active']);
+          const isActive = activeRaw === '' || activeRaw === '1' || activeRaw.toLowerCase() === 'true';
+          const cbmRaw = parseFloat(String(getVal(['CBM']) || '1620000').replace(/,/g, '')) || 1620000;
+          const cbmM3 = cbmRaw > 100 ? cbmRaw / 1000000 : cbmRaw;
+          const gwKg = parseFloat(String(getVal(['GW (KG)', 'GW', 'Tải trọng']) || '1000').replace(/,/g, '')) || 1000;
+          const type = getVal(['TYPE', 'Loại']) || (level === 1 ? 'Storge + Pick Face' : 'Storge');
+          if (!isActive) return;
+          map.set(loc, { location: loc, rack, pos, level, type, cbmM3, gwKg });
+        });
+        return Array.from(map.values()).sort((a, b) => a.location.localeCompare(b.location));
+      }
+
+      function normalizeInventory(rows) {
+        const out = [];
+        rows.forEach(r => {
+          const keys = Object.keys(r);
+          const getVal = (candidates) => {
+            for (const c of candidates) {
+              const match = keys.find(k => k.toLowerCase().trim() === c.toLowerCase());
+              if (match && r[match] !== undefined) return String(r[match]).trim();
+            }
+            return '';
+          };
+          const loc = getVal(['Location', 'Vị trí', 'BIN', 'Ma vi tri']).toUpperCase();
+          if (!loc) return;
+          const barcode = getVal(['Barcode', 'Mã hàng', 'SKU', 'Mã SKU']);
+          const product = getVal(['Sản Phẩm', 'San Pham', 'Tên sản phẩm', 'Ten hang', 'Description']);
+          const expireDate = getVal(['Expire Date', 'HSD', 'Exp', 'Han su dung']);
+          const uom = getVal(['UOM', 'ĐVT', 'DVT']);
+          const qtyRaw = getVal(['Số lượng', 'So luong', 'Qty', 'SL', 'Available']);
+          const qty = parseFloat(String(qtyRaw || '0').replace(/,/g, '')) || 0;
+          out.push({ location: loc, barcode, product, expireDate, uom, qty });
+        });
+        return out;
+      }
+
+      function loadState() {
+        try {
+          const savedLocs = localStorage.getItem(STORAGE_KEY_LOCS);
+          const savedInv = localStorage.getItem(STORAGE_KEY_INV);
+          const savedMeta = localStorage.getItem(STORAGE_KEY_META);
+          locations = savedLocs ? JSON.parse(savedLocs) : normalizeLocations(parseCsvRows(DEFAULT_LOCATIONS_CSV));
+          inventory = savedInv ? JSON.parse(savedInv) : normalizeInventory(parseCsvRows(DEFAULT_INVENTORY_CSV));
+          metaInfo = savedMeta ? JSON.parse(savedMeta) : { sourceLabel: 'Dữ liệu mẫu 12/12/2026', updatedAt: '' };
+        } catch (e) {
+          locations = normalizeLocations(parseCsvRows(DEFAULT_LOCATIONS_CSV));
+          inventory = normalizeInventory(parseCsvRows(DEFAULT_INVENTORY_CSV));
+        }
+        computeAnalysis();
+      }
+
+      function classifyLocation(locStr, masterMap) {
+        const loc = (locStr || '').toUpperCase().trim();
+        if (STAGING_LOCS.has(loc)) return 'STAGING';
+        if (VIRTUAL_PUT_LOCS.has(loc)) return 'VIRTUAL';
+        if (CONTAINER_LOCS.has(loc)) return 'CONTAINER';
+        const m = masterMap.get(loc);
+        if (m) {
+          return m.level >= 2 ? 'STORABLE' : 'LEVEL1_OTHER';
+        }
+        if (loc.endsWith('.01')) return 'LEVEL1_OTHER';
+        return 'OTHER_OUTSIDE';
+      }
+
+      function computeAnalysis() {
+        const masterMap = new Map();
+        locations.forEach(l => masterMap.set(l.location, l));
+
+        const storableLocs = locations.filter(l => l.level >= 2);
+        const level1Locs = locations.filter(l => l.level === 1);
+        const storableSet = new Set(storableLocs.map(l => l.location));
+
+        const invByLoc = new Map();
+        const stagingRows = [];
+        const virtualRows = [];
+        const containerRows = [];
+        const level1WarnRows = [];
+        const otherRows = [];
+
+        inventory.forEach(item => {
+          if (!invByLoc.has(item.location)) invByLoc.set(item.location, []);
+          invByLoc.get(item.location).push(item);
+
+          const cat = classifyLocation(item.location, masterMap);
+          item._cat = cat;
+          if (cat === 'STAGING') stagingRows.push(item);
+          else if (cat === 'VIRTUAL') virtualRows.push(item);
+          else if (cat === 'CONTAINER') containerRows.push(item);
+          else if (cat === 'LEVEL1_OTHER') level1WarnRows.push(item);
+          else if (cat === 'OTHER_OUTSIDE') otherRows.push(item);
+        });
+
+        const occupiedStorable = storableLocs.filter(l => invByLoc.has(l.location));
+        const emptyStorable = storableLocs.filter(l => !invByLoc.has(l.location));
+
+        const totalSlots = storableLocs.length;
+        const occCount = occupiedStorable.length;
+        const empCount = emptyStorable.length;
+        const fillRate = totalSlots > 0 ? (occCount / totalSlots) * 100 : 0;
+        const totalCbm = storableLocs.reduce((s, l) => s + l.cbmM3, 0);
+        const totalTons = storableLocs.reduce((s, l) => s + l.gwKg, 0) / 1000;
+
+        // By Rack (F01, F02, ...)
+        const rackNames = Array.from(new Set(storableLocs.map(l => l.rack))).sort();
+        const rackStats = rackNames.map(rack => {
+          const allR = storableLocs.filter(l => l.rack === rack);
+          const occR = allR.filter(l => invByLoc.has(l.location));
+          const empR = allR.filter(l => !invByLoc.has(l.location));
+          const pct = allR.length > 0 ? (occR.length / allR.length) * 100 : 0;
+          return { rack, total: allR.length, occupied: occR.length, empty: empR.length, emptyLocs: empR, pct };
+        });
+
+        // By Level (2..6)
+        const levelNums = Array.from(new Set(storableLocs.map(l => l.level))).sort((a, b) => a - b);
+        const levelStats = levelNums.map(lvl => {
+          const allL = storableLocs.filter(l => l.level === lvl);
+          const occL = allL.filter(l => invByLoc.has(l.location));
+          const empL = allL.filter(l => !invByLoc.has(l.location));
+          const pct = allL.length > 0 ? (occL.length / allL.length) * 100 : 0;
+          return { level: lvl, total: allL.length, occupied: occL.length, empty: empL.length, pct };
+        });
+
+        analysis = {
+          masterMap,
+          invByLoc,
+          storableLocs,
+          storableSet,
+          level1Locs,
+          occupiedStorable,
+          emptyStorable,
+          totalSlots,
+          occCount,
+          empCount,
+          fillRate,
+          totalCbm,
+          totalTons,
+          rackStats,
+          levelStats,
+          stagingRows,
+          virtualRows,
+          containerRows,
+          level1WarnRows,
+          otherRows
+        };
+      }
+
+      function render() {
+        if (!analysis) loadState();
+        const a = analysis;
+
+        const badge = document.getElementById('capDataBadge');
+        if (badge) badge.innerText = metaInfo.sourceLabel || 'Dữ liệu kho đông';
+        const lastEl = document.getElementById('capLastUpdatedText');
+        if (lastEl) lastEl.innerText = metaInfo.updatedAt ? `Cập nhật lúc: ${metaInfo.updatedAt}` : 'Đang dùng bảng vị trí chuẩn 252 ô (213 ô lưu trữ + 39 ô Tầng 1)';
+
+        document.getElementById('capKpiTotalSlots').innerText = `${a.totalSlots} vị trí`;
+        document.getElementById('capKpiVolWeight').innerText = `${a.totalCbm.toFixed(1)} m³ · ${a.totalTons.toFixed(0)} tấn`;
+        document.getElementById('capKpiFillRate').innerText = `${a.fillRate.toFixed(2)}%`;
+        document.getElementById('capKpiOccupiedSlots').innerText = `(${a.occCount} / ${a.totalSlots} ô)`;
+
+        const fillBar = document.getElementById('capKpiFillBar');
+        if (fillBar) {
+          fillBar.style.width = `${Math.min(100, a.fillRate).toFixed(1)}%`;
+          fillBar.className = a.fillRate >= 90
+            ? 'bg-rose-500 h-full rounded-full transition-all duration-500'
+            : (a.fillRate >= 75 ? 'bg-amber-400 h-full rounded-full transition-all duration-500' : 'bg-emerald-400 h-full rounded-full transition-all duration-500');
+        }
+
+        document.getElementById('capKpiEmptySlots').innerText = `${a.empCount}`;
+        const empPct = a.totalSlots > 0 ? ((a.empCount / a.totalSlots) * 100).toFixed(2) : '0.00';
+        document.getElementById('capKpiEmptyPct').innerText = `(${empPct}%)`;
+        document.getElementById('capKpiEmptySplit').innerText = a.rackStats.map(r => `${r.rack}: ${r.empty}`).join(' · ') || '-';
+
+        const stgQty = a.stagingRows.reduce((s, r) => s + r.qty, 0);
+        document.getElementById('capKpiStagingCount').innerText = `${a.stagingRows.length} dòng SKU`;
+        document.getElementById('capKpiStagingQty').innerText = `${stgQty.toLocaleString('vi-VN')} đv chờ put kệ`;
+
+        const virtQty = a.virtualRows.reduce((s, r) => s + r.qty, 0);
+        const contQty = a.containerRows.reduce((s, r) => s + r.qty, 0);
+        document.getElementById('capKpiVirtualInfo').innerText = `${a.virtualRows.length} dòng (${virtQty.toLocaleString('vi-VN')} đv)`;
+        document.getElementById('capKpiContainerInfo').innerText = `${a.containerRows.length} dòng (${contQty.toLocaleString('vi-VN')} đv)`;
+
+        const warnRow = document.getElementById('capKpiLevel1WarnRow');
+        const warnInfo = document.getElementById('capKpiLevel1WarnInfo');
+        if (warnRow && warnInfo) {
+          if (a.level1WarnRows.length > 0) {
+            const locs = Array.from(new Set(a.level1WarnRows.map(r => r.location))).join(', ');
+            warnInfo.innerText = `${a.level1WarnRows.length} dòng (${locs})`;
+            warnRow.classList.remove('hidden');
+          } else {
+            warnRow.classList.add('hidden');
+          }
+        }
+
+        // Rack breakdown
+        document.getElementById('capRackBreakdown').innerHTML = a.rackStats.map(r => {
+          const barCls = r.pct >= 90 ? 'bg-rose-500' : (r.pct >= 75 ? 'bg-amber-400' : 'bg-emerald-400');
+          return `
+            <div class="bg-slate-900/70 rounded-xl p-3 border border-slate-700/70">
+              <div class="flex items-center justify-between mb-1.5">
+                <span class="font-bold text-white text-xs">Dãy ${r.rack} <span class="text-slate-400 font-normal">(${r.total} ô T2–T6)</span></span>
+                <span class="font-mono text-xs">
+                  <b class="text-cyan-300">${r.occupied}</b> đang chứa · <b class="text-emerald-400">${r.empty}</b> trống · <b class="text-amber-300">${r.pct.toFixed(1)}%</b>
+                </span>
+              </div>
+              <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+                <div class="${barCls} h-full rounded-full" style="width: ${Math.min(100, r.pct)}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Level breakdown
+        document.getElementById('capLevelBreakdown').innerHTML = a.levelStats.map(l => {
+          const barCls = l.pct >= 90 ? 'bg-rose-500' : (l.pct >= 75 ? 'bg-amber-400' : 'bg-emerald-400');
+          return `
+            <div class="flex items-center gap-3">
+              <span class="w-16 font-bold text-slate-300">Tầng ${l.level}</span>
+              <div class="flex-1 bg-slate-900 rounded-full h-2.5 overflow-hidden border border-slate-700/60">
+                <div class="${barCls} h-full rounded-full" style="width: ${Math.min(100, l.pct)}%"></div>
+              </div>
+              <span class="w-40 text-right font-mono text-[11px] text-slate-300">
+                ${l.occupied}/${l.total} (<b class="text-emerald-400">${l.empty} trống</b> · ${l.pct.toFixed(1)}%)
+              </span>
+            </div>
+          `;
+        }).join('');
+
+        document.getElementById('capBadgeEmpty').innerText = a.empCount;
+        document.getElementById('capBadgeSpecial').innerText = a.stagingRows.length + a.virtualRows.length + a.containerRows.length + a.level1WarnRows.length + a.otherRows.length;
+        document.getElementById('capBadgeInv').innerText = inventory.length;
+
+        renderMap();
+        renderSubTable();
+      }
+
+      function setMapFilter(mode) {
+        mapFilterMode = mode;
+        const btnAll = document.getElementById('capMapModeAll');
+        const btnEmp = document.getElementById('capMapModeEmpty');
+        if (btnAll && btnEmp) {
+          btnAll.className = mode === 'ALL' ? 'px-2.5 py-1 rounded bg-cyan-600 text-white font-bold transition' : 'px-2.5 py-1 rounded text-slate-400 hover:text-white transition';
+          btnEmp.className = mode === 'EMPTY' ? 'px-2.5 py-1 rounded bg-emerald-600 text-white font-bold transition' : 'px-2.5 py-1 rounded text-slate-400 hover:text-white transition';
+        }
+        renderMap();
+      }
+
+      function renderMap() {
+        if (!analysis) return;
+        const container = document.getElementById('capRackMapContainer');
+        if (!container) return;
+
+        const q = (document.getElementById('capMapSearchInput')?.value || '').toLowerCase().trim();
+        const a = analysis;
+        const racks = Array.from(new Set(locations.map(l => l.rack))).sort();
+
+        container.innerHTML = racks.map(rack => {
+          const rackLocs = locations.filter(l => l.rack === rack);
+          const positions = Array.from(new Set(rackLocs.map(l => l.pos))).sort((x, y) => x - y);
+          const levels = [6, 5, 4, 3, 2, 1];
+
+          const colsHtml = positions.map(pos => {
+            const posStr = String(pos).padStart(2, '0');
+            const cellsHtml = levels.map(lvl => {
+              const lvlStr = String(lvl).padStart(2, '0');
+              const locCode = `${rack}.${posStr}.${lvlStr}`;
+              const existsInMaster = a.masterMap.has(locCode);
+              const items = a.invByLoc.get(locCode) || [];
+              const hasInv = items.length > 0;
+
+              if (!existsInMaster && !hasInv && !CONTAINER_LOCS.has(locCode)) {
+                return `<div class="h-7 rounded bg-slate-950/40 border border-slate-800/30 opacity-30"></div>`;
+              }
+
+              const matchesQuery = !q || locCode.toLowerCase().includes(q) || items.some(it =>
+                (it.barcode || '').toLowerCase().includes(q) || (it.product || '').toLowerCase().includes(q)
+              );
+
+              let cellCls = '';
+              let cellText = `${posStr}.${lvlStr}`;
+              let tip = locCode;
+
+              if (VIRTUAL_PUT_LOCS.has(locCode)) {
+                cellCls = hasInv ? 'bg-purple-900/90 border-purple-400 text-purple-100' : 'bg-purple-950/60 border-purple-700/70 text-purple-300';
+                cellText = hasInv ? `Ảo(${items.length})` : 'Ảo';
+                tip = `${locCode} (Vị trí ảo Put vào / Xuất gấp) - ${items.length} dòng`;
+              } else if (CONTAINER_LOCS.has(locCode)) {
+                cellCls = hasInv ? 'bg-orange-900/90 border-orange-400 text-orange-100' : 'bg-orange-950/60 border-orange-700/70 text-orange-300';
+                cellText = hasInv ? `Cont(${items.length})` : 'Cont';
+                tip = `${locCode} (Trong Container) - ${items.length} dòng`;
+              } else if (lvl === 1) {
+                if (hasInv) {
+                  cellCls = 'bg-rose-900/90 border-rose-400 text-rose-100 animate-pulse';
+                  cellText = `⚠️${items.length}`;
+                  tip = `${locCode} (Tầng 1 không được chứa hàng - đang có ${items.length} SKU!)`;
+                } else {
+                  cellCls = 'bg-slate-900/80 border-slate-800 text-slate-600';
+                  cellText = 'T1';
+                  tip = `${locCode} (Tầng 1 - Không chứa hàng)`;
+                }
+              } else {
+                if (hasInv) {
+                  cellCls = mapFilterMode === 'EMPTY'
+                    ? 'bg-slate-900/50 border-slate-800 text-slate-600 opacity-35'
+                    : 'bg-cyan-900/80 border-cyan-500/60 text-cyan-100 hover:border-white';
+                  cellText = items.length > 1 ? `${items.length}sp` : '●';
+                  tip = `${locCode} • ${items.map(x => x.product).join(', ')}`;
+                } else {
+                  cellCls = 'bg-emerald-950/90 border border-dashed border-emerald-400 text-emerald-300 font-bold hover:bg-emerald-900';
+                  cellText = 'TRỐNG';
+                  tip = `${locCode} • CÒN TRỐNG`;
+                }
+              }
+
+              const dimCls = (q && !matchesQuery) ? ' opacity-20' : (q && matchesQuery ? ' ring-2 ring-yellow-400' : '');
+              const selCls = selectedMapLoc === locCode ? ' ring-2 ring-white scale-105' : '';
+
+              return `<button onclick="CapacityModule.inspectCell('${locCode}')" title="${tip.replace(/"/g, '&quot;')}" class="h-7 w-full rounded border text-[9px] font-mono flex items-center justify-center transition cursor-pointer ${cellCls}${dimCls}${selCls}">${cellText}</button>`;
+            }).join('');
+
+            return `
+              <div class="min-w-[42px] flex-1 space-y-1">
+                ${cellsHtml}
+                <div class="text-center text-[9px] font-mono text-slate-400 pt-0.5">${posStr}</div>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <div class="bg-slate-900/60 border border-slate-700/70 rounded-xl p-3 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-cyan-300">Dãy ${rack}</span>
+                <span class="text-[10px] text-slate-400">Hàng trên: Tầng 6 → Hàng dưới: Tầng 1</span>
+              </div>
+              <div class="flex gap-1 items-start">${colsHtml}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function inspectCell(locCode) {
+        selectedMapLoc = locCode;
+        renderMap();
+        const box = document.getElementById('capCellInspector');
+        if (!box || !analysis) return;
+
+        const items = analysis.invByLoc.get(locCode) || [];
+        const cat = classifyLocation(locCode, analysis.masterMap);
+        const catBadgeMap = {
+          'STORABLE': items.length > 0 ? '✅ Kệ Tầng 2–6 (Đang chứa hàng)' : '🟢 Kệ Tầng 2–6 (CÒN TRỐNG)',
+          'VIRTUAL': '⚡ Vị Trí Ảo (Put hàng vào / Xuất gấp)',
+          'CONTAINER': '🚢 Vị Trí Trong Container',
+          'STAGING': '📥 Hàng Chờ Put (FRSG01)',
+          'LEVEL1_OTHER': items.length > 0 ? '🚨 Tầng 1 (Không lưu hàng - đang có tồn!)' : '⬜ Tầng 1 (Không lưu hàng)'
+        };
+
+        let body = `<div class="text-emerald-300 font-semibold py-1">Ô kệ này hiện đang TRỐNG (sẵn sàng tiếp nhận pallet).</div>`;
+        if (items.length > 0) {
+          body = `
+            <table class="w-full text-left text-xs mt-2">
+              <thead class="text-slate-400 border-b border-slate-700 text-[11px]">
+                <tr><th class="py-1.5 pr-2">Barcode</th><th class="py-1.5 pr-2">Sản Phẩm</th><th class="py-1.5 pr-2">HSD</th><th class="py-1.5 pr-2">ĐVT</th><th class="py-1.5 text-right">Số Lượng</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800 text-slate-200">
+                ${items.map(it => `<tr><td class="py-1.5 pr-2 font-mono text-cyan-300">${it.barcode}</td><td class="py-1.5 pr-2">${it.product}</td><td class="py-1.5 pr-2 font-mono text-slate-400">${it.expireDate || '-'}</td><td class="py-1.5 pr-2">${it.uom}</td><td class="py-1.5 text-right font-mono font-bold text-amber-300">${it.qty.toLocaleString('vi-VN')}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          `;
+        }
+
+        box.innerHTML = `
+          <div class="flex items-center justify-between border-b border-slate-700 pb-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="font-mono font-bold text-sm text-white">${locCode}</span>
+              <span class="px-2 py-0.5 rounded-full bg-slate-800 border border-slate-600 text-[11px] font-semibold text-cyan-200">${catBadgeMap[cat] || cat}</span>
+            </div>
+            <button onclick="document.getElementById('capCellInspector').classList.add('hidden')" class="text-slate-400 hover:text-white px-2">✕</button>
+          </div>
+          ${body}
+        `;
+        box.classList.remove('hidden');
+      }
+
+      function switchSubTab(tab) {
+        currentSubTab = tab;
+        const map = { empty: 'capSubTabEmpty', special: 'capSubTabSpecial', inventory: 'capSubTabAllInv' };
+        Object.entries(map).forEach(([k, id]) => {
+          const btn = document.getElementById(id);
+          if (!btn) return;
+          btn.className = k === tab
+            ? 'px-3 py-1.5 rounded-lg bg-cyan-600 text-white transition font-bold'
+            : 'px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white transition';
+        });
+        renderSubTable();
+      }
+
+      function renderSubTable() {
+        if (!analysis) return;
+        const wrap = document.getElementById('capSubTableBody');
+        if (!wrap) return;
+        const q = (document.getElementById('capTableSearchInput')?.value || '').toLowerCase().trim();
+        const a = analysis;
+
+        if (currentSubTab === 'empty') {
+          const list = a.emptyStorable.filter(l => !q || l.location.toLowerCase().includes(q) || l.rack.toLowerCase().includes(q));
+          if (list.length === 0) {
+            wrap.innerHTML = '<div class="text-center text-slate-400 py-8 text-xs">Không có vị trí trống nào khớp bộ lọc.</div>';
+            return;
+          }
+          wrap.innerHTML = `
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-900 text-slate-300 border-b border-slate-700 text-[11px]">
+                <tr><th class="py-2 px-3">#</th><th class="py-2 px-3">Mã Vị Trí (Location)</th><th class="py-2 px-3">Dãy</th><th class="py-2 px-3">Cột</th><th class="py-2 px-3">Tầng</th><th class="py-2 px-3">Thể Tích / Tải Trọng</th><th class="py-2 px-3 text-center">Trạng Thái</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800 text-slate-200">
+                ${list.map((l, i) => `
+                  <tr class="hover:bg-slate-700/40 cursor-pointer" onclick="CapacityModule.inspectCell('${l.location}')">
+                    <td class="py-2 px-3 font-mono text-slate-400">${i + 1}</td>
+                    <td class="py-2 px-3 font-mono font-bold text-emerald-300">${l.location}</td>
+                    <td class="py-2 px-3">${l.rack}</td>
+                    <td class="py-2 px-3 font-mono">${String(l.pos).padStart(2, '0')}</td>
+                    <td class="py-2 px-3 font-mono">Tầng ${l.level}</td>
+                    <td class="py-2 px-3 font-mono text-slate-300">${l.cbmM3.toFixed(2)} m³ · ${l.gwKg.toLocaleString('vi-VN')} kg</td>
+                    <td class="py-2 px-3 text-center"><span class="px-2 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-600/60 text-emerald-300 text-[10px] font-bold">TRỐNG KHẢ DỤNG</span></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          `;
+        } else if (currentSubTab === 'special') {
+          const makeSection = (title, badgeCls, desc, rows) => {
+            const filtered = rows.filter(r => !q || r.location.toLowerCase().includes(q) || (r.barcode || '').toLowerCase().includes(q) || (r.product || '').toLowerCase().includes(q));
+            const totalQty = filtered.reduce((s, r) => s + r.qty, 0);
+            return `
+              <div class="border border-slate-700/80 rounded-xl overflow-hidden mb-4">
+                <div class="px-3.5 py-2.5 bg-slate-900/80 border-b border-slate-700 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${badgeCls}">${title}</span>
+                    <span class="text-[11px] text-slate-400 ml-2">${desc}</span>
+                  </div>
+                  <span class="font-mono text-xs text-slate-200 font-bold">${filtered.length} dòng · ${totalQty.toLocaleString('vi-VN')} đv</span>
+                </div>
+                ${filtered.length === 0 ? '<div class="p-3 text-xs text-slate-500">Không có dòng tồn kho nào.</div>' : `
+                  <table class="w-full text-left text-xs">
+                    <thead class="text-[11px] text-slate-400 bg-slate-900/40 border-b border-slate-800">
+                      <tr><th class="py-1.5 px-3">Location</th><th class="py-1.5 px-3">Barcode</th><th class="py-1.5 px-3">Sản Phẩm</th><th class="py-1.5 px-3">HSD</th><th class="py-1.5 px-3">ĐVT</th><th class="py-1.5 px-3 text-right">Số Lượng</th></tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800/70 text-slate-200">
+                      ${filtered.map(r => `<tr class="hover:bg-slate-800/50"><td class="py-1.5 px-3 font-mono font-bold text-cyan-300">${r.location}</td><td class="py-1.5 px-3 font-mono">${r.barcode}</td><td class="py-1.5 px-3">${r.product}</td><td class="py-1.5 px-3 font-mono text-slate-400">${r.expireDate || '-'}</td><td class="py-1.5 px-3">${r.uom}</td><td class="py-1.5 px-3 text-right font-mono font-bold text-amber-300">${r.qty.toLocaleString('vi-VN')}</td></tr>`).join('')}
+                    </tbody>
+                  </table>
+                `}
+              </div>
+            `;
+          };
+          wrap.innerHTML =
+            makeSection('📥 FRSG01 — Hàng Đã Nhập Chờ Put', 'bg-amber-950 text-amber-300 border-amber-600/60', 'Hàng đã nhập kho, đang chờ xe nâng put lên kệ', a.stagingRows) +
+            makeSection('⚡ F01.01.01 · F01.02.01 — 2 Vị Trí Ảo', 'bg-purple-950 text-purple-300 border-purple-600/60', '2 vị trí ảo dùng để put hàng vào & lấy hàng khi xuất gấp', a.virtualRows) +
+            makeSection('🚢 F01.19.01 · F01.20.01 — Hàng Trong Container', 'bg-orange-950 text-orange-300 border-orange-600/60', 'Hàng hóa đang lưu tạm trong 2 container', a.containerRows) +
+            makeSection('🚨 Cảnh Báo Tầng 1 Khác (Không Được Chứa Hàng)', 'bg-rose-950 text-rose-300 border-rose-600/60', 'Các vị trí Tầng 1 khác đang phát sinh tồn kho (cần kiểm tra / di chuyển lên kệ)', a.level1WarnRows.concat(a.otherRows));
+        } else {
+          const filtered = inventory.filter(r => !q || r.location.toLowerCase().includes(q) || (r.barcode || '').toLowerCase().includes(q) || (r.product || '').toLowerCase().includes(q));
+          const catLabels = {
+            'STORABLE': '<span class="px-2 py-0.5 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-700 text-[10px]">Kệ T2–T6</span>',
+            'STAGING': '<span class="px-2 py-0.5 rounded-full bg-amber-950 text-amber-300 border border-amber-700 text-[10px]">Chờ Put</span>',
+            'VIRTUAL': '<span class="px-2 py-0.5 rounded-full bg-purple-950 text-purple-300 border border-purple-700 text-[10px]">Ảo Put/Gấp</span>',
+            'CONTAINER': '<span class="px-2 py-0.5 rounded-full bg-orange-950 text-orange-300 border border-orange-700 text-[10px]">Container</span>',
+            'LEVEL1_OTHER': '<span class="px-2 py-0.5 rounded-full bg-rose-950 text-rose-300 border border-rose-700 text-[10px]">⚠️ Tầng 1</span>',
+            'OTHER_OUTSIDE': '<span class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-600 text-[10px]">Ngoài Book2</span>'
+          };
+          wrap.innerHTML = `
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-900 text-slate-300 border-b border-slate-700 text-[11px]">
+                <tr><th class="py-2 px-3">Location</th><th class="py-2 px-3">Phân Nhóm</th><th class="py-2 px-3">Barcode</th><th class="py-2 px-3">Sản Phẩm</th><th class="py-2 px-3">HSD</th><th class="py-2 px-3">ĐVT</th><th class="py-2 px-3 text-right">Số Lượng</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800 text-slate-200">
+                ${filtered.map(r => `<tr class="hover:bg-slate-700/40"><td class="py-1.5 px-3 font-mono font-bold text-white">${r.location}</td><td class="py-1.5 px-3">${catLabels[r._cat] || ''}</td><td class="py-1.5 px-3 font-mono text-cyan-300">${r.barcode}</td><td class="py-1.5 px-3">${r.product}</td><td class="py-1.5 px-3 font-mono text-slate-400">${r.expireDate || '-'}</td><td class="py-1.5 px-3">${r.uom}</td><td class="py-1.5 px-3 text-right font-mono font-bold text-amber-300">${r.qty.toLocaleString('vi-VN')}</td></tr>`).join('')}
+              </tbody>
+            </table>
+          `;
+        }
+      }
+
+      function readWorkbookFile(file, callback) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const data = new Uint8Array(e.target.result);
+            const wb = XLSX.read(data, { type: 'array' });
+            const ws = wb.Sheets[wb.SheetNames[0]];
+            const jsonRows = XLSX.utils.sheet_to_json(ws, { defval: '' });
+            callback(jsonRows);
+          } catch (err) {
+            alert('Lỗi đọc file: ' + err.message);
+          }
+        };
+        reader.readAsArrayBuffer(file);
+      }
+
+      function applyInventoryRows(jsonRows, fileName) {
+        const parsed = normalizeInventory(jsonRows);
+        if (parsed.length === 0) {
+          alert('Không tìm thấy cột Location hợp lệ trong file vừa nạp!');
+          return;
+        }
+        inventory = parsed;
+        metaInfo = {
+          sourceLabel: `File: ${fileName}`,
+          updatedAt: `${new Date().toLocaleDateString('vi-VN')} ${new Date().toLocaleTimeString('vi-VN')}`
+        };
+        try {
+          localStorage.setItem(STORAGE_KEY_INV, JSON.stringify(inventory));
+          localStorage.setItem(STORAGE_KEY_META, JSON.stringify(metaInfo));
+        } catch (e) {}
+        computeAnalysis();
+        render();
+      }
+
+      function handleInvFile(event) {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        readWorkbookFile(file, rows => applyInventoryRows(rows, file.name));
+        event.target.value = '';
+      }
+
+      function handleLocFile(event) {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        readWorkbookFile(file, rows => {
+          const parsed = normalizeLocations(rows);
+          if (parsed.length === 0) {
+            alert('Không tìm thấy cột Location / Level hợp lệ trong file vị trí!');
+            return;
+          }
+          locations = parsed;
+          try {
+            localStorage.setItem(STORAGE_KEY_LOCS, JSON.stringify(locations));
+          } catch (e) {}
+          computeAnalysis();
+          render();
+          alert(`✅ Đã cập nhật danh mục vị trí kệ (${locations.length} vị trí)!`);
+        });
+        event.target.value = '';
+      }
+
+      function copyEmptyLocations() {
+        if (!analysis) computeAnalysis();
+        const locs = analysis.emptyStorable.map(l => l.location);
+        if (locs.length === 0) {
+          alert('Kho đã đầy 100%, không còn vị trí trống Tầng 2–6!');
+          return;
+        }
+        const text = locs.join(', ');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            alert(`📋 Đã copy ${locs.length} vị trí trống (Tầng 2–6):\n${text}`);
+          });
+        } else {
+          prompt('Danh sách vị trí trống (Ctrl+C để copy):', text);
+        }
+      }
+
+      function resetDefaults() {
+        localStorage.removeItem(STORAGE_KEY_LOCS);
+        localStorage.removeItem(STORAGE_KEY_INV);
+        localStorage.removeItem(STORAGE_KEY_META);
+        analysis = null;
+        selectedMapLoc = null;
+        loadState();
+        render();
+      }
+
+      function exportExcel() {
+        if (!analysis) computeAnalysis();
+        const a = analysis;
+        const wb = XLSX.utils.book_new();
+
+        const summaryAoa = [
+          ['BÁO CÁO CÔNG SUẤT & TỶ LỆ LẤP ĐẦY KHO ĐÔNG (KFM_FROZEN)'],
+          ['Nguồn dữ liệu:', metaInfo.sourceLabel || 'Mặc định'],
+          ['Thời điểm xuất:', `${new Date().toLocaleDateString('vi-VN')} ${new Date().toLocaleTimeString('vi-VN')}`],
+          ['Quy tắc:', 'Chỉ tính sức chứa từ Tầng 2–6 (không tính 39 ô Tầng 1). Tách riêng FRSG01 (chờ put), F01.01.01/02.01 (vị trí ảo) & F01.19.01/20.01 (Container).'],
+          [],
+          ['Chỉ Số', 'Giá Trị', 'Ghi Chú'],
+          ['Tổng sức chứa kệ (Tầng 2–6)', a.totalSlots, 'Vị trí pallet'],
+          ['Vị trí đang chứa hàng', a.occCount, 'Ô Tầng 2–6 có hàng'],
+          ['Vị trí còn trống khả dụng', a.empCount, 'Ô Tầng 2–6 trống'],
+          ['Tỷ lệ lấp đầy kho', `${a.fillRate.toFixed(2)}%`, 'Đang chứa / Tổng sức chứa T2–T6'],
+          ['Thể tích khả dụng tối đa', `${a.totalCbm.toFixed(2)} m³`, `${a.totalTons.toFixed(0)} tấn`],
+          ['Hàng chờ put (FRSG01)', a.stagingRows.length, `${a.stagingRows.reduce((s, r) => s + r.qty, 0)} đơn vị`],
+          ['Vị trí ảo Put/Xuất gấp (F01.01.01 · F01.02.01)', a.virtualRows.length, `${a.virtualRows.reduce((s, r) => s + r.qty, 0)} đơn vị`],
+          ['Trong Container (F01.19.01 · F01.20.01)', a.containerRows.length, `${a.containerRows.reduce((s, r) => s + r.qty, 0)} đơn vị`],
+          [],
+          ['--- THEO DÃY KỆ (TẦNG 2-6) ---'],
+          ['Dãy', 'Tổng Ô (T2-T6)', 'Đang Chứa', 'Còn Trống', 'Tỷ Lệ Lấp Đầy'],
+          ...a.rackStats.map(r => [r.rack, r.total, r.occupied, r.empty, `${r.pct.toFixed(2)}%`]),
+          [],
+          ['--- THEO TẦNG ---'],
+          ['Tầng', 'Tổng Ô', 'Đang Chứa', 'Còn Trống', 'Tỷ Lệ Lấp Đầy'],
+          ...a.levelStats.map(l => [`Tầng ${l.level}`, l.total, l.occupied, l.empty, `${l.pct.toFixed(2)}%`])
+        ];
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(summaryAoa), 'Tong_Quan_Capacity');
+
+        const emptyAoa = [
+          ['STT', 'Location Trống (T2-T6)', 'Dãy', 'Cột', 'Tầng', 'CBM (m3)', 'Tải trọng (KG)'],
+          ...a.emptyStorable.map((l, idx) => [idx + 1, l.location, l.rack, l.pos, l.level, l.cbmM3, l.gwKg])
+        ];
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(emptyAoa), 'Vi_Tri_Trong');
+
+        const specialAoa = [
+          ['Phân Nhóm', 'Location', 'Barcode', 'Sản Phẩm', 'Expire Date', 'UOM', 'Số Lượng'],
+          ...a.stagingRows.map(r => ['FRSG01 - Chờ Put', r.location, r.barcode, r.product, r.expireDate, r.uom, r.qty]),
+          ...a.virtualRows.map(r => ['Vị trí ảo (Put/Gấp)', r.location, r.barcode, r.product, r.expireDate, r.uom, r.qty]),
+          ...a.containerRows.map(r => ['Trong Container', r.location, r.barcode, r.product, r.expireDate, r.uom, r.qty]),
+          ...a.level1WarnRows.map(r => ['Cảnh báo Tầng 1 khác', r.location, r.barcode, r.product, r.expireDate, r.uom, r.qty])
+        ];
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(specialAoa), 'Khu_Vuc_Dac_Biet');
+
+        const invAoa = [
+          ['Location', 'Phân Loại', 'Barcode', 'Sản Phẩm', 'Expire Date', 'UOM', 'Số Lượng'],
+          ...inventory.map(r => [r.location, r._cat, r.barcode, r.product, r.expireDate, r.uom, r.qty])
+        ];
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(invAoa), 'Ton_Kho_Vi_Tri');
+
+        const wbout = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+        const blob = new Blob([wbout], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `Bao_Cao_Capacity_Kho_Dong_${new Date().toISOString().slice(0, 10)}.xlsx`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function init() {
+        loadState();
+        const dz = document.getElementById('capDropZone');
+        if (dz) {
+          dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('border-cyan-400', 'bg-cyan-950/30'); });
+          dz.addEventListener('dragleave', () => { dz.classList.remove('border-cyan-400', 'bg-cyan-950/30'); });
+          dz.addEventListener('drop', e => {
+            e.preventDefault();
+            dz.classList.remove('border-cyan-400', 'bg-cyan-950/30');
+            const f = e.dataTransfer?.files?.[0];
+            if (f) readWorkbookFile(f, rows => applyInventoryRows(rows, f.name));
+          });
+        }
+        render();
+      }
+
+      return {
+        init,
+        render,
+        setMapFilter,
+        inspectCell,
+        switchSubTab,
+        renderSubTable,
+        handleInvFile,
+        handleLocFile,
+        copyEmptyLocations,
+        resetDefaults,
+        exportExcel,
+        getAnalysis: () => analysis
+      };
+    })();
+
     // ---------- GLOBAL INITIALIZATION ----------
     window.addEventListener('DOMContentLoaded', () => {
       initFestiveTheme();
+      if (typeof CapacityModule !== 'undefined') CapacityModule.init();
       autoSyncFromUrl();
       if (typeof InOutModule !== 'undefined') InOutModule.init();
       fetchLiveSheet();
