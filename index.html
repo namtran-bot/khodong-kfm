@@ -1480,7 +1480,7 @@
               <span id="capCpgBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-950 text-orange-300 border border-orange-700/60">CPG: 97 dòng</span>
             </div>
             <p class="text-[11px] text-slate-400 mt-0.5">
-              Hợp nhất <b class="text-cyan-300">Tồn KFM</b> & <b class="text-orange-300">Tồn CPG</b> cho <b class="text-sky-300">Kho Đông (F01–F02 · 252 ô)</b> & <b class="text-teal-300">Kho Mát (C01–C03 · 288 ô)</b> • Giữ nguyên <b class="text-amber-300">FRSG01 (Chờ Put)</b>, <b class="text-purple-300">F01.01.01/02.01 (Ảo Put/Gấp)</b> & <b class="text-orange-300">F01.19.01/20.01 (Container)</b>
+              Hợp nhất <b class="text-cyan-300">Tồn KFM</b> & <b class="text-orange-300">Tồn CPG</b> cho <b class="text-sky-300">Kho Đông (4 dãy F01/F02 Lẻ–Chẵn · 252 ô)</b> & <b class="text-teal-300">Kho Mát (Dãy chứa hàng · C01)</b> • Giữ nguyên <b class="text-amber-300">FRSG01 (Chờ Put)</b>, <b class="text-purple-300">F01.01.01/02.01 (Ảo Put/Gấp)</b> & <b class="text-orange-300">F01.19.01/20.01 (Container)</b>
             </p>
           </div>
         </div>
@@ -1504,7 +1504,7 @@
           <button onclick="CapacityModule.exportExcel()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-lg transition shadow-sm">
             ⬇ Xuất Excel
           </button>
-          <button onclick="CapacityModule.resetDefaults()" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white rounded-lg border border-slate-700 transition" title="Khôi phục vị trí mặc định (252 Đông + 288 Mát C01–C03) & tồn kho mẫu">
+          <button onclick="CapacityModule.resetDefaults()" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white rounded-lg border border-slate-700 transition" title="Khôi phục vị trí mặc định (252 Đông + 108 Mát C01) & tồn kho mẫu">
             ↺ Mặc định
           </button>
         </div>
@@ -1684,7 +1684,7 @@
           <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-950 border border-rose-500"></span> Cảnh báo T1 Đông · Ngoài danh mục</span>
         </div>
 
-        <div id="capRackMapContainer" class="space-y-4 overflow-x-auto custom-scrollbar pb-1"></div>
+        <div id="capRackMapContainer" class="grid grid-cols-1 xl:grid-cols-2 gap-3 overflow-x-auto custom-scrollbar pb-1"></div>
         <div id="capCellInspector" class="hidden bg-slate-900/90 border border-cyan-500/50 rounded-xl p-3.5 space-y-2 text-xs"></div>
       </div>
 
@@ -8947,7 +8947,8 @@ PR1002705371,PO1002705371,Phiếu tạm,FZA50101,FZA50101 _ Sóng Thần _ Lưu 
     // TAB 5 MODULE: CAPACITY 2 KHO (KHO ĐÔNG · KHO MÁT · KFM & CPG)
     // =========================================================================
     const CapacityModule = (() => {
-      const STORAGE_KEY_LOCS = 'kfm_cap_locations_v4';
+      const STORAGE_KEY_LOCS = 'kfm_cap_locations_v5';
+      const STORAGE_KEY_LOCS_V4 = 'kfm_cap_locations_v4';
       const STORAGE_KEY_LOCS_LEGACY = 'kfm_cap_locations_v3';
       const STORAGE_KEY_LOCS_V2 = 'kfm_cap_locations_v2';
       const STORAGE_KEY_MD = 'kfm_cap_master_sku_v1';
@@ -9302,186 +9303,6 @@ C01.21.06,C01,21,06,Storge,1,1620000,1000,135,20088,,,
 C01.23.04,C01,23,04,Storge,1,1620000,1000,135,20089,,,
 C01.23.05,C01,23,05,Storge,1,1620000,1000,135,20090,,,
 C01.23.06,C01,23,06,Storge,1,1620000,1000,135,20091,,,
-C02.24.04,C02,24,04,Storge,1,1620000,1000,135,20092,,,
-C02.24.05,C02,24,05,Storge,1,1620000,1000,135,20093,,,
-C02.24.06,C02,24,06,Storge,1,1620000,1000,135,20094,,,
-C02.22.04,C02,22,04,Storge,1,1620000,1000,135,20095,,,
-C02.22.05,C02,22,05,Storge,1,1620000,1000,135,20096,,,
-C02.22.06,C02,22,06,Storge,1,1620000,1000,135,20097,,,
-C02.20.04,C02,20,04,Storge,1,1620000,1000,135,20098,,,
-C02.20.05,C02,20,05,Storge,1,1620000,1000,135,20099,,,
-C02.20.06,C02,20,06,Storge,1,1620000,1000,135,20100,,,
-C02.18.01,C02,18,01,Storge + Pick Face,1,1620000,1000,135,20101,,,
-C02.18.02,C02,18,02,Storge,1,1620000,1000,135,20102,,,
-C02.18.03,C02,18,03,Storge,1,1620000,1000,135,20103,,,
-C02.18.04,C02,18,04,Storge,1,1620000,1000,135,20104,,,
-C02.16.01,C02,16,01,Storge + Pick Face,1,1620000,1000,135,20105,,,
-C02.16.02,C02,16,02,Storge,1,1620000,1000,135,20106,,,
-C02.16.03,C02,16,03,Storge,1,1620000,1000,135,20107,,,
-C02.16.04,C02,16,04,Storge,1,1620000,1000,135,20108,,,
-C02.14.01,C02,14,01,Storge + Pick Face,1,1620000,1000,135,20109,,,
-C02.14.02,C02,14,02,Storge,1,1620000,1000,135,20110,,,
-C02.14.03,C02,14,03,Storge,1,1620000,1000,135,20111,,,
-C02.14.04,C02,14,04,Storge,1,1620000,1000,135,20112,,,
-C02.12.01,C02,12,01,Storge + Pick Face,1,1620000,1000,135,20113,,,
-C02.12.02,C02,12,02,Storge,1,1620000,1000,135,20114,,,
-C02.12.03,C02,12,03,Storge,1,1620000,1000,135,20115,,,
-C02.12.04,C02,12,04,Storge,1,1620000,1000,135,20116,,,
-C02.10.01,C02,10,01,Storge + Pick Face,1,1620000,1000,135,20117,,,
-C02.10.02,C02,10,02,Storge,1,1620000,1000,135,20118,,,
-C02.10.03,C02,10,03,Storge,1,1620000,1000,135,20119,,,
-C02.10.04,C02,10,04,Storge,1,1620000,1000,135,20120,,,
-C02.08.01,C02,8,01,Storge + Pick Face,1,1620000,1000,135,20121,,,
-C02.08.02,C02,8,02,Storge,1,1620000,1000,135,20122,,,
-C02.08.03,C02,8,03,Storge,1,1620000,1000,135,20123,,,
-C02.08.04,C02,8,04,Storge,1,1620000,1000,135,20124,,,
-C02.06.01,C02,6,01,Storge + Pick Face,1,1620000,1000,135,20125,,,
-C02.06.02,C02,6,02,Storge,1,1620000,1000,135,20126,,,
-C02.06.03,C02,6,03,Storge,1,1620000,1000,135,20127,,,
-C02.06.04,C02,6,04,Storge,1,1620000,1000,135,20128,,,
-C02.04.01,C02,4,01,Storge + Pick Face,1,1620000,1000,135,20129,,,
-C02.04.02,C02,4,02,Storge,1,1620000,1000,135,20130,,,
-C02.04.03,C02,4,03,Storge,1,1620000,1000,135,20131,,,
-C02.04.04,C02,4,04,Storge,1,1620000,1000,135,20132,,,
-C02.02.01,C02,2,01,Storge + Pick Face,1,1620000,1000,135,20133,,,
-C02.02.02,C02,2,02,Storge,1,1620000,1000,135,20134,,,
-C02.02.03,C02,2,03,Storge,1,1620000,1000,135,20135,,,
-C02.02.04,C02,2,04,Storge,1,1620000,1000,135,20136,,,
-C02.01.01,C02,1,01,Storge + Pick Face,1,1620000,1000,135,20137,,,
-C02.01.02,C02,1,02,Storge,1,1620000,1000,135,20138,,,
-C02.01.03,C02,1,03,Storge,1,1620000,1000,135,20139,,,
-C02.01.04,C02,1,04,Storge,1,1620000,1000,135,20140,,,
-C02.03.01,C02,3,01,Storge + Pick Face,1,1620000,1000,135,20141,,,
-C02.03.02,C02,3,02,Storge,1,1620000,1000,135,20142,,,
-C02.03.03,C02,3,03,Storge,1,1620000,1000,135,20143,,,
-C02.03.04,C02,3,04,Storge,1,1620000,1000,135,20144,,,
-C02.05.01,C02,5,01,Storge + Pick Face,1,1620000,1000,135,20145,,,
-C02.05.02,C02,5,02,Storge,1,1620000,1000,135,20146,,,
-C02.05.03,C02,5,03,Storge,1,1620000,1000,135,20147,,,
-C02.05.04,C02,5,04,Storge,1,1620000,1000,135,20148,,,
-C02.07.01,C02,7,01,Storge + Pick Face,1,1620000,1000,135,20149,,,
-C02.07.02,C02,7,02,Storge,1,1620000,1000,135,20150,,,
-C02.07.03,C02,7,03,Storge,1,1620000,1000,135,20151,,,
-C02.07.04,C02,7,04,Storge,1,1620000,1000,135,20152,,,
-C02.09.01,C02,9,01,Storge + Pick Face,1,1620000,1000,135,20153,,,
-C02.09.02,C02,9,02,Storge,1,1620000,1000,135,20154,,,
-C02.09.03,C02,9,03,Storge,1,1620000,1000,135,20155,,,
-C02.09.04,C02,9,04,Storge,1,1620000,1000,135,20156,,,
-C02.11.01,C02,11,01,Storge + Pick Face,1,1620000,1000,135,20157,,,
-C02.11.02,C02,11,02,Storge,1,1620000,1000,135,20158,,,
-C02.11.03,C02,11,03,Storge,1,1620000,1000,135,20159,,,
-C02.11.04,C02,11,04,Storge,1,1620000,1000,135,20160,,,
-C02.13.01,C02,13,01,Storge + Pick Face,1,1620000,1000,135,20161,,,
-C02.13.02,C02,13,02,Storge,1,1620000,1000,135,20162,,,
-C02.13.03,C02,13,03,Storge,1,1620000,1000,135,20163,,,
-C02.13.04,C02,13,04,Storge,1,1620000,1000,135,20164,,,
-C02.15.01,C02,15,01,Storge + Pick Face,1,1620000,1000,135,20165,,,
-C02.15.02,C02,15,02,Storge,1,1620000,1000,135,20166,,,
-C02.15.03,C02,15,03,Storge,1,1620000,1000,135,20167,,,
-C02.15.04,C02,15,04,Storge,1,1620000,1000,135,20168,,,
-C02.17.01,C02,17,01,Storge + Pick Face,1,1620000,1000,135,20169,,,
-C02.17.02,C02,17,02,Storge,1,1620000,1000,135,20170,,,
-C02.17.03,C02,17,03,Storge,1,1620000,1000,135,20171,,,
-C02.17.04,C02,17,04,Storge,1,1620000,1000,135,20172,,,
-C02.19.04,C02,19,04,Storge,1,1620000,1000,135,20173,,,
-C02.19.05,C02,19,05,Storge,1,1620000,1000,135,20174,,,
-C02.19.06,C02,19,06,Storge,1,1620000,1000,135,20175,,,
-C02.21.04,C02,21,04,Storge,1,1620000,1000,135,20176,,,
-C02.21.05,C02,21,05,Storge,1,1620000,1000,135,20177,,,
-C02.21.06,C02,21,06,Storge,1,1620000,1000,135,20178,,,
-C02.23.04,C02,23,04,Storge,1,1620000,1000,135,20179,,,
-C02.23.05,C02,23,05,Storge,1,1620000,1000,135,20180,,,
-C02.23.06,C02,23,06,Storge,1,1620000,1000,135,20181,,,
-C03.24.04,C03,24,04,Storge,1,1620000,1000,135,20182,,,
-C03.24.05,C03,24,05,Storge,1,1620000,1000,135,20183,,,
-C03.24.06,C03,24,06,Storge,1,1620000,1000,135,20184,,,
-C03.22.04,C03,22,04,Storge,1,1620000,1000,135,20185,,,
-C03.22.05,C03,22,05,Storge,1,1620000,1000,135,20186,,,
-C03.22.06,C03,22,06,Storge,1,1620000,1000,135,20187,,,
-C03.20.04,C03,20,04,Storge,1,1620000,1000,135,20188,,,
-C03.20.05,C03,20,05,Storge,1,1620000,1000,135,20189,,,
-C03.20.06,C03,20,06,Storge,1,1620000,1000,135,20190,,,
-C03.18.01,C03,18,01,Storge + Pick Face,1,1620000,1000,135,20191,,,
-C03.18.02,C03,18,02,Storge,1,1620000,1000,135,20192,,,
-C03.18.03,C03,18,03,Storge,1,1620000,1000,135,20193,,,
-C03.18.04,C03,18,04,Storge,1,1620000,1000,135,20194,,,
-C03.16.01,C03,16,01,Storge + Pick Face,1,1620000,1000,135,20195,,,
-C03.16.02,C03,16,02,Storge,1,1620000,1000,135,20196,,,
-C03.16.03,C03,16,03,Storge,1,1620000,1000,135,20197,,,
-C03.16.04,C03,16,04,Storge,1,1620000,1000,135,20198,,,
-C03.14.01,C03,14,01,Storge + Pick Face,1,1620000,1000,135,20199,,,
-C03.14.02,C03,14,02,Storge,1,1620000,1000,135,20200,,,
-C03.14.03,C03,14,03,Storge,1,1620000,1000,135,20201,,,
-C03.14.04,C03,14,04,Storge,1,1620000,1000,135,20202,,,
-C03.12.01,C03,12,01,Storge + Pick Face,1,1620000,1000,135,20203,,,
-C03.12.02,C03,12,02,Storge,1,1620000,1000,135,20204,,,
-C03.12.03,C03,12,03,Storge,1,1620000,1000,135,20205,,,
-C03.12.04,C03,12,04,Storge,1,1620000,1000,135,20206,,,
-C03.10.01,C03,10,01,Storge + Pick Face,1,1620000,1000,135,20207,,,
-C03.10.02,C03,10,02,Storge,1,1620000,1000,135,20208,,,
-C03.10.03,C03,10,03,Storge,1,1620000,1000,135,20209,,,
-C03.10.04,C03,10,04,Storge,1,1620000,1000,135,20210,,,
-C03.08.01,C03,8,01,Storge + Pick Face,1,1620000,1000,135,20211,,,
-C03.08.02,C03,8,02,Storge,1,1620000,1000,135,20212,,,
-C03.08.03,C03,8,03,Storge,1,1620000,1000,135,20213,,,
-C03.08.04,C03,8,04,Storge,1,1620000,1000,135,20214,,,
-C03.06.01,C03,6,01,Storge + Pick Face,1,1620000,1000,135,20215,,,
-C03.06.02,C03,6,02,Storge,1,1620000,1000,135,20216,,,
-C03.06.03,C03,6,03,Storge,1,1620000,1000,135,20217,,,
-C03.06.04,C03,6,04,Storge,1,1620000,1000,135,20218,,,
-C03.04.01,C03,4,01,Storge + Pick Face,1,1620000,1000,135,20219,,,
-C03.04.02,C03,4,02,Storge,1,1620000,1000,135,20220,,,
-C03.04.03,C03,4,03,Storge,1,1620000,1000,135,20221,,,
-C03.04.04,C03,4,04,Storge,1,1620000,1000,135,20222,,,
-C03.02.01,C03,2,01,Storge + Pick Face,1,1620000,1000,135,20223,,,
-C03.02.02,C03,2,02,Storge,1,1620000,1000,135,20224,,,
-C03.02.03,C03,2,03,Storge,1,1620000,1000,135,20225,,,
-C03.02.04,C03,2,04,Storge,1,1620000,1000,135,20226,,,
-C03.01.01,C03,1,01,Storge + Pick Face,1,1620000,1000,135,20227,,,
-C03.01.02,C03,1,02,Storge,1,1620000,1000,135,20228,,,
-C03.01.03,C03,1,03,Storge,1,1620000,1000,135,20229,,,
-C03.01.04,C03,1,04,Storge,1,1620000,1000,135,20230,,,
-C03.03.01,C03,3,01,Storge + Pick Face,1,1620000,1000,135,20231,,,
-C03.03.02,C03,3,02,Storge,1,1620000,1000,135,20232,,,
-C03.03.03,C03,3,03,Storge,1,1620000,1000,135,20233,,,
-C03.03.04,C03,3,04,Storge,1,1620000,1000,135,20234,,,
-C03.05.01,C03,5,01,Storge + Pick Face,1,1620000,1000,135,20235,,,
-C03.05.02,C03,5,02,Storge,1,1620000,1000,135,20236,,,
-C03.05.03,C03,5,03,Storge,1,1620000,1000,135,20237,,,
-C03.05.04,C03,5,04,Storge,1,1620000,1000,135,20238,,,
-C03.07.01,C03,7,01,Storge + Pick Face,1,1620000,1000,135,20239,,,
-C03.07.02,C03,7,02,Storge,1,1620000,1000,135,20240,,,
-C03.07.03,C03,7,03,Storge,1,1620000,1000,135,20241,,,
-C03.07.04,C03,7,04,Storge,1,1620000,1000,135,20242,,,
-C03.09.01,C03,9,01,Storge + Pick Face,1,1620000,1000,135,20243,,,
-C03.09.02,C03,9,02,Storge,1,1620000,1000,135,20244,,,
-C03.09.03,C03,9,03,Storge,1,1620000,1000,135,20245,,,
-C03.09.04,C03,9,04,Storge,1,1620000,1000,135,20246,,,
-C03.11.01,C03,11,01,Storge + Pick Face,1,1620000,1000,135,20247,,,
-C03.11.02,C03,11,02,Storge,1,1620000,1000,135,20248,,,
-C03.11.03,C03,11,03,Storge,1,1620000,1000,135,20249,,,
-C03.11.04,C03,11,04,Storge,1,1620000,1000,135,20250,,,
-C03.13.01,C03,13,01,Storge + Pick Face,1,1620000,1000,135,20251,,,
-C03.13.02,C03,13,02,Storge,1,1620000,1000,135,20252,,,
-C03.13.03,C03,13,03,Storge,1,1620000,1000,135,20253,,,
-C03.13.04,C03,13,04,Storge,1,1620000,1000,135,20254,,,
-C03.15.01,C03,15,01,Storge + Pick Face,1,1620000,1000,135,20255,,,
-C03.15.02,C03,15,02,Storge,1,1620000,1000,135,20256,,,
-C03.15.03,C03,15,03,Storge,1,1620000,1000,135,20257,,,
-C03.15.04,C03,15,04,Storge,1,1620000,1000,135,20258,,,
-C03.17.01,C03,17,01,Storge + Pick Face,1,1620000,1000,135,20259,,,
-C03.17.02,C03,17,02,Storge,1,1620000,1000,135,20260,,,
-C03.17.03,C03,17,03,Storge,1,1620000,1000,135,20261,,,
-C03.17.04,C03,17,04,Storge,1,1620000,1000,135,20262,,,
-C03.19.04,C03,19,04,Storge,1,1620000,1000,135,20263,,,
-C03.19.05,C03,19,05,Storge,1,1620000,1000,135,20264,,,
-C03.19.06,C03,19,06,Storge,1,1620000,1000,135,20265,,,
-C03.21.04,C03,21,04,Storge,1,1620000,1000,135,20266,,,
-C03.21.05,C03,21,05,Storge,1,1620000,1000,135,20267,,,
-C03.21.06,C03,21,06,Storge,1,1620000,1000,135,20268,,,
-C03.23.04,C03,23,04,Storge,1,1620000,1000,135,20269,,,
-C03.23.05,C03,23,05,Storge,1,1620000,1000,135,20270,,,
-C03.23.06,C03,23,06,Storge,1,1620000,1000,135,20271,,,
 C01.01.01B,C01,1,01B,Storge + Pick Face,1,1620000,1000,135,20795,,,
 C01.02.01B,C01,2,01B,Storge + Pick Face,1,1620000,1000,135,20796,,,
 C01.03.01B,C01,3,01B,Storge + Pick Face,1,1620000,1000,135,20797,,,
@@ -9832,7 +9653,7 @@ Frozen,9045012001,Cá hồi Chile nguyên con đông lạnh,F02.20.01,0001_03082
       let metaInfo = {
         kfmLabel: 'KFM 16/12/2026',
         cpgLabel: 'CPG 16/12/2026',
-        locLabel: '252 Đông (F01–F02) + 288 Mát (C01–C03)',
+        locLabel: '252 Đông (4 dãy F01/F02 Lẻ-Chẵn) + 108 Mát (C01)',
         updatedAt: ''
       };
 
@@ -9932,17 +9753,17 @@ Frozen,9045012001,Cá hồi Chile nguyên con đông lạnh,F02.20.01,0001_03082
       function loadState() {
         try {
           const defaultLocs = normalizeLocations(parseCsvRows(DEFAULT_LOCATIONS_CSV));
-          const savedLocsV4 = localStorage.getItem(STORAGE_KEY_LOCS);
-          const savedLocsOld = !savedLocsV4 ? (localStorage.getItem(STORAGE_KEY_LOCS_LEGACY) || localStorage.getItem(STORAGE_KEY_LOCS_V2)) : null;
+          const savedLocsV5 = localStorage.getItem(STORAGE_KEY_LOCS);
+          const savedLocsOld = !savedLocsV5 ? (localStorage.getItem(STORAGE_KEY_LOCS_V4) || localStorage.getItem(STORAGE_KEY_LOCS_LEGACY) || localStorage.getItem(STORAGE_KEY_LOCS_V2)) : null;
           const savedKfm = localStorage.getItem(STORAGE_KEY_KFM);
           const savedCpg = localStorage.getItem(STORAGE_KEY_CPG);
           const savedMeta = localStorage.getItem(STORAGE_KEY_META);
           const savedMd = localStorage.getItem(STORAGE_KEY_MD);
 
-          if (savedLocsV4) {
-            locations = JSON.parse(savedLocsV4);
+          if (savedLocsV5) {
+            locations = JSON.parse(savedLocsV5);
           } else if (savedLocsOld) {
-            const legacy = JSON.parse(savedLocsOld).filter(l => !/^C0[4-8]$/.test((l.rack || '').toUpperCase()));
+            const legacy = JSON.parse(savedLocsOld).filter(l => !/^C0[2-8]$/.test((l.rack || '').toUpperCase()));
             const mergedMap = new Map();
             defaultLocs.forEach(l => mergedMap.set(l.location, l));
             legacy.forEach(l => {
@@ -9996,11 +9817,16 @@ Frozen,9045012001,Cá hồi Chile nguyên con đông lạnh,F02.20.01,0001_03082
         const masterMapAll = new Map();
         locations.forEach(l => masterMapAll.set(l.location, l));
 
-        const chillMasterCount = locations.filter(l => l.warehouse === 'CHILL').length;
         const chillInvRows = combinedInv.filter(r => r.warehouse === 'CHILL');
+        const chillRacksWithInv = new Set(chillInvRows.filter(r => r.location.includes('.')).map(r => r.location.split('.')[0]));
+        const activeLocations = locations.filter(l => {
+          if (l.warehouse !== 'CHILL') return true;
+          return chillRacksWithInv.size > 0 ? chillRacksWithInv.has(l.rack) : false;
+        });
+        const chillMasterCount = activeLocations.filter(l => l.warehouse === 'CHILL').length;
         const chillUniqueLocs = Array.from(new Set(chillInvRows.map(r => r.location))).sort();
 
-        const filteredLocs = locations.filter(l => warehouseFilter === 'ALL' || l.warehouse === warehouseFilter);
+        const filteredLocs = activeLocations.filter(l => warehouseFilter === 'ALL' || l.warehouse === warehouseFilter);
         const filteredInv = combinedInv.filter(r =>
           (warehouseFilter === 'ALL' || r.warehouse === warehouseFilter) &&
           (ownerFilter === 'ALL' || r.owner === ownerFilter)
@@ -10066,13 +9892,24 @@ Frozen,9045012001,Cá hồi Chile nguyên con đông lạnh,F02.20.01,0001_03082
         const totalCbm = storableLocs.reduce((s, l) => s + l.cbmM3, 0);
         const totalTons = storableLocs.reduce((s, l) => s + l.gwKg, 0) / 1000;
 
+        const rackGroups = [];
         const rackNames = Array.from(new Set(storableLocs.map(l => l.rack))).sort();
-        const rackStats = rackNames.map(rack => {
+        rackNames.forEach(rack => {
           const allR = storableLocs.filter(l => l.rack === rack);
-          const occR = allR.filter(l => invByLoc.has(l.location));
-          const empR = allR.filter(l => getSlotOwnerType(l.location) === 'EMPTY');
-          const pct = allR.length > 0 ? (occR.length / allR.length) * 100 : 0;
-          return { rack, total: allR.length, occupied: occR.length, empty: empR.length, pct };
+          if (rack.startsWith('F')) {
+            const oddR = allR.filter(l => l.pos % 2 === 1);
+            const evenR = allR.filter(l => l.pos % 2 === 0);
+            if (oddR.length) rackGroups.push({ rack: `${rack} Lẻ`, list: oddR });
+            if (evenR.length) rackGroups.push({ rack: `${rack} Chẵn`, list: evenR });
+          } else {
+            rackGroups.push({ rack, list: allR });
+          }
+        });
+        const rackStats = rackGroups.map(g => {
+          const occR = g.list.filter(l => invByLoc.has(l.location));
+          const empR = g.list.filter(l => getSlotOwnerType(l.location) === 'EMPTY');
+          const pct = g.list.length > 0 ? (occR.length / g.list.length) * 100 : 0;
+          return { rack: g.rack, total: g.list.length, occupied: occR.length, empty: empR.length, pct };
         });
 
         const levelOrder = { '01': 10, '01B': 11, '01.B': 12, '02': 20, '03': 30, '04': 40, '05': 50, '06': 60 };
@@ -10339,32 +10176,44 @@ Frozen,9045012001,Cá hồi Chile nguyên con đông lạnh,F02.20.01,0001_03082
           return;
         }
 
-        container.innerHTML = racks.map(rack => {
-          const rackMasterLocs = a.filteredLocs.filter(l => l.rack === rack);
-          const posSet = new Set(rackMasterLocs.map(l => l.pos));
-          let maxLvl = 6;
-          a.filteredInv.forEach(it => {
-            const pts = it.location.split('.');
-            if (pts[0] === rack && pts.length === 3) {
-              posSet.add(parseInt(pts[1]) || 0);
-              maxLvl = Math.max(maxLvl, parseInt(pts[2]) || 6);
-            }
-          });
-          const positions = Array.from(posSet).filter(p => p > 0).sort((x, y) => x - y);
-          const extraSubTags = Array.from(new Set(
-            rackMasterLocs
-              .filter(l => l.levelTag && !/^\d+$/.test(l.levelTag))
-              .map(l => l.levelTag)
-          )).sort();
-          const rowDefs = [];
-          for (let lv = maxLvl; lv >= 1; lv--) {
-            rowDefs.push({ lvl: lv, tag: String(lv).padStart(2, '0'), isSub1B: false });
-          }
-          extraSubTags.forEach(tag => rowDefs.push({ lvl: 1, tag, isSub1B: true }));
-
+        const mapCards = [];
+        racks.forEach(rack => {
           const isChillRack = rack.startsWith('C');
-          const hasMaster = rackMasterLocs.length > 0;
-          const rackStorableCount = rackMasterLocs.filter(isStorableMasterSlot).length;
+          const rackMasterAll = a.filteredLocs.filter(l => l.rack === rack);
+          const rackInvAll = a.filteredInv.filter(it => it.location.split('.')[0] === rack && it.location.split('.').length === 3);
+          const sides = isChillRack
+            ? [{ label: `Dãy ${rack}`, sideTag: 'ALL', pred: () => true, fullSpan: true }]
+            : [
+                { label: `Dãy ${rack} — Bên Lẻ`, sideTag: 'ODD', pred: (pos) => pos % 2 === 1, fullSpan: false },
+                { label: `Dãy ${rack} — Bên Chẵn`, sideTag: 'EVEN', pred: (pos) => pos % 2 === 0, fullSpan: false }
+              ];
+          sides.forEach(side => {
+            const rackMasterLocs = rackMasterAll.filter(l => side.pred(l.pos));
+            const posSet = new Set(rackMasterLocs.map(l => l.pos));
+            let maxLvl = 6;
+            rackInvAll.forEach(it => {
+              const pts = it.location.split('.');
+              const pNum = parseInt(pts[1]) || 0;
+              if (side.pred(pNum)) {
+                posSet.add(pNum);
+                maxLvl = Math.max(maxLvl, parseInt(pts[2]) || 6);
+              }
+            });
+            const positions = Array.from(posSet).filter(p => p > 0).sort((x, y) => x - y);
+            if (positions.length === 0) return;
+            const extraSubTags = Array.from(new Set(
+              rackMasterLocs
+                .filter(l => l.levelTag && !/^\d+$/.test(l.levelTag))
+                .map(l => l.levelTag)
+            )).sort();
+            const rowDefs = [];
+            for (let lv = maxLvl; lv >= 1; lv--) {
+              rowDefs.push({ lvl: lv, tag: String(lv).padStart(2, '0'), isSub1B: false });
+            }
+            extraSubTags.forEach(tag => rowDefs.push({ lvl: 1, tag, isSub1B: true }));
+
+            const hasMaster = rackMasterLocs.length > 0;
+            const rackStorableCount = rackMasterLocs.filter(isStorableMasterSlot).length;
 
           const colsHtml = positions.map(pos => {
             const posStr = String(pos).padStart(2, '0');
@@ -10444,16 +10293,18 @@ Frozen,9045012001,Cá hồi Chile nguyên con đông lạnh,F02.20.01,0001_03082
             `;
           }).join('');
 
-          return `
-            <div class="bg-slate-900/60 border border-slate-700/70 rounded-xl p-3 space-y-2">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-bold ${isChillRack ? 'text-teal-300' : 'text-cyan-300'}">${isChillRack ? '🧊 Kho Mát' : '❄️ Kho Đông'} — Dãy ${rack} ${hasMaster ? `<span class="text-slate-400 font-normal">(${rackMasterLocs.length} ô · ${isChillRack ? 'T1–T6' : 'T2–T6'}: ${rackStorableCount})</span>` : '<span class="ml-2 px-1.5 py-0.5 text-[10px] rounded bg-amber-950 text-amber-300 border border-amber-700">Chưa có danh mục</span>'}</span>
-                <span class="text-[10px] text-slate-400">Tầng ${maxLvl} ↓ Tầng 1${extraSubTags.length ? ' (+1B)' : ''}</span>
+            mapCards.push(`
+              <div class="${side.fullSpan ? 'xl:col-span-2 ' : ''}bg-slate-900/60 border border-slate-700/70 rounded-xl p-3 space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-bold ${isChillRack ? 'text-teal-300' : (side.sideTag === 'ODD' ? 'text-amber-300' : 'text-cyan-300')}">${isChillRack ? '🧊 Kho Mát' : '❄️ Kho Đông'} — ${side.label} ${hasMaster ? `<span class="text-slate-400 font-normal">(${rackMasterLocs.length} ô · ${isChillRack ? 'T1–T6' : 'T2–T6'}: ${rackStorableCount})</span>` : '<span class="ml-2 px-1.5 py-0.5 text-[10px] rounded bg-amber-950 text-amber-300 border border-amber-700">Chưa có danh mục</span>'}</span>
+                  <span class="text-[10px] text-slate-400">Tầng ${maxLvl} ↓ Tầng 1${extraSubTags.length ? ' (+1B)' : ''}</span>
+                </div>
+                <div class="flex gap-1 items-start">${colsHtml}</div>
               </div>
-              <div class="flex gap-1 items-start">${colsHtml}</div>
-            </div>
-          `;
-        }).join('');
+            `);
+          });
+        });
+        container.innerHTML = mapCards.join('');
       }
 
       function inspectCell(locCode) {
@@ -10788,13 +10639,14 @@ Frozen,9045012001,Cá hồi Chile nguyên con đông lạnh,F02.20.01,0001_03082
 
       function resetDefaults() {
         localStorage.removeItem(STORAGE_KEY_LOCS);
+        localStorage.removeItem(STORAGE_KEY_LOCS_V4);
         localStorage.removeItem(STORAGE_KEY_LOCS_LEGACY);
         localStorage.removeItem(STORAGE_KEY_LOCS_V2);
         localStorage.removeItem(STORAGE_KEY_KFM);
         localStorage.removeItem(STORAGE_KEY_CPG);
         localStorage.removeItem(STORAGE_KEY_META);
         localStorage.removeItem(STORAGE_KEY_MD);
-        metaInfo = { kfmLabel: 'KFM 16/12/2026', cpgLabel: 'CPG 16/12/2026', locLabel: '252 Đông (F01–F02) + 288 Mát (C01–C03)', updatedAt: '' };
+        metaInfo = { kfmLabel: 'KFM 16/12/2026', cpgLabel: 'CPG 16/12/2026', locLabel: '252 Đông (4 dãy F01/F02 Lẻ-Chẵn) + 108 Mát (C01)', updatedAt: '' };
         analysis = null;
         selectedMapLoc = null;
         loadState();
